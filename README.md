@@ -1,14 +1,15 @@
-# Portfolio « En mouvement » — Matthew LE
+# Portfolio de Matthew Le
 
-Portfolio : React 19 + Vite, GSAP/ScrollTrigger et Lenis. Pensé pour rester
-fluide : pas de WebGL, animations légères qui ne tournent que lorsqu'elles
-sont visibles.
+Site personnel en français et en anglais, destiné aux recruteurs suisses.
+React 19, Vite et react-router, sans bibliothèque d'animation : le défilement
+est celui du navigateur.
 
 ## Commandes
 
 ```bash
 npm install      # première fois
 npm run dev      # développement → http://localhost:5173
+npm test         # contrôles (voir plus bas)
 npm run build    # build de production → dist/
 npm run preview  # prévisualiser le build → http://localhost:4173
 ```
@@ -16,54 +17,50 @@ npm run preview  # prévisualiser le build → http://localhost:4173
 ## Structure
 
 ```
-index.html              entrée Vite (thème + préchargeur avant peinture)
-public/media/           VOS médias (vidéo immersive, portrait, projets) — voir le README dedans
+index.html              entrée Vite : balises de partage, schema.org, polices
+public/fonts/           Libre Caslon Display et Libre Franklin (licence OFL)
+public/media/           photos, logos, CV, film : voir le README dedans
+scripts/check.mjs       contrôles lancés par npm test
+scripts/sitemap.mjs     sitemap.xml, généré après chaque build
 src/
-  main.jsx              montage React (Router + styles)
-  App.jsx               layout global : rideau de transition, curseur,
-                        nav, menu, Lenis
-  i18n/lang.jsx         langue FR / EN (bouton dans la nav) — t('fr', 'en')
-  context/AppContext    ready / menu / navigation avec rideau
-  lib/
-    motion.js           boucle rAF partagée + vélocité de scroll + easings
-    scroller.js         Lenis (singleton) branché sur le ticker GSAP
-    flight.js           vol FPV procédural (aperçu du showreel sans vidéo)
-    scenes.js           scènes animées des en-têtes de projet (canvas 2D)
-  components/           Nav, FsMenu, Cursor, Marquee, Footer, ProjectCard,
-                        ProfileFacts (profil en bref), CvButton, Socials…
-  hooks/                useReveals, useProjectMotion, useDocumentTitle
-  pages/                une page par route :
-                          /          Home (hero, manifeste, profil en bref, projets choisis)
-                          /a-propos  APropos (portrait, parcours, compétences, film FPV)
-                          /projets   Expériences & projets (filtres)
-                          /projets/:id  page détaillée d'une expérience ou d'un projet
-                          /contact   Contact (formulaire)
-  data/                 profile.js (contact, statut, langues, liens, CV),
-                        projets, parcours, compétences — FR + EN
-legacy/                 l'ancienne version statique (référence — supprimable)
+  App.jsx               routes, en-tête, pied de page, focus à chaque page
+  i18n/lang.jsx         langue FR / EN : t('fr', 'en') ou t({ fr, en })
+  data/
+    profile.js          contact, statut, langues, disponibilité, liens, CV
+    content.js          parcours et compétences
+    projects.js         expériences et projets
+  components/           Nav, FsMenu (téléphone), Footer, Section, ExperienceRow…
+  pages/                /  /a-propos  /projets  /projets/:id  /contact  404
+  styles/               base.css (éléments communs), sections.css (pages)
+legacy/                 ancienne version statique (référence, supprimable)
 ```
+
+## Principes de design
+
+- Trame de 12 colonnes : intitulé en colonnes 1–4, contenu en 5–12.
+- Titres en Libre Caslon Display, tout le reste en Libre Franklin.
+- Blanc, gris froid, bleu nuit ; le rouge ne sert qu'à la page active et aux
+  erreurs du formulaire.
+- Pas de carte, d'ombre, de dégradé ni d'animation au défilement.
+
+## Contrôles (`npm test`)
+
+Le contrôle échoue si un effet qui ralentissait le défilement revient (boucle
+d'animation, écoute du défilement, canvas, flou…), si une police est chargée
+depuis un autre site, si un texte manque dans une langue ou si un fichier cité
+n'existe pas.
 
 ## Notes
 
-- **SEO** : balises de partage (Open Graph / Twitter, image `public/og-image.jpg`),
-  fiche schema.org « Person » et contenu de secours sans JavaScript dans
-  `index.html` ; titre, description, adresse canonique et indexation mis à
-  jour à chaque page (`src/hooks/useDocumentTitle.js`) ; `public/robots.txt` ;
-  `sitemap.xml` généré à chaque build (`scripts/sitemap.mjs`, brouillons exclus).
-  Le domaine est défini dans `SITE_URL` et dans `index.html` (matthewle.fr).
-
-- **Infos perso** : tout ce qu'un recruteur cherche (email, téléphone,
-  statut, langues, disponibilité, LinkedIn/GitHub, CV) est dans
-  `src/data/profile.js`.
-- **Projets data « brouillon »** : dans `src/data/projects.js`, les projets
-  marqués `draft: true` sont des propositions. Ils ne s'affichent qu'en
-  `npm run dev`. Une fois réalisés, adaptez le texte et retirez `draft`.
-
-- **Médias** : déposez `cv-matthew-le.pdf`, `immersive.mp4`, `portrait.jpg` et `projets/*.jpg`
-  dans `public/media/` (détails dans `public/media/README.txt`).
-  Tout fonctionne sans eux (placeholders + vol FPV procédural).
-- **Accessibilité / robustesse** : `prefers-reduced-motion` désactive les
-  animations, le contenu reste lisible sans WebGL (repli 2D dans le hero).
-- **Déploiement** : c'est une SPA. Sur Vercel, `vercel.json` renvoie toutes
-  les routes vers `index.html` (sans lui, ouvrir directement /a-propos
-  ou /projets/sncf donne une erreur 404).
+- **Textes** : n'écrire que des faits vérifiables. Les questions en attente
+  sont dans les champs `todo` de `projects.js`, affichés seulement avec
+  `npm run dev`.
+- **Projets « brouillon »** : `draft: true` = projet proposé, non réalisé,
+  visible seulement avec `npm run dev`.
+- **Référencement** : titre, description et adresse canonique mis à jour à
+  chaque page (`src/hooks/useDocumentTitle.js`). Le domaine (matthewle.fr) est
+  défini dans ce fichier, dans `index.html`, `public/robots.txt` et
+  `scripts/sitemap.mjs`.
+- **Déploiement** : sur Vercel, `vercel.json` renvoie toutes les routes vers
+  `index.html`. Les fichiers de `/fonts/` sont gardés un an en cache : changer
+  leur nom si on les remplace.

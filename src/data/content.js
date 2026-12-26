@@ -1,111 +1,99 @@
-/* Contenus éditoriaux : parcours + compétences (FR / EN). */
+/* Contenus éditoriaux : parcours et compétences (FR / EN). */
 
 export const PARCOURS = [
   {
-    yr: '2023', tag: { fr: 'Formation', en: 'Education' },
-    title: { fr: ['Entrée à ', 'SUPINFO', ' Lyon'], en: ['Joining ', 'SUPINFO', ' Lyon'] },
+    period: { fr: 'Depuis juillet 2026', en: 'Since July 2026' },
+    title: { fr: 'Développeur et ingénieur BI en alternance, SNCF', en: 'Developer and BI engineer (work-study), SNCF' },
+    to: '/projets/sncf',
     text: {
-      fr: "Master of Engineering en 5 ans, spécialité Ingénierie Data : bases de données, développement, réseaux, cloud. En parallèle, je deviens président du BDE et ambassadeur de l'école.",
-      en: 'Five-year Master of Engineering, majoring in Data Engineering: databases, software development, networking, cloud. Alongside, I become student union president and a school ambassador.',
+      fr: 'Développement d’une application interne de suivi de conformité et construction de son reporting Power BI, à la direction Cybersécurité de SNCF Holding. Entrée en cycle Master (4e année sur 5).',
+      en: 'Development of an internal compliance-tracking application and its Power BI reporting, in the cybersecurity division of SNCF Holding. Start of the Master’s cycle (year 4 of 5).',
     },
   },
   {
-    yr: '2024', tag: { fr: 'Entrepreneuriat', en: 'Entrepreneurship' },
-    title: { fr: ['Cofondation de ', 'WebDesign&Co', ''], en: ['Co-founding ', 'WebDesign&Co', ''] },
+    period: { fr: 'Octobre 2025 – juin 2026', en: 'October 2025 – June 2026' },
+    title: { fr: 'Ingénieur DevOps en alternance, VICAT', en: 'DevOps engineer (work-study), VICAT' },
+    to: '/projets/vicat',
     text: {
-      fr: "Je cofonde une agence de création de sites web et j'enchaîne avec un stage chez Hola la Déco, seul sur le projet. J'y apprends à mener un site pour un client, du besoin à la mise en ligne.",
-      en: 'I co-found a web design agency, then take on an internship at Hola la Déco as the only person on the project. I learn to take a client website from brief to launch.',
+      fr: 'Pipelines GitLab CI/CD, infrastructure AWS décrite en Terraform et montée de version de la passerelle d’API d’un groupe industriel international.',
+      en: 'GitLab CI/CD pipelines, AWS infrastructure defined in Terraform and the upgrade of the API gateway of an international industrial group.',
     },
   },
   {
-    yr: '2025', tag: { fr: 'Alternance', en: 'Work-study' },
-    title: { fr: ['Ingénieur ', 'DevOps', ' chez VICAT'], en: ['DevOps ', 'engineer', ' at VICAT'] },
+    period: { fr: 'Décembre 2024 – mars 2025', en: 'December 2024 – March 2025' },
+    title: { fr: 'Stage à temps partiel, Hola la Déco', en: 'Part-time internship, Hola la Déco' },
+    to: '/projets/hola-la-deco',
     text: {
-      fr: "Premier pas dans un grand groupe industriel international : pipelines GitLab CI/CD, infrastructure AWS en Terraform, Docker, Kafka et la montée de version de la passerelle d'API du groupe.",
-      en: "My first role in a large international industrial group: GitLab CI/CD pipelines, AWS infrastructure in Terraform, Docker, Kafka and the upgrade of the group's API gateway.",
+      fr: 'Conception et développement du site WordPress, seul en charge du projet, du recueil du besoin à la mise en ligne.',
+      en: 'Design and development of the WordPress website, with sole responsibility from requirements to launch.',
     },
   },
   {
-    yr: '2026', tag: { fr: 'Alternance · Data', en: 'Work-study · Data' },
-    title: { fr: ['Développeur & ', 'ingénieur BI', ' à la SNCF'], en: ['Developer & ', 'BI engineer', ' at SNCF'] },
+    period: { fr: 'Depuis 2024', en: 'Since 2024' },
+    title: { fr: 'Cofondateur, WebDesign&Co', en: 'Co-founder, WebDesign&Co' },
+    to: '/projets/webdesignco',
     text: {
-      fr: "À la direction Cybersécurité de la SNCF Holding : je développe l'application qui suit la conformité de tous les projets du groupe et je construis son reporting Power BI. C'est ma 2e année d'alternance, et j'entre en cycle Master (4e année sur 5).",
-      en: "In SNCF Holding's cybersecurity division, I develop the application that tracks compliance for every project in the group and build its Power BI reporting. This is my second year of work-study, as I start the Master's cycle (year 4 of 5).",
+      fr: 'Agence de création de sites web : conception, développement, maintenance et gestion de l’entreprise, en parallèle des études.',
+      en: 'Web design agency: design, development, maintenance and running the business, alongside my studies.',
     },
   },
   {
-    yr: '2028', tag: { fr: 'Objectif', en: 'Goal' },
-    title: { fr: ['Diplôme & premier poste ', 'data', ' en Suisse'], en: ['Degree & first ', 'data', ' role in Switzerland'] },
+    period: { fr: 'Depuis 2023', en: 'Since 2023' },
+    title: { fr: 'Master of Engineering, SUPINFO Lyon', en: 'Master of Engineering, SUPINFO Lyon' },
     text: {
-      fr: "Fin du Master et premier poste de Data Engineer ou d'ingénieur BI, en Suisse romande ou ailleurs en Suisse. Je suis ouvert aux échanges dès aujourd'hui.",
-      en: "Finishing my Master's and starting a first role as a Data Engineer or BI Engineer, in French-speaking Switzerland or elsewhere in the country. I'm open to a conversation now.",
+      fr: 'Cursus de cinq ans, spécialité Ingénierie Data : bases de données, développement, réseaux et cloud. Président du bureau des étudiants et ambassadeur de l’école.',
+      en: 'Five-year programme, majoring in data engineering: databases, software development, networking and cloud. President of the student union and school ambassador.',
     },
   },
 ];
 
 export const SKILLS = [
   {
-    title: { fr: 'BI & data visualisation', en: 'BI & data visualisation' },
+    title: { fr: 'Business Intelligence', en: 'Business intelligence' },
     desc: {
-      fr: 'Des tableaux de bord Power BI pour la direction de la SNCF, construits sur un modèle en étoile.',
-      en: 'Power BI dashboards for senior management at SNCF, built on a star schema.',
+      fr: 'Je réunis plusieurs sources de données dans un modèle en étoile et j’en tire des tableaux de bord Power BI destinés à une direction.',
+      en: 'I bring several data sources together in a star schema and build Power BI dashboards from it for senior management.',
     },
-    chips: ['Power BI', 'DAX', { fr: 'Modèle en étoile', en: 'Star schema' }, 'KPI'],
-    detail: {
-      fr: 'Formé en Power BI aux niveaux intermédiaire et expert pendant mon alternance.',
-      en: 'Trained in Power BI at intermediate and expert level during my work-study.',
-    },
+    tools: ['Power BI', 'DAX', { fr: 'modèle en étoile', en: 'star schema' }],
     points: {
-      fr: ['Croisement de plusieurs sources de données', 'Nettoyage des tables avant modélisation', 'Modèles en étoile (faits / dimensions)', 'Mesures DAX dynamiques qui suivent les filtres'],
-      en: ['Combining several data sources', 'Cleaning tables before modelling', 'Star schemas (facts / dimensions)', 'Dynamic DAX measures that follow filters'],
+      fr: ['Nettoyage et croisement des sources', 'Modèles en étoile (faits et dimensions)', 'Mesures DAX qui suivent les filtres de l’utilisateur', 'Formation Power BI, niveaux intermédiaire et expert'],
+      en: ['Cleaning and combining sources', 'Star schemas (facts and dimensions)', 'DAX measures that follow the user’s filters', 'Power BI training, intermediate and expert levels'],
     },
   },
   {
-    title: { fr: 'Data engineering', en: 'Data engineering' },
+    title: { fr: 'Ingénierie des données', en: 'Data engineering' },
     desc: {
-      fr: 'Modéliser une base, écrire et optimiser des requêtes SQL, faire circuler des messages avec Kafka.',
-      en: 'Modelling databases, writing and tuning SQL queries, moving messages with Kafka.',
+      fr: 'Je modélise des bases relationnelles, j’écris et j’optimise des requêtes SQL et je travaille avec la messagerie distribuée Kafka.',
+      en: 'I model relational databases, write and tune SQL queries, and work with Kafka distributed messaging.',
     },
-    chips: ['SQL', 'PostgreSQL', 'Python', 'Kafka'],
-    detail: {
-      fr: 'En cours d’apprentissage pendant le Master : dbt, Airflow et Spark.',
-      en: 'Currently learning during my Master’s: dbt, Airflow and Spark.',
-    },
+    tools: ['SQL', 'PostgreSQL', 'Python', 'Kafka'],
     points: {
-      fr: ['Requêtes SQL et optimisation des temps d’exécution', 'Modélisation relationnelle (entités, associations)', 'Messagerie distribuée avec Kafka (topics, abonnements)', 'Scripts Python de traitement'],
-      en: ['SQL queries and execution-time optimisation', 'Relational modelling (entities, relationships)', 'Distributed messaging with Kafka (topics, subscriptions)', 'Python processing scripts'],
+      fr: ['Analyse des temps d’exécution et optimisation des requêtes', 'Modélisation relationnelle', 'Scripts Python de traitement', 'En cours d’apprentissage : dbt, Airflow et Spark'],
+      en: ['Execution-time analysis and query tuning', 'Relational modelling', 'Python processing scripts', 'Currently learning: dbt, Airflow and Spark'],
     },
   },
   {
-    title: { fr: 'Cloud & DevOps', en: 'Cloud & DevOps' },
+    title: { fr: 'Cloud et DevOps', en: 'Cloud and DevOps' },
     desc: {
-      fr: 'Neuf mois de pratique en alternance chez VICAT : déployer, automatiser et sécuriser l’infrastructure.',
-      en: 'Nine months of hands-on practice at VICAT: deploying, automating and securing infrastructure.',
+      fr: 'Neuf mois en alternance chez VICAT m’ont appris à déployer, automatiser et sécuriser une infrastructure AWS.',
+      en: 'Nine months on a work-study contract at VICAT taught me to deploy, automate and secure AWS infrastructure.',
     },
-    chips: ['AWS', 'Terraform', 'Docker', 'GitLab CI/CD'],
-    detail: {
-      fr: 'Avec Terraform, chaque règle réseau et chaque permission est écrite et relue avant d’être déployée.',
-      en: 'With Terraform, every network rule and permission is written down and reviewed before it is deployed.',
-    },
+    tools: ['AWS', 'Terraform', 'Docker', 'GitLab CI/CD'],
     points: {
-      fr: ['Infrastructure AWS décrite en Terraform', 'Pipelines CI/CD GitLab (YAML)', 'Conteneurisation et architecture Docker', 'Migrations vers le cloud et montées de version'],
-      en: ['AWS infrastructure defined in Terraform', 'GitLab CI/CD pipelines (YAML)', 'Docker containerisation and architecture', 'Cloud migrations and version upgrades'],
+      fr: ['Infrastructure AWS décrite en Terraform', 'Pipelines d’intégration et de déploiement continus', 'Architecture de conteneurs Docker', 'Migrations vers le cloud et montées de version'],
+      en: ['AWS infrastructure defined in Terraform', 'Continuous integration and deployment pipelines', 'Docker container architecture', 'Cloud migrations and version upgrades'],
     },
   },
   {
-    title: { fr: 'Développement & méthode', en: 'Development & method' },
+    title: { fr: 'Développement d’applications', en: 'Application development' },
     desc: {
-      fr: 'Des applications full-stack en production : Angular et Spring Boot à la SNCF, React pour WebDesign&Co.',
-      en: 'Full-stack applications in production: Angular and Spring Boot at SNCF, React for WebDesign&Co.',
+      fr: 'Je reprends et fais évoluer des applications en production : Angular et Spring Boot à la SNCF, React pour WebDesign&Co.',
+      en: 'I take over and extend applications in production: Angular and Spring Boot at SNCF, React for WebDesign&Co.',
     },
-    chips: ['Angular', 'Spring Boot', 'React', 'Java', 'Git'],
-    detail: {
-      fr: 'J’ai souvent repris le code de quelqu’un d’autre : comprendre l’existant avant de le faire évoluer, sans rien casser, est devenu un réflexe.',
-      en: 'I have often taken over someone else’s code: understanding what exists before changing it, without breaking anything, has become second nature.',
-    },
+    tools: ['Angular', 'Spring Boot', 'Java', 'React', 'Git'],
     points: {
-      fr: ['Reprise et évolution de projets existants', 'Gestion des droits et sécurité des API', 'Documentation et versioning (Git)', 'Priorisation des besoins avec les utilisateurs'],
-      en: ['Taking over and evolving existing projects', 'Access rights and API security', 'Documentation and version control (Git)', 'Prioritising needs with users'],
+      fr: ['Reprise et évolution de code existant', 'Gestion des droits et sécurité des API', 'Documentation et gestion de versions', 'Priorisation des besoins avec les utilisateurs'],
+      en: ['Taking over and extending existing code', 'Access rights and API security', 'Documentation and version control', 'Prioritising needs with users'],
     },
   },
 ];

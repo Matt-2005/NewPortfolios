@@ -1,19 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useApp } from '../context/AppContext';
+import { Link, useParams } from 'react-router-dom';
 import { useLang } from '../i18n/lang';
-import { useReveals } from '../hooks/useReveals';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useProjectMotion } from '../hooks/useProjectMotion';
-import { VISIBLE_PROJECTS, childProjects, findProject, logoFor, motionFor, projectPath } from '../data/projects';
-import MotionScene from '../components/MotionScene';
-import ProjectCard from '../components/ProjectCard';
-import NextPage from '../components/NextPage';
-import Footer from '../components/Footer';
+import { useFileExists } from '../hooks/useFileExists';
+import { VISIBLE_PROJECTS, childProjects, findProject, logoFor, projectPath } from '../data/projects';
+import ExperienceRow from '../components/ExperienceRow';
+import { Facts } from '../components/ProfileFacts';
+import Section from '../components/Section';
 import NotFound from './NotFound';
-import Icon from '../components/Icon';
-
-const DEV = import.meta.env.DEV;
 
 /* Page détaillée d'une expérience ou d'un projet : /projets/:id */
 export default function Projet() {
@@ -23,166 +16,100 @@ export default function Projet() {
   return <ProjetPage p={p} key={p.id} />;
 }
 
-/* Un bloc « titre à gauche, texte à droite », aligné sur la grille du parcours */
-function Block({ title, children }) {
-  return (
-    <section className="pp-block wrap">
-      <h2 className="pp-block-title reveal">{title}</h2>
-      <div className="pp-block-body reveal" data-d="1">{children}</div>
-    </section>
-  );
+/* Capture d'écran facultative : rien tant que le fichier n'est pas déposé. */
+function Capture({ src, alt }) {
+  if (!useFileExists(src)) return null;
+  return <div className="wrap"><img className="capture" src={src} alt={alt} loading="lazy" /></div>;
 }
 
 function ProjetPage({ p }) {
-  const { go } = useApp();
-  const { lang, t } = useLang();
-  const mainRef = useRef(null);
-  const gridRef = useRef(null);
-  const [hasPhoto, setHasPhoto] = useState(false);
-
+  const { t } = useLang();
   const isExp = p.type === 'exp';
-  const [scene, seed, accent] = motionFor(p);
   const logo = logoFor(p);
   const d = p.detail || {};
   const name = t(p.name);
-  const title = name.join('').trim();
+  const title = isExp ? p.company : name;
   const parent = p.parent ? findProject(p.parent) : null;
   const children = childProjects(p.id);
-  const idx = VISIBLE_PROJECTS.findIndex(x => x.id === p.id);
-  const next = VISIBLE_PROJECTS[(idx + 1) % VISIBLE_PROJECTS.length];
-  const nextName = next.type === 'exp' ? next.company : t(next.name).join('').trim();
-  const backTo = parent ? projectPath(parent) : '/projets';
-  const backLabel = parent ? parent.company : t('Expériences & projets', 'Experience & projects');
+  const next = VISIBLE_PROJECTS[(VISIBLE_PROJECTS.indexOf(p) + 1) % VISIBLE_PROJECTS.length];
 
-  useDocumentTitle(
-    (isExp ? p.company + ' — ' + title : title) + ' — Matthew LE',
-    t(d.intro || p.meta)
-  );
-  useReveals(mainRef, lang);
-  useProjectMotion(gridRef, [p.id]);
+  useDocumentTitle((isExp ? p.company + ', ' + name : name) + ' | Matthew Le', t(p.meta));
 
-  useEffect(() => {
-    if (!p.img) return;
-    let on = true;
-    const img = new Image();
-    img.onload = () => { if (on) setHasPhoto(true); };
-    img.src = p.img;
-    return () => { on = false; };
-  }, [p.img]);
-
-  /* fiche : les infos du projet + les outils */
   const facts = [...(d.facts || [])];
   if (!d.facts && p.period) facts.push({ k: { fr: 'Période', en: 'Period' }, v: p.period });
   if (!d.facts && p.role) facts.push({ k: { fr: 'Rôle', en: 'Role' }, v: p.role });
+  if (p.tags) {
+    const list = lang => p.tags.map(x => (typeof x === 'string' ? x : x[lang])).join(', ');
+    facts.push({ k: { fr: 'Outils', en: 'Tools' }, v: { fr: list('fr'), en: list('en') } });
+  }
 
   return (
-    <main ref={mainRef}>
-      <section className="page-head wrap pp-head">
-        <a href={backTo} className="page-back" data-cursor={t('retour', 'back')} onClick={e => { e.preventDefault(); go(backTo); }}><Icon name="arrow-left" /> {backLabel}</a>
-        <div className="eyebrow">
-          {isExp ? t('Expérience', 'Experience') : t('Projet', 'Project')} — {isExp ? p.company + ' · ' + t(p.place) : t(p.kind)}
+    <>
+      <header className="page-head wrap grid">
+        <div className="page-title">
+          <p className="back">
+            <Link className="link" to={parent ? projectPath(parent) : '/projets'}>{parent ? parent.company : t('Expériences', 'Experience')}</Link>
+          </p>
+          <h1>{title}</h1>
+          {isExp && <p className="hero-line">{name}</p>}
         </div>
-        <h1>{name[0]}<em>{name[1]}</em></h1>
-        <p className="page-intro">{t(d.intro || p.meta)}</p>
-        {p.url && (
-          <div className="pp-actions">
-            <a className="btn" href={p.url} target="_blank" rel="noreferrer" data-cursor={t('voir', 'view')}>
-              <span className="fill" /><span className="dot-arrow" /><span className="lbl">{t('Voir le site', 'Visit website')} <Icon name="arrow-up-right" /></span>
-            </a>
-          </div>
-        )}
-      </section>
-
-      <section className="wrap">
-        <div
-          className={'pp-banner reveal' + (isExp ? ' is-exp' : '') + (hasPhoto ? ' has-photo' : '')}
-          style={p.img ? { '--img': `url('${p.img}')` } : undefined}
-          data-navdark={isExp ? '' : undefined}
-        >
-          {!hasPhoto && <MotionScene scene={scene} seed={seed} accent={accent} logo={logo} />}
-          {!hasPhoto && scene !== 'flight' && !logo && <span className="proj-mark" aria-hidden="true">{isExp ? p.company : title}</span>}
-          {p.period && <span className="proj-yr mono">{t(p.period)}</span>}
+        <div className="page-intro">
+          {logo && (
+            <img
+              className={'logo' + (logo.tone === 'light' ? ' on-night' : '')}
+              src={logo.src} width={logo.w} height={logo.h} alt={t('Logo ', 'Logo ') + title}
+            />
+          )}
+          <p className="lead">{t(d.intro || p.meta)}</p>
+          {p.url && <p><a className="link" href={p.url} target="_blank" rel="noreferrer">{t('Consulter le site', 'Visit the website')}</a></p>}
         </div>
-      </section>
+      </header>
 
-      {(facts.length > 0 || p.tags) && (
-        <section className="wrap pp-facts">
-          <dl className="facts">
-            {facts.map(f => (
-              <div className="fact reveal" key={f.k.fr}>
-                <dt>{t(f.k)}</dt>
-                <dd>{t(f.v)}</dd>
-              </div>
-            ))}
-            <div className="fact reveal">
-              <dt>{t('Outils', 'Tools')}</dt>
-              <dd className="pp-chips">{p.tags.map(tag => { const l = t(tag); return <span key={l}>{l}</span>; })}</dd>
-            </div>
-          </dl>
-        </section>
-      )}
+      {p.img && <Capture src={p.img} alt={t('Capture : ', 'Screenshot: ') + title} />}
+
+      {facts.length > 0 && <Section title={t('Fiche', 'Key facts')} className="tint"><Facts items={facts} /></Section>}
 
       {d.context && (
-        <Block title={t('Contexte', 'Context')}>
-          {d.context.map((c, i) => <p key={i}>{t(c)}</p>)}
-        </Block>
+        <Section title={t('Contexte', 'Context')}>
+          {d.context.map(c => <p key={c.fr}>{t(c)}</p>)}
+        </Section>
       )}
 
       {d.missions && (
-        <section className="wrap pp-missions">
-          <div className="sec-head">
-            <h2 className="line-mask"><span>{t(<>Ce que <em>j'ai fait</em></>, <>What <em>I did</em></>)}</span></h2>
-            <span className="num reveal">({String(d.missions.length).padStart(2, '0')}) — {t('missions', 'missions')}</span>
-          </div>
-          <ol className="par-list">
-            {d.missions.map((m, i) => (
-              <li className="par-row" key={i}>
-                <div className="par-yr-mask"><div className="par-yr mono">{String(i + 1).padStart(2, '0')}</div></div>
-                <div className="par-text">
-                  <h3>{t(m.title)}</h3>
-                  <p>{t(m.text)}</p>
-                </div>
-              </li>
+        <Section title={t('Contributions', 'Contributions')}>
+          <div className="contribs">
+            {d.missions.map(m => (
+              <article key={m.title.fr}>
+                <h3>{t(m.title)}</h3>
+                <p>{t(m.text)}</p>
+              </article>
             ))}
-          </ol>
-        </section>
+          </div>
+        </Section>
       )}
 
       {children.length > 0 && (
-        <section className="projects wrap pp-children">
-          <div className="sec-head">
-            <h2 className="line-mask"><span>{t(<>Sites <em>réalisés</em></>, <>Websites <em>delivered</em></>)}</span></h2>
-            <span className="num reveal">({String(children.length).padStart(2, '0')}) — {p.company}</span>
-          </div>
-          <div className="proj-grid" ref={gridRef}>
-            {children.map(c => <ProjectCard p={c} key={c.id} />)}
-          </div>
-        </section>
+        <Section title={t('Sites réalisés', 'Websites delivered')}>
+          <ul className="rows">{children.map(c => <ExperienceRow p={c} key={c.id} />)}</ul>
+        </Section>
       )}
 
       {d.results && (
-        <Block title={t('Résultats', 'Results')}>
-          {d.results.map((c, i) => <p key={i}>{t(c)}</p>)}
-        </Block>
+        <Section title={t('Résultats', 'Results')}>
+          {d.results.map(c => <p className="lead" key={c.fr}>{t(c)}</p>)}
+        </Section>
       )}
 
-      {d.learned && (
-        <Block title={t("Ce que j'en retiens", 'What I take away')}>
-          {d.learned.map((c, i) => <p key={i}>{t(c)}</p>)}
-        </Block>
+      {import.meta.env.DEV && p.todo && (
+        <Section title="À compléter (visible en développement uniquement)">
+          <ul>{p.todo.map(q => <li key={q}>{q}</li>)}</ul>
+        </Section>
       )}
 
-      {DEV && p.todo && (
-        <section className="wrap">
-          <div className="pp-todo mono">
-            <b>À compléter — visible en développement uniquement</b>
-            <ul>{p.todo.map(q => <li key={q}>{q}</li>)}</ul>
-          </div>
-        </section>
-      )}
-
-      <NextPage to={projectPath(next)} label={nextName} kicker={t('Suivant', 'Next')} />
-      <Footer />
-    </main>
+      <nav className="next wrap grid" aria-label={t('Page suivante', 'Next page')}>
+        <span>{t('Suivant', 'Next')}</span>
+        <Link to={projectPath(next)}>{next.company || t(next.name)}</Link>
+      </nav>
+    </>
   );
 }

@@ -1,42 +1,50 @@
-import { useLocation } from 'react-router-dom';
-import { useApp } from '../context/AppContext';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { PAGES, isActive } from '../data/pages';
 import { PROFILE } from '../data/profile';
 import { useLang } from '../i18n/lang';
-import Socials from './Socials';
-import Icon from './Icon';
 
-export default function FsMenu() {
-  const { go } = useApp();
+/* Menu du téléphone. <dialog> natif : Échap le ferme, le focus y reste
+   et revient sur le bouton « Menu » à la fermeture. */
+export default function FsMenu({ open, onClose }) {
+  const ref = useRef(null);
   const { pathname } = useLocation();
   const { t } = useLang();
 
+  useEffect(() => {
+    const d = ref.current;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  /* Passage en grand écran (rotation, fenêtre agrandie) : la barre
+     complète réapparaît, le menu n'a plus lieu d'être. */
+  useEffect(() => {
+    if (!open) return;
+    const wide = window.matchMedia('(min-width: 800px)');
+    const onChange = () => { if (wide.matches) onClose(); };
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
+  }, [open, onClose]);
+
+  /* fermé tout de suite : le focus peut alors aller sur la page ouverte */
+  const leave = () => { ref.current.close(); };
+
   return (
-    <nav className="fsmenu" aria-label={t('Navigation principale', 'Main navigation')}>
-      <div className="fsmenu-list">
+    <dialog className="menu" ref={ref} onClose={onClose} aria-label={t('Menu', 'Menu')}>
+      <div className="menu-top wrap">
+        <span className="brand">{PROFILE.name}</span>
+        <button type="button" className="menu-btn" onClick={leave}>{t('Fermer', 'Close')}</button>
+      </div>
+      <nav className="menu-list wrap" aria-label={t('Pages', 'Pages')}>
         {PAGES.map(l => (
-          <a
-            key={l.idx}
-            href={l.to}
-            className={isActive(pathname, l.to) ? 'current' : undefined}
-            aria-current={isActive(pathname, l.to) ? 'page' : undefined}
-            onClick={e => { e.preventDefault(); go(l.to); }}
-          >
-            <span className="idx">{l.idx}</span>{t(l.label)}<span className="arrow"><Icon name="arrow-up-right" strokeWidth={1.4} /></span>
-          </a>
+          <Link key={l.to} to={l.to} aria-current={isActive(pathname, l.to) ? 'page' : undefined} onClick={leave}>{t(l.label)}</Link>
         ))}
+      </nav>
+      <div className="menu-foot wrap">
+        <a className="link" href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
+        <a className="link" href={PROFILE.phoneHref}>{PROFILE.phone}</a>
       </div>
-      <div className="fsmenu-foot">
-        <div className="col">
-          <span>{t('Recherche', 'Looking for')}</span>
-          <p>{t('Premier poste data — 2028', 'First data role — 2028')}</p>
-        </div>
-        <Socials className="col socials" />
-        <div className="col">
-          <span>{t('Écrire', 'Email')}</span>
-          <a href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
-        </div>
-      </div>
-    </nav>
+    </dialog>
   );
 }

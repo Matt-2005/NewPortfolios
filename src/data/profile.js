@@ -1,71 +1,72 @@
-/* Fiche profil — source unique des infos que les recruteurs cherchent
+/* Fiche profil : source unique des informations que les recruteurs cherchent
    (contact, statut, langues, disponibilité). Tout le site lit ce fichier. */
 
 export const PROFILE = {
+  name: 'Matthew Le',
+  discipline: {
+    fr: 'Ingénierie des données et Business Intelligence',
+    en: 'Data engineering and business intelligence',
+  },
   email: 'contact@matthewle.fr',
   phone: '+33 6 15 80 22 46',
   phoneHref: 'tel:+33615802246',
-  location: { fr: 'Lyon, France · mobile en Suisse', en: 'Lyon, France · open to relocating to Switzerland' },
+  location: { fr: 'Lyon, France', en: 'Lyon, France' },
 
-  /* CV : déposez le fichier PDF à cet endroit — le bouton
+  /* CV : déposez le fichier PDF à cet endroit. Le bouton
      « Télécharger le CV » n'apparaît que si le fichier existe. */
   cv: '/media/cv-matthew-le.pdf',
 
-  /* Liens : remplacez par vos vraies URL de profil.
-     Une entrée avec url: '' est masquée. */
+  /* Une entrée avec url: '' est masquée. */
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/matthewle' },
-    { label: 'GitHub', url: 'https://github.com' },
-    { label: 'YouTube', url: 'https://youtube.com' },
+    { label: 'GitHub', url: 'https://github.com/Matt-2005' },
+    { label: 'YouTube', url: '' },
   ],
 };
 
-/* « Profil en bref » — affiché sur l'accueil et la page contact. */
+/* L'alternance n'existe pas sous ce nom en Suisse : on l'explique là où
+   les expériences sont listées. */
+export const WORK_STUDY = {
+  fr: 'En France, l’alternance associe des études et un emploi en entreprise, menés en parallèle.',
+  en: 'In France, a work-study contract (“alternance”) combines a degree course and a job in a company, in parallel.',
+};
+
+/* « Profil » : affiché sur l'accueil et la page contact. */
 export const FACTS = [
   {
-    k: { fr: 'Poste visé', en: 'Target role' },
-    v: { fr: 'Data Engineer · BI Engineer', en: 'Data Engineer · BI Engineer' },
+    k: { fr: 'Poste recherché', en: 'Position sought' },
+    v: { fr: 'Data engineer ou ingénieur BI', en: 'Data engineer or BI engineer' },
   },
   {
-    k: { fr: 'Expérience', en: 'Experience' },
-    v: {
-      fr: '2e année d’alternance : ingénieur DevOps chez VICAT (2025–2026), puis développeur & ingénieur BI à la SNCF (depuis juillet 2026)',
-      en: '2nd year of work-study: DevOps engineer at VICAT (2025–2026), then developer & BI engineer at SNCF (since July 2026)',
-    },
+    k: { fr: 'Disponibilité', en: 'Availability' },
+    v: { fr: '2028, à l’issue du Master', en: '2028, on completion of the Master’s degree' },
   },
   {
     k: { fr: 'Formation', en: 'Education' },
     v: {
-      fr: 'Master of Engineering, Ingénierie Data — SUPINFO Lyon (4e année sur 5)',
-      en: 'Master of Engineering, Data Engineering — SUPINFO Lyon (year 4 of 5)',
+      fr: 'Master of Engineering, Ingénierie Data, SUPINFO Lyon (4e année sur 5)',
+      en: 'Master of Engineering, Data Engineering, SUPINFO Lyon (year 4 of 5)',
     },
-  },
-  {
-    k: { fr: 'Data & BI', en: 'Data & BI' },
-    v: { fr: 'SQL · PostgreSQL · Python · Power BI (DAX, modèle en étoile)', en: 'SQL · PostgreSQL · Python · Power BI (DAX, star schema)' },
-  },
-  {
-    k: { fr: 'Cloud & DevOps', en: 'Cloud & DevOps' },
-    v: { fr: 'AWS · Terraform · Docker · Kafka · GitLab CI/CD', en: 'AWS · Terraform · Docker · Kafka · GitLab CI/CD' },
   },
   {
     k: { fr: 'Langues', en: 'Languages' },
-    v: { fr: 'Français et russe (langues maternelles) · Anglais (B1–B2)', en: 'French and Russian (native) · English (B1–B2)' },
-  },
-  {
-    k: { fr: 'Statut', en: 'Work status' },
     v: {
-      fr: 'Nationalité française — permis G ou B délivré à l’embauche (libre circulation UE)',
-      en: 'French citizen — G or B permit issued on hiring (EU free movement)',
+      fr: 'Français et russe (langues maternelles), anglais (B1–B2)',
+      en: 'French and Russian (native), English (B1–B2)',
     },
   },
   {
-    k: { fr: 'Localisation', en: 'Location' },
-    v: { fr: 'Lyon · mobile en Suisse romande (Genève, Lausanne)', en: 'Lyon · open to French-speaking Switzerland (Geneva, Lausanne)' },
+    k: { fr: 'Autorisation de travail', en: 'Work authorisation' },
+    v: {
+      fr: 'Nationalité française (UE/AELE : libre circulation) ; permis B ou G selon le lieu de résidence, à demander avec le contrat de travail',
+      en: 'French citizen (EU/EFTA free movement); B or G permit depending on place of residence, to be requested with the employment contract',
+    },
   },
   {
-    k: { fr: 'Disponibilité', en: 'Availability' },
-    v: { fr: 'Premier poste à la fin du Master — 2028', en: "First full-time role after my Master's — 2028" },
-    accent: true,
+    k: { fr: 'Lieu', en: 'Location' },
+    v: {
+      fr: 'Lyon ; mobile en Suisse, notamment à Genève et à Lausanne',
+      en: 'Lyon; open to relocating to Switzerland, including Geneva and Lausanne',
+    },
   },
 ];
