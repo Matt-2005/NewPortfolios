@@ -50,7 +50,7 @@ export default function Projets() {
       </header>
 
       {groups.map((g, i) => (
-        <Section key={g.title.fr} title={t(g.title)} note={i === 0 && g.items[0].type === 'exp' ? t(WORK_STUDY) : undefined}>
+        <Section key={g.title.fr} className="wide" title={t(g.title)} note={i === 0 && g.items[0].type === 'exp' ? t(WORK_STUDY) : undefined}>
           <ul className="rows">{g.items.map(p => <ExperienceRow p={p} key={p.id} />)}</ul>
         </Section>
       ))}

@@ -58,17 +58,20 @@ export const TIMELINE = [
   { id: 'suisse', label: { fr: 'Premier poste en Suisse', en: 'First position in Switzerland' }, start: '2028', end: '2028', yearOnly: true, planned: true },
 ];
 
-/* Repères de l'accueil : quatre faits vérifiables, pas plus. */
+/* Repères de l'accueil : quatre faits vérifiables, pas plus.
+   dots : nombre de points dessinés, égal au nombre affiché ; cols : points par ligne. */
 export const KEY_FIGURES = [
-  { n: { fr: '30', en: '30' }, label: { fr: 'utilisateurs environ pour l’application que je développe à la SNCF : responsables cybersécurité et RSSI', en: 'or so users of the application I develop at SNCF: cybersecurity managers and CISOs' } },
-  { n: { fr: '1 000', en: '1,000' }, label: { fr: 'projets environ suivis dans cette application', en: 'or so projects tracked in that application' } },
+  { dots: 30, cols: 6, n: { fr: '30', en: '30' }, label: { fr: 'utilisateurs environ pour l’application que je développe à la SNCF : responsables cybersécurité et RSSI', en: 'or so users of the application I develop at SNCF: cybersecurity managers and CISOs' } },
+  { dots: 1000, cols: 50, n: { fr: '1 000', en: '1,000' }, label: { fr: 'projets environ suivis dans cette application', en: 'or so projects tracked in that application' } },
   { n: { fr: '2', en: '2' }, label: { fr: 'grands groupes pendant mes études : VICAT, puis SNCF', en: 'large groups during my studies: VICAT, then SNCF' } },
   { n: { fr: '2024', en: '2024' }, label: { fr: 'année où j’ai cofondé une agence web, en parallèle de mes études ; je suis né en 2005', en: 'the year I co-founded a web agency alongside my studies; I was born in 2005' } },
 ];
 
-/* Des premiers projets à l'objectif. Le futur est annoncé comme tel. */
+/* Des premiers projets à l'objectif. Le futur est annoncé comme tel.
+   state : done (fait), now (aujourd'hui, une seule étape), next (à venir). */
 export const TRAJECTORY = [
   {
+    state: 'done',
     when: { fr: '2024 – 2025', en: '2024 – 2025' },
     title: { fr: 'Mener un projet seul', en: 'Running a project alone' },
     text: {
@@ -77,6 +80,7 @@ export const TRAJECTORY = [
     },
   },
   {
+    state: 'done',
     when: { fr: '2025 – 2026', en: '2025 – 2026' },
     title: { fr: 'Faire aboutir un chantier technique', en: 'Seeing a technical project through' },
     text: {
@@ -85,6 +89,7 @@ export const TRAJECTORY = [
     },
   },
   {
+    state: 'now',
     when: { fr: 'Aujourd’hui', en: 'Today' },
     title: { fr: 'Faire le lien entre les utilisateurs et la technique', en: 'Linking users and technology' },
     text: {
@@ -93,6 +98,7 @@ export const TRAJECTORY = [
     },
   },
   {
+    state: 'next',
     when: { fr: 'Prévu en 2027', en: 'Planned for 2027' },
     title: { fr: 'Gérer l’essentiel du projet', en: 'Handling most of the project' },
     text: {
@@ -101,6 +107,7 @@ export const TRAJECTORY = [
     },
   },
   {
+    state: 'next',
     when: { fr: 'Objectif', en: 'Goal' },
     title: { fr: 'Devenir data manager', en: 'Becoming a data manager' },
     text: {

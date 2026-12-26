@@ -6,6 +6,7 @@ import { useFileExists } from '../hooks/useFileExists';
 import { VISIBLE_PROJECTS, childProjects, findProject, logoFor, projectPath } from '../data/projects';
 import ExperienceRow from '../components/ExperienceRow';
 import LiveSite from '../components/LiveSite';
+import PeriodStrip from '../components/PeriodStrip';
 import { Facts } from '../components/ProfileFacts';
 import Section from '../components/Section';
 import NotFound from './NotFound';
@@ -68,6 +69,7 @@ function ProjetPage({ p }) {
           <h1>{title}</h1>
           {isExp && <p className="hero-line">{name}</p>}
         </div>
+        <PeriodStrip to={projectPath(p)} />
         <div className="page-intro">
           {logo && (
             <img
@@ -112,7 +114,7 @@ function ProjetPage({ p }) {
       )}
 
       {children.length > 0 && (
-        <Section title={t('Sites réalisés', 'Websites delivered')}>
+        <Section title={t('Sites réalisés', 'Websites delivered')} className="wide">
           <ul className="rows">{children.map(c => <ExperienceRow p={c} key={c.id} />)}</ul>
         </Section>
       )}

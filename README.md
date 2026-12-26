@@ -18,7 +18,7 @@ npm run preview  # prévisualiser le build → http://localhost:4173
 
 ```
 index.html              entrée Vite : balises de partage, schema.org, polices
-public/fonts/           Libre Caslon Display et Libre Franklin (licence OFL)
+public/fonts/           Archivo et Libre Caslon Display (licence OFL)
 public/media/           photos, logos, CV, film : voir le README dedans
 scripts/check.mjs       contrôles lancés par npm test
 scripts/sitemap.mjs     sitemap.xml, généré après chaque build
@@ -45,17 +45,27 @@ Ce qui n'a pas encore eu lieu porte la mention « prévu » ou « objectif ».
 
 ## Principes de design
 
-- Trame de 12 colonnes : intitulé en colonnes 1–4, contenu en 5–12.
-- Titres en Libre Caslon Display, tout le reste en Libre Franklin.
-- Blanc, gris froid, bleu nuit ; le rouge ne sert qu'à la page active, au
-  curseur de date de la frise et aux erreurs.
-- Pas de carte, d'ombre, de dégradé ni d'animation au défilement. Le mouvement
-  ne suit qu'une action du visiteur.
+- Idée directrice : le vrai parcours, dessiné comme des données, est l'identité
+  graphique. Aucun graphique décoratif : tout vient de `content.js`.
+- Trame de 12 colonnes : intitulé en 1–4 et contenu en 5–12, ou section `wide`
+  (intitulé au-dessus, contenu sur toute la largeur).
+- Archivo pour les titres, le texte et les chiffres (resserrés à 75 %).
+  Libre Caslon Display seulement à partir de 26 px : introductions, date de la
+  frise, e-mail, page suivante.
+- Blanc, gris froid, bleu nuit. Le rouge veut dire « maintenant, et contact » :
+  mois en cours, étape actuelle, bloc contact, page active (et les erreurs).
+- Pas de carte, d'ombre portée ni de dégradé décoratif.
+- Mouvement en CSS seulement : la frise se trace à l'ouverture ; au défilement,
+  les filets se tracent et les blocs montent de 24 px (`animation-timeline`).
+  Le texte n'est jamais masqué, et tout est fixe avec `prefers-reduced-motion`.
 
 ## Signature technique
 
-- **Frise** (`Timeline.jsx`) : dessinée depuis `TIMELINE`. Barre pleine =
-  période effectuée ; trait fin = futur, ou année dont le mois est inconnu.
+- **Frise** (`Timeline.jsx`) : dessinée depuis `TIMELINE`. Une case =
+  un mois ; pleine = effectué, contour = futur ou année dont le mois est inconnu.
+  `PeriodStrip.jsx` en reprend le dessin en petit sur les expériences.
+- **Points** (`DotField.jsx`) : champ `dots` de `KEY_FIGURES`, un point par unité.
+- **Escalier** : `state` de `TRAJECTORY` (`done`, `now`, `next`).
 - **Démonstrations** (`components/demos/`) : champ `demo` d'un projet. Chargées
   seulement sur leur page, avec des données fictives signalées comme telles.
 - **Sites en direct** (`LiveSite.jsx`) : champ `site`. Si un site refuse d'être
