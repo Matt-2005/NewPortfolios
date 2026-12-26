@@ -4,7 +4,7 @@
    - un texte n'existe que dans une langue ;
    - un fichier local cité n'existe pas (sauf CV, film et captures, facultatifs) ;
    - un projet « brouillon » sort en production ;
-   - la frise, une démonstration ou un site sont mal remplis. */
+   - la frise, les points, l'escalier, une démonstration ou un site sont mal remplis. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -100,6 +100,15 @@ expect('le mois courant', at, 47);
 expect('les barres de SUPINFO', segments(entry('supinfo'), at).map(s => [s.from, s.to, s.solid]), [[0, 11, false], [12, 47, true], [48, 71, false]]);
 expect('les barres du futur poste', segments(entry('suisse'), at).map(s => [s.from, s.to, s.solid]), [[60, 71, false]]);
 expect('mars 2026', content.TIMELINE.filter(e => isActiveAt(e, parseMonth('2026-03'), at)).map(e => e.id), ['supinfo', 'webdesignco', 'vicat']);
+
+/* Champs de points et escalier */
+for (const f of content.KEY_FIGURES.filter(x => x.dots)) {
+  for (const l of ['fr', 'en']) if (Number(f.n[l].replace(/\D/g, '')) !== f.dots) errors.push(`content.js : ${f.dots} points dessinés pour « ${f.n[l]} »`);
+  if (!f.cols || f.dots % f.cols) errors.push(`content.js : ${f.dots} points ne remplissent pas des lignes de ${f.cols}`);
+}
+const states = content.TRAJECTORY.map(s => s.state);
+if (states.some(s => !['done', 'now', 'next'].includes(s))) errors.push('content.js : étape de TRAJECTORY sans état valide');
+if (states.filter(s => s === 'now').length !== 1) errors.push('content.js : TRAJECTORY doit avoir une seule étape « now »');
 
 /* Démonstrations et sites */
 for (const p of projects.PROJECTS) {

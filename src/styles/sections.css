@@ -1,11 +1,13 @@
-/* Sections et pages. Même trame partout : intitulé en colonnes 1–4,
-   contenu en colonnes 5–12. */
+/* Sections et pages. Trame de 12 colonnes : intitulé en 1–4 et contenu en 5–12,
+   ou section « wide » : intitulé au-dessus, contenu sur toute la largeur. */
 
 /* — En-têtes de page — */
 .hero, .page-head { padding-top: clamp(48px, 8vw, 112px); padding-bottom: clamp(40px, 5vw, 72px); }
-.hero { row-gap: clamp(28px, 4vw, 56px); }
-.hero h1 { grid-column: 1 / -1; font-size: clamp(3.25rem, 9vw, 7rem); line-height: 0.98; }
-.hero-line { font-size: 1.125rem; font-weight: 500; line-height: 1.45; max-width: 24ch; }
+/* Le nom occupe toute la trame : sa taille suit la largeur de son bloc. */
+.hero { padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(48px, 5vw, 72px); row-gap: clamp(28px, 3vw, 44px); }
+.hero-name { grid-column: 1 / -1; container-type: inline-size; }
+.hero h1 { font-size: 17.5vw; font-size: 20.4cqi; line-height: 0.86; margin-left: -0.06em; white-space: nowrap; }
+.hero-line { font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; max-width: 20ch; }
 .hero > .hero-line { grid-column: 1 / span 4; padding-top: 6px; }
 .hero-body { grid-column: 5 / -1; }
 .page-head { row-gap: 28px; }
@@ -21,9 +23,8 @@
 .logo { height: 48px; width: auto; margin-bottom: 28px; }
 .logo.on-night { height: 72px; padding: 12px 16px; background: var(--night); }
 
-/* — Photographie de l'accueil — */
-.band { max-width: calc(1152px + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
-.band img { width: 100%; aspect-ratio: 9 / 4; object-fit: cover; object-position: 50% 100%; background: var(--night); }
+/* — Photographie de l'accueil, d'un bord à l'autre — */
+.band img { width: 100%; max-height: 86vh; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 100%; background: var(--night); }
 
 /* — Section — */
 .sec { padding-block: var(--space); }
@@ -34,12 +35,18 @@
 .sec-side .note { margin-top: 18px; }
 .sec-main { grid-column: 5 / -1; }
 .sec-main > p + p { margin-top: 20px; }
+.wide .sec-side { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px var(--gap); margin-bottom: clamp(32px, 4vw, 56px); }
+.wide .sec-side h2 { font-size: clamp(2.25rem, 6vw, 5.25rem); line-height: 0.96; max-width: 14em; }
+.wide .sec-side .note { margin: 0; }
+.wide .sec-main { grid-column: 1 / -1; margin-top: 0; }
 .after { margin-top: 28px; }
 .after .link { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* — Registre : période, puis organisation / rôle / contribution — */
-.rows { border-top: 1px solid var(--night); }
-.rows > li { max-width: none; border-bottom: 1px solid var(--rule); }
+/* — Registre : période, puis organisation / rôle / contribution —
+   Les filets sont des pseudo-éléments : ils peuvent se tracer à l'arrivée. */
+.rows { border-top: 2px solid var(--night); }
+.rows > li, .index > div { position: relative; max-width: none; }
+.rows > li::after, .index > div::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--rule); transform-origin: left; }
 .row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--gap); padding-block: 28px; text-decoration: none; }
 .row-when { color: var(--slate); font-size: 0.9375rem; line-height: 1.7rem; }
 .row-body > * { display: block; }
@@ -48,15 +55,56 @@
 .row-role { margin-top: 2px; }
 .row-text { margin-top: 8px; color: var(--slate); max-width: 60ch; }
 
-/* — Compétences (accueil) — */
-.defs { display: grid; grid-template-columns: 1fr 1fr; gap: 44px var(--gap); }
-.defs dt { font-size: 1.1875rem; font-weight: 600; margin-bottom: 8px; }
-.defs dd { color: var(--slate); max-width: 42ch; }
+/* Expériences : la ligne se remplit de bleu nuit au survol et au clavier. */
+.exp-row { position: relative; isolation: isolate; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding-block: clamp(28px, 3vw, 44px); }
+.exp-row::before { content: ''; position: absolute; z-index: -1; inset: 0 -16px; background: var(--night); transform: scaleX(0); transform-origin: left; }
+.exp-row .row-title { font-size: clamp(2rem, 4.5vw, 3.75rem); line-height: 1; letter-spacing: -0.035em; }
+.exp-row .row-role { margin-top: 12px; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; }
+.exp-row .row-when { display: block; }
+.exp-row:focus-visible { color: var(--white); outline-offset: 0; }
+.exp-row:focus-visible::before { transform: none; }
+.exp-row:focus-visible :is(.row-when, .row-text) { color: #c3cad6; }
+
+/* Position de l'expérience entre 2023 et 2028, même dessin que la frise. */
+.strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; max-width: 320px; margin-top: 14px; font-size: 0.875rem; font-stretch: 75%; font-variant-numeric: tabular-nums; line-height: 1; }
+.strip-track { position: relative; height: 12px; }
+.strip-track::before { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: currentColor; opacity: 0.35; }
+.strip-track i { position: absolute; top: 0; bottom: 0; border: 1px solid currentColor; }
+.strip-track i.solid { background: currentColor; }
+.strip-track .now { top: -4px; bottom: -4px; width: 3px; border: 0; background: var(--red); }
+.page-head > .strip { grid-column: 1 / span 4; align-self: start; width: 100%; margin-top: 12px; }
+
+/* — Compétences (accueil) : grand index — */
+.index { border-top: 2px solid var(--night); }
+.index > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); column-gap: var(--gap); padding-block: clamp(24px, 2.6vw, 36px); }
+.index dt { font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+.index .index-desc { color: var(--slate); max-width: 44ch; }
+.index .index-tools { font-weight: 500; }
+
+/* — Escalier : cinq étapes, du premier projet à l'objectif —
+   Trait plein : fait. Rouge : aujourd'hui. Pointillé : à venir. */
+.stairs { display: grid; gap: 36px; }
+.stairs li { max-width: 60ch; padding-left: 20px; border-left: 6px solid var(--night); }
+.stairs .is-now { border-color: var(--red); }
+.stairs .is-next { border-left-style: dashed; border-color: var(--field); }
+.stair-n { display: block; font-size: 4rem; font-weight: 600; font-stretch: 75%; line-height: 0.9; letter-spacing: -0.02em; }
+.stair-when { margin-block: 12px 4px; font-size: 0.9375rem; font-weight: 500; }
+.stairs .is-now :is(.stair-n, .stair-when) { color: var(--red); }
+.stairs .is-next .stair-n { color: var(--slate); }
+.stairs h3 { text-wrap: balance; }
+.stair-text { margin-top: 12px; color: var(--slate); font-size: 1rem; line-height: 1.5; }
+@media (min-width: 1100px) {
+  .stairs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+  .stairs li { margin-top: calc((4 - var(--i)) * 56px); padding: 20px var(--gap) 0 0; border-left: 0; border-top: 6px solid var(--night); }
+  .stairs .is-next { border-top-style: dashed; }
+  .stairs li + li { padding-left: 16px; box-shadow: inset 1px 0 var(--rule); }
+}
 
 /* — Compétences (À propos) et contributions — */
 .skills article, .contribs article { padding-block: 32px; border-top: 1px solid var(--rule); }
 .skills article:first-child, .contribs article:first-child { padding-top: 0; border-top: 0; }
-.skills article { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--gap); }
+.skills article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); column-gap: var(--gap); }
+.tools { font-weight: 500; }
 .skills ul { margin-block: 16px; }
 .skills li { padding-left: 18px; position: relative; color: var(--slate); }
 .skills li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--field); }
@@ -69,7 +117,14 @@
 .facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
 .facts dt { color: var(--slate); }
 
-/* — Contact — */
+/* — Contact : bloc rouge en bas de page — */
+.contact-band, .sec + .contact-band:not(.tint) { padding-block: clamp(64px, 8vw, 120px); background: var(--red); color: var(--white); }
+.contact-band :focus-visible { outline-color: var(--white); }
+.contact-band h2 { grid-column: 1 / span 4; }
+.contact-band .lead, .contact-band .links { grid-column: 5 / -1; }
+.contact-mail { grid-column: 1 / -1; max-width: none; container-type: inline-size; margin-block: clamp(32px, 5vw, 72px); }
+.contact-band .big-mail { margin: 0 0 0 -0.03em; font-size: 11vw; font-size: min(12.2cqi, 9.5rem); line-height: 1.1; white-space: nowrap; text-decoration-color: rgb(255 255 255 / 0.45); text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.contact-band .links a { font-weight: 500; text-decoration-color: rgb(255 255 255 / 0.6); }
 .big-mail {
   display: inline-block; margin-block: 28px 16px; min-height: 44px;
   font-family: var(--serif); font-size: clamp(1.625rem, 4vw, 3rem); line-height: 1.25;
@@ -98,20 +153,27 @@
 .film { width: 100%; aspect-ratio: 16 / 9; margin-top: 32px; background: var(--night); }
 .next { padding-block: 32px; border-top: 1px solid var(--rule); align-items: baseline; }
 .next span { grid-column: 1 / span 4; color: var(--slate); }
-.next a { grid-column: 5 / -1; justify-self: start; font-family: var(--serif); font-size: 2.25rem; line-height: 1.3; text-decoration: none; }
+.next a { grid-column: 5 / -1; justify-self: start; font-family: var(--serif); font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.15; text-decoration: none; }
 
 @media (hover: hover) {
-  .row:hover strong.row-title, .next a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
-  .row-title a:hover, .big-mail:hover, .links a:hover { text-decoration-color: currentColor; }
+  .exp-row:hover { color: var(--white); }
+  .exp-row:hover::before { transform: none; }
+  .exp-row:hover :is(.row-when, .row-text) { color: #c3cad6; }
+  .next a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .row-title a:hover, .big-mail:hover, .links a:hover, .contact-band .big-mail:hover, .contact-band .links a:hover { text-decoration-color: currentColor; }
   .filters button:hover { color: var(--night); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .exp-row::before { transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .exp-row, .exp-row :is(.row-when, .row-text) { transition: color 200ms; }
   .big-mail, .links a, .row-title a, .filters button { transition: color 180ms, text-decoration-color 180ms; }
 }
 
 @media (max-width: 1023px) {
-  .row, .facts > div, .skills article { grid-template-columns: 1fr; }
+  .row:not(.exp-row), .facts > div, .skills article { grid-template-columns: 1fr; }
+  .index > div { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+  .index dt { grid-row: 1 / span 2; }
   .row-when { margin-bottom: 4px; }
   .skills h3 { margin-bottom: 8px; }
 }
@@ -119,16 +181,39 @@
 @media (max-width: 799px) {
   .hero-line { margin-top: 20px; }
   .hero-body, .page-intro { margin-top: 24px; }
-  .band { padding-inline: 0; }
   .band img { aspect-ratio: 1; object-position: 50% 100%; }
   .sec-main { margin-top: 28px; }
-  .defs, .form { grid-template-columns: 1fr; }
-  .defs { gap: 28px; }
+  .wide .sec-side { display: block; }
+  .wide .sec-side .note { margin-top: 16px; }
+  .form, .exp-row, .index > div { grid-template-columns: 1fr; }
+  .index dt { grid-row: auto; }
+  .exp-row .row-when { margin-bottom: 20px; }
+  .page-head > .strip { margin-top: 24px; }
+  .contact-band .lead { margin-top: 24px; }
 }
 
 @media print {
   .hero, .page-head, .sec, .tint { padding-block: 16px; }
   .hero h1, h1 { font-size: 32pt; }
+  .contact-band, .sec + .contact-band:not(.tint) { padding-block: 16px; background: none; color: inherit; }
+  .contact-band .big-mail { font-size: 24pt; }
+  .strip-track i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .band, .film, .form, .filters, .next, .actions { display: none; }
-  .row, .contribs article, .skills article, .facts > div { break-inside: avoid; padding-block: 8px; }
+  .row, .stairs li, .index > div, .contribs article, .skills article, .facts > div { break-inside: avoid; padding-block: 8px; }
 }
+
+/* — À l'arrivée à l'écran : les filets se tracent, les blocs montent de 24 px —
+   Tout en CSS. Le texte reste toujours visible ; sans prise en charge, ou si le
+   visiteur a demandé moins d'animations, la page est simplement fixe. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .figures > div, .stairs li, .rows > li, .index > div, .learn article, .skills article, .contribs article, .wide .sec-side h2 {
+      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 260px;
+    }
+    .rows > li::after, .index > div::after {
+      animation: trace linear both; animation-timeline: view(); animation-range: entry 0% entry 260px;
+    }
+  }
+}
+@keyframes rise { from { transform: translateY(24px); } }
+@keyframes trace { from { transform: scaleX(0); } }

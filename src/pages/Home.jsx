@@ -6,6 +6,7 @@ import { KEY_FIGURES, LEARNING, SKILLS, TRAJECTORY } from '../data/content';
 import { PROFILE, WORK_STUDY } from '../data/profile';
 import ContactBlock from '../components/ContactBlock';
 import CvButton from '../components/CvButton';
+import DotField from '../components/DotField';
 import ExperienceRow from '../components/ExperienceRow';
 import ProfileFacts from '../components/ProfileFacts';
 import Section from '../components/Section';
@@ -24,7 +25,7 @@ export default function Home() {
   return (
     <>
       <section className="hero wrap grid">
-        <h1>{PROFILE.name}</h1>
+        <div className="hero-name"><h1>{PROFILE.name}</h1></div>
         <p className="hero-line">{t(PROFILE.discipline)}</p>
         <div className="hero-body">
           <p className="lead">{t(
@@ -38,16 +39,35 @@ export default function Home() {
         </div>
       </section>
 
+      <Timeline />
+
       <dl className="figures wrap">
         {KEY_FIGURES.map(f => (
-          <div key={f.n.fr}>
+          <div key={f.n.fr} className={f.dots ? 'charted' : undefined}>
             <dt>{t(f.n)}</dt>
-            <dd>{t(f.label)}</dd>
+            <dd>
+              {f.dots && <DotField n={f.dots} cols={f.cols} />}
+              <p>{t(f.label)}</p>
+            </dd>
           </div>
         ))}
       </dl>
 
-      <Timeline />
+      <Section
+        id="trajectoire" className="wide" title={t('Vers la conduite de projet', 'Towards project management')}
+        note={t('Ce que l’on m’a confié, étape par étape, et la suite que je vise.', 'What I have been trusted with, step by step, and where I am heading.')}
+      >
+        <ol className="stairs">
+          {TRAJECTORY.map((s, i) => (
+            <li key={s.title.fr} className={'is-' + s.state} style={{ '--i': i }} aria-current={s.state === 'now' ? 'step' : undefined}>
+              <span className="stair-n" aria-hidden="true">{i + 1}</span>
+              <p className="stair-when">{t(s.when)}</p>
+              <h3>{t(s.title)}</h3>
+              <p className="stair-text">{t(s.text)}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
       <div className="band">
         <picture>
@@ -55,7 +75,7 @@ export default function Home() {
           <img
             src="/media/alpes-large.webp"
             srcSet="/media/alpes-large-800.webp 800w, /media/alpes-large.webp 1500w"
-            sizes="(min-width: 1280px) 1152px, 90vw"
+            sizes="100vw"
             width="1500" height="750" loading="lazy"
             alt={t(
               'Silhouette de Matthew Le sur une crête, face aux montagnes, à l’heure bleue',
@@ -65,24 +85,7 @@ export default function Home() {
         </picture>
       </div>
 
-      <Section
-        id="trajectoire" title={t('Vers la conduite de projet', 'Towards project management')}
-        note={t('Ce que l’on m’a confié, étape par étape, et la suite que je vise.', 'What I have been trusted with, step by step, and where I am heading.')}
-      >
-        <ol className="rows">
-          {TRAJECTORY.map(s => (
-            <li className="row" key={s.title.fr}>
-              <span className="row-when">{t(s.when)}</span>
-              <div className="row-body">
-                <h3 className="row-title">{t(s.title)}</h3>
-                <p className="row-text">{t(s.text)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section id="work" title={t('Expérience', 'Experience')} note={t(WORK_STUDY)}>
+      <Section id="work" className="wide" title={t('Expérience', 'Experience')} note={t(WORK_STUDY)}>
         <ul className="rows">{HOME_PROJECTS.map(p => <ExperienceRow p={p} key={p.id} />)}</ul>
         <p className="after"><Link className="link" to="/projets">{t('Toutes les expériences et réalisations', 'All experience and work')}</Link></p>
       </Section>
@@ -90,23 +93,24 @@ export default function Home() {
       <Section id="apprendre" title={t('Apprendre, puis appliquer', 'Learning, then applying')}>
         <div className="contribs learn">
           {LEARNING.map(l => (
-            <article key={l.what.fr}>
+            <article key={l.what.fr} className={l.next ? 'ongoing' : undefined}>
               <h3>{t(l.what)}</h3>
               <dl>
-                <dt>{l.next ? t('En cours', 'Ongoing') : t('Appris', 'Learned')}</dt><dd>{t(l.how)}</dd>
-                <dt>{l.next ? t('À venir', 'Next') : t('Appliqué', 'Applied')}</dt><dd>{t(l.use)}</dd>
+                <div><dt>{l.next ? t('En cours', 'Ongoing') : t('Appris', 'Learned')}</dt><dd>{t(l.how)}</dd></div>
+                <div><dt>{l.next ? t('À venir', 'Next') : t('Appliqué', 'Applied')}</dt><dd>{t(l.use)}</dd></div>
               </dl>
             </article>
           ))}
         </div>
       </Section>
 
-      <Section id="skills" title={t('Compétences', 'Skills')}>
-        <dl className="defs">
+      <Section id="skills" className="wide" title={t('Compétences', 'Skills')}>
+        <dl className="index">
           {SKILLS.map(s => (
             <div key={s.title.fr}>
               <dt>{t(s.title)}</dt>
-              <dd>{t(s.desc)}</dd>
+              <dd className="index-desc">{t(s.desc)}</dd>
+              <dd className="index-tools"><span className="sr">{t('Outils : ', 'Tools: ')}</span>{s.tools.map(x => t(x)).join(', ')}</dd>
             </div>
           ))}
         </dl>

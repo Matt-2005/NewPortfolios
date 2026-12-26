@@ -60,22 +60,25 @@ export default function Timeline() {
             </div>
           </div>
           <ul className="tl-rows">
-            {TIMELINE.map(e => (
-              <li key={e.id} className={'grid' + (isActiveAt(e, month, now) ? ' on' : '')}>
+            {TIMELINE.map((e, i) => (
+              <li key={e.id} style={{ '--i': i }} className={'grid' + (isActiveAt(e, month, now) ? ' on' : '')}>
                 <p className="tl-label">
                   {e.to ? <Link to={e.to}>{t(e.label)}</Link> : <span>{t(e.label)}</span>}
                   <span className="tl-when">{dates(e, t)}</span>
                 </p>
                 <div className="tl-track" aria-hidden="true">
                   {segments(e, now).map(s => (
-                    <i key={s.from} className={s.solid ? 'solid' : ''} style={{ left: pct(s.from), width: pct(s.to - s.from + 1) }} />
+                    <i key={s.from} className={s.solid ? 'solid' : ''} style={{ left: pct(s.from), width: pct(s.to - s.from + 1), '--n': s.to - s.from + 1 }} />
                   ))}
                 </div>
               </li>
             ))}
           </ul>
           <div className="grid tl-layer tl-over" aria-hidden="true">
-            <div className="tl-scale"><i className="tl-cursor" style={{ left: pct(month + 0.5) }} /></div>
+            <div className="tl-scale">
+              <i className="tl-now" style={{ left: pct(now), '--months': MONTHS }} />
+              {month !== now && <i className="tl-cursor" style={{ left: pct(month + 0.5) }} />}
+            </div>
           </div>
         </div>
 
@@ -83,7 +86,7 @@ export default function Timeline() {
           <div className="tl-slider">
             <input
               id="tl-range" type="range" min="0" max={MONTHS - 1} step="1" value={month}
-              style={{ '--months': MONTHS }}
+              style={{ '--months': MONTHS, '--thumb': month === now ? 'var(--red)' : 'var(--white)' }}
               onChange={e => setMonth(Number(e.target.value))}
               aria-valuetext={date + (list ? ' : ' + summary : '')}
             />
@@ -93,8 +96,8 @@ export default function Timeline() {
             <button type="button" className="link" onClick={() => setMonth(now)}>{t('Aujourd’hui', 'Today')}</button>
           </div>
           <p className="note tl-legend">{t(
-            'Barre pleine : période effectuée. Trait fin : période à venir, ou année dont le mois n’est pas précisé.',
-            'Solid bar: completed period. Thin line: future period, or a year whose month is not specified.'
+            'Une case par mois. Case pleine : période effectuée. Contour : période à venir, ou année dont le mois n’est pas précisé. Rouge : le mois en cours.',
+            'One cell per month. Solid: completed period. Outline: future period, or a year whose month is not specified. Red: the current month.'
           )}</p>
         </div>
       </div>
