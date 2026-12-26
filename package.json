@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "mesure": "node scripts/mesure.mjs",
+    "mesure": "npm run build && node scripts/mesure.mjs && npm run build",
     "test": "node scripts/check.mjs",
     "build": "vite build",
     "preview": "vite preview",

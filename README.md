@@ -11,7 +11,7 @@ npm install      # première fois
 npm run dev      # développement → http://localhost:5173
 npm test         # contrôles (voir plus bas)
 npm run build    # build de production → dist/
-npm run mesure   # Lighthouse sur le build → src/data/mesures.js (Chrome requis)
+npm run mesure   # build, Lighthouse → src/data/mesures.js, puis build (Chrome requis)
 npm run preview  # prévisualiser le build → http://localhost:4173
 ```
 
@@ -56,8 +56,7 @@ legacy/                 ancienne version statique (référence, supprimable)
 - **Sites en direct** (`LiveSite.jsx`) : champ `site`. Si un site refuse d'être
   intégré, mettre `embed: false` : il ne reste que le lien.
 - **Chiffres** (`SiteFigures.jsx`) : relevés dans le navigateur du visiteur.
-  Lighthouse apparaît après `npm run build`, `npm run mesure`, puis un nouveau
-  `npm run build`. Ne jamais remplir `mesures.js` à la main.
+  Lighthouse apparaît après `npm run mesure`. Ne jamais remplir `mesures.js` à la main.
 
 ## Contrôles (`npm test`)
 
