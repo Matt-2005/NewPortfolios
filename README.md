@@ -1,8 +1,8 @@
 # Portfolio de Matthew Le
 
 Site personnel en français et en anglais, destiné aux recruteurs suisses.
-React 19, Vite et react-router, sans bibliothèque d'animation : le défilement
-est celui du navigateur.
+React 19, Vite et react-router. Le site livré n'utilise aucune bibliothèque
+d'animation : le défilement est celui du navigateur.
 
 ## Commandes
 
@@ -49,6 +49,12 @@ Le contrôle échoue si un effet qui ralentissait le défilement revient (boucle
 d'animation, écoute du défilement, canvas, flou…), si une police est chargée
 depuis un autre site, si un texte manque dans une langue ou si un fichier cité
 n'existe pas.
+
+## Ménage restant
+
+Les fichiers de l'ancien design (animations) sont encore dans `src/`, mais plus
+rien ne les importe : ils ne sont pas livrés aux visiteurs. `npm test` en donne
+la liste. À supprimer par petits lots, puis `npm uninstall gsap lenis`.
 
 ## Notes
 

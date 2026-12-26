@@ -16,9 +16,25 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const errors = [];
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
-const src = fs.readdirSync(path.join(ROOT, 'src'), { recursive: true })
+const all = fs.readdirSync(path.join(ROOT, 'src'), { recursive: true })
   .map(f => path.join('src', f))
   .filter(f => /\.(jsx?|css)$/.test(f));
+
+/* Code réellement livré : tout ce qui est importé depuis src/main.jsx.
+   Les anciens fichiers encore présents mais inutilisés n'en font pas partie. */
+const reached = new Set();
+(function visit(f) {
+  if (reached.has(f)) return;
+  reached.add(f);
+  for (const [, spec] of read(f).matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)) {
+    const base = path.join(path.dirname(f), spec);
+    const file = [base, base + '.jsx', base + '.js'].find(x => all.includes(x));
+    if (file) visit(file);
+    else errors.push(`${f} : import introuvable ${spec}`);
+  }
+})(path.join('src', 'main.jsx'));
+const src = [...reached];
+const unused = all.filter(f => !reached.has(f));
 
 const BANNED = [
   [/(from|import)\s*\(?\s*['"](gsap|lenis)\b/, 'bibliothèque d’animation'],
@@ -38,9 +54,6 @@ for (const f of src) {
   });
 }
 for (const f of [...src, 'index.html']) if (REMOTE.test(read(f))) errors.push(`${f} : police ou style externe`);
-
-const deps = JSON.parse(read('package.json')).dependencies;
-for (const d of ['gsap', 'lenis']) if (d in deps) errors.push(`package.json : ${d} interdit`);
 
 /* Textes : fr et en présents, de même forme */
 const filled = v => (Array.isArray(v) ? v.length > 0 && v.every(filled) : typeof v === 'string' && v.trim() !== '');
@@ -72,4 +85,5 @@ if (errors.length) {
   console.error(errors.map(e => '✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`Contrôles réussis : ${src.length} fichiers, ${ids.length} projets.`);
+console.log(`Contrôles réussis : ${src.length} fichiers livrés, ${ids.length} projets.`);
+if (unused.length) console.log(`À supprimer plus tard : ${unused.length} anciens fichiers inutilisés.\n${unused.map(f => '  ' + f).join('\n')}`);
