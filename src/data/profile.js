@@ -4,8 +4,8 @@
 export const PROFILE = {
   name: 'Matthew Le',
   discipline: {
-    fr: 'Ingénierie des données et Business Intelligence',
-    en: 'Data engineering and business intelligence',
+    fr: 'Data, IA et conduite de projet',
+    en: 'Data, AI and project management',
   },
   email: 'contact@matthewle.fr',
   phone: '+33 6 15 80 22 46',
@@ -35,7 +35,11 @@ export const WORK_STUDY = {
 export const FACTS = [
   {
     k: { fr: 'Poste recherché', en: 'Position sought' },
-    v: { fr: 'Data engineer ou ingénieur BI', en: 'Data engineer or BI engineer' },
+    v: { fr: 'Premier poste data : ingénieur BI, data engineer ou chef de projet data junior', en: 'First data position: BI engineer, data engineer or junior data project manager' },
+  },
+  {
+    k: { fr: 'Objectif', en: 'Goal' },
+    v: { fr: 'Data manager, en prenant des responsabilités par étapes', en: 'Data manager, taking on responsibility step by step' },
   },
   {
     k: { fr: 'Disponibilité', en: 'Availability' },
@@ -44,8 +48,8 @@ export const FACTS = [
   {
     k: { fr: 'Formation', en: 'Education' },
     v: {
-      fr: 'Master of Engineering, Ingénierie Data, SUPINFO Lyon (4e année sur 5)',
-      en: 'Master of Engineering, Data Engineering, SUPINFO Lyon (year 4 of 5)',
+      fr: 'Master of Engineering, spécialisation data et IA, SUPINFO Lyon (4e année sur 5)',
+      en: 'Master of Engineering, data and AI specialisation, SUPINFO Lyon (year 4 of 5)',
     },
   },
   {

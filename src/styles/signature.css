@@ -3,6 +3,15 @@
 
 :root { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
 
+/* — Repères : quatre faits, juste après l'introduction — */
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gap); padding-bottom: clamp(40px, 5vw, 72px); }
+.figures dt { font-family: var(--serif); font-size: clamp(2.5rem, 4.5vw, 3.5rem); line-height: 1.1; margin-bottom: 8px; }
+.figures dd { color: var(--slate); font-size: 0.9375rem; line-height: 1.5; max-width: 28ch; }
+
+/* — Apprendre, puis appliquer — */
+.learn dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px var(--gap); }
+.learn dt { color: var(--slate); }
+
 /* — Frise : même trame que les sections, intitulés en 1–4, tracé en 5–12 — */
 .tl { padding-bottom: clamp(48px, 7vw, 96px); }
 .tl .wrap > .tl-head { padding-top: 28px; border-top: 1px solid var(--night); }
@@ -40,6 +49,10 @@
   width: calc(100% - 100% / var(--months) + 20px);
   appearance: none; -webkit-appearance: none; background: none; cursor: ew-resize; touch-action: pan-y;
 }
+/* Focus : un anneau autour du bouton, sans cadre qui couvrirait la légende. */
+.tl-slider input:focus-visible { outline: none; }
+.tl-slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--night); }
+.tl-slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--night); }
 .tl-slider input::-webkit-slider-runnable-track { height: 1px; background: var(--field); }
 .tl-slider input::-moz-range-track { height: 1px; background: var(--field); }
 .tl-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -9.5px; border: 0; border-radius: 50%; background: var(--red); }
@@ -97,10 +110,8 @@
 .live-sizes [aria-pressed='true'] { background: var(--night); color: var(--white); }
 .live-actions .link { display: inline-flex; align-items: center; min-height: 44px; }
 .live-frame { display: block; width: 100%; height: min(720px, 80vh); margin-top: 32px; border: 1px solid var(--field); background: var(--white); }
-.live-frame.phone { max-width: 392px; margin-inline: auto; }
+.live-frame.phone { max-width: 392px; }
 .live-note { max-width: none; margin-top: 12px; }
-
-.figures-intro { margin-bottom: 28px; }
 
 @media (hover: hover) {
   .tl-label a:hover { text-decoration-color: currentColor; }
@@ -113,6 +124,11 @@
   .stages li { transition: border-color 180ms, color 180ms; }
 }
 
+/* Aligné sur la colonne de contenu (5e sur 12). */
+@media (min-width: 800px) {
+  .live-frame.phone, .phone + .live-note { margin-left: calc((100% + var(--gap)) / 3); }
+}
+
 @media (max-width: 1023px) {
   .tl-label { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: 6px; }
 }
@@ -121,7 +137,10 @@
   .tl-read { min-height: 8.75rem; margin-top: 20px; }
   .tl-rows li { padding-block: 4px 10px; }
   .tl-label { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 0; min-height: 44px; }
-  .tl-label > * { background: var(--white); }
+  .tl-label { position: relative; z-index: 1; background: var(--white); } /* le trait rouge passe derrière le texte */
+  .figures { grid-template-columns: 1fr 1fr; }
+  .learn dl { grid-template-columns: 1fr; gap: 0; }
+  .learn dd + dt { margin-top: 10px; }
   .live-sizes { display: none; }
   .demo-bars li { grid-template-columns: 7rem minmax(0, 1fr) 3rem; }
 }

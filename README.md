@@ -11,7 +11,6 @@ npm install      # première fois
 npm run dev      # développement → http://localhost:5173
 npm test         # contrôles (voir plus bas)
 npm run build    # build de production → dist/
-npm run mesure   # build, Lighthouse → src/data/mesures.js, puis build (Chrome requis)
 npm run preview  # prévisualiser le build → http://localhost:4173
 ```
 
@@ -29,7 +28,6 @@ src/
   data/
     profile.js          contact, statut, langues, disponibilité, liens, CV
     content.js          parcours, frise (TIMELINE) et compétences
-    mesures.js          résultats Lighthouse, écrits par npm run mesure
     projects.js         expériences et projets
   components/           Nav, FsMenu (téléphone), Footer, Section, ExperienceRow…
   pages/                /  /a-propos  /projets  /projets/:id  /contact  404
@@ -37,6 +35,13 @@ src/
                         signature.css (frise, démonstrations, code)
 legacy/                 ancienne version statique (référence, supprimable)
 ```
+
+## Message du site
+
+Montrer à un recruteur un profil data et IA qui va vers la conduite de projet,
+avec l'objectif de devenir data manager. Dans `content.js` : `KEY_FIGURES`
+(repères), `TRAJECTORY` (responsabilités), `LEARNING` (appris puis appliqué).
+Ce qui n'a pas encore eu lieu porte la mention « prévu » ou « objectif ».
 
 ## Principes de design
 
@@ -55,8 +60,6 @@ legacy/                 ancienne version statique (référence, supprimable)
   seulement sur leur page, avec des données fictives signalées comme telles.
 - **Sites en direct** (`LiveSite.jsx`) : champ `site`. Si un site refuse d'être
   intégré, mettre `embed: false` : il ne reste que le lien.
-- **Chiffres** (`SiteFigures.jsx`) : relevés dans le navigateur du visiteur.
-  Lighthouse apparaît après `npm run mesure`. Ne jamais remplir `mesures.js` à la main.
 
 ## Contrôles (`npm test`)
 

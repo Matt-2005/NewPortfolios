@@ -35,8 +35,8 @@ export const PROJECTS = [
     company: 'SNCF', demo: 'report',
     name: T('Développeur et ingénieur BI en alternance', 'Developer and BI engineer (work-study)'),
     meta: T(
-      'Je fais évoluer une application interne de suivi de conformité, qui couvre environ 1 000 projets, et je construis le reporting Power BI de la direction.',
-      'I develop an internal compliance-tracking application covering around 1,000 projects, and build the Power BI reporting for senior management.'
+      'Je fais évoluer une application de suivi de conformité utilisée par une trentaine de responsables cybersécurité et de RSSI, pour environ 1 000 projets, et je construis le reporting Power BI de la direction.',
+      'I develop a compliance-tracking application used by around thirty cybersecurity managers and CISOs, covering some 1,000 projects, and build the Power BI reporting for senior management.'
     ),
     tags: ['Power BI', 'DAX', 'SQL', 'PostgreSQL', 'Spring Boot', 'Angular'],
     detail: {
@@ -49,6 +49,7 @@ export const PROJECTS = [
         { k: T('Contrat', 'Contract'), v: T('Alternance, deuxième année d’expérience', 'Work-study, second year of experience') },
         { k: T('Lieu', 'Location'), v: T('Lyon', 'Lyon') },
         { k: T('Équipe', 'Team'), v: T('5 personnes', '5 people') },
+        { k: T('Utilisateurs', 'Users'), v: T('Une trentaine : responsables cybersécurité et RSSI', 'Around thirty: cybersecurity managers and CISOs') },
       ],
       context: [
         T(
@@ -57,6 +58,13 @@ export const PROJECTS = [
         ),
       ],
       missions: [
+        {
+          title: T('Recueil et priorisation des besoins', 'Gathering and prioritising requirements'),
+          text: T(
+            'Je présente les nouveautés aux utilisateurs, recueille leurs retours et évalue la portée de chaque demande. Les priorités et les choix techniques sont arrêtés deux fois par semaine avec mon tuteur et la responsable de projet.',
+            'I demonstrate new features to users, collect their feedback and assess the scope of each request. Priorities and technical choices are settled twice a week with my mentor and the project manager.'
+          ),
+        },
         {
           title: T('Reporting Power BI pour la direction', 'Power BI reporting for senior management'),
           text: T(
@@ -79,10 +87,10 @@ export const PROJECTS = [
           ),
         },
         {
-          title: T('Recueil et priorisation des besoins', 'Gathering and prioritising requirements'),
+          title: T('Vers la gestion du projet', 'Towards managing the project'),
           text: T(
-            'Je présente les nouveautés aux utilisateurs, recueille leurs retours et évalue la portée de chaque demande. Les priorités et les choix techniques sont arrêtés deux fois par semaine avec mon tuteur et la responsable de projet.',
-            'I demonstrate new features to users, collect their feedback and assess the scope of each request. Priorities and technical choices are settled twice a week with my mentor and the project manager.'
+            'En 2027, je dois prendre en charge la plus grande partie de la gestion du projet, toujours en alternance et sous la responsabilité de mon tuteur.',
+            'In 2027, I am due to take on most of the management of the project, still on a work-study contract and under my mentor’s responsibility.'
           ),
         },
       ],

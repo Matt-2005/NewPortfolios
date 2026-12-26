@@ -39,8 +39,8 @@ export default function Contact() {
   useDocumentTitle(
     t('Contact | Matthew Le', 'Contact | Matthew Le'),
     t(
-      'Contacter Matthew Le, ingénierie des données et BI, basé à Lyon et mobile en Suisse : e-mail, téléphone, LinkedIn.',
-      'Contact Matthew Le, data engineering and BI, based in Lyon and open to relocating to Switzerland: email, phone, LinkedIn.'
+      'Contacter Matthew Le, data, IA et conduite de projet, basé à Lyon et mobile en Suisse : e-mail, téléphone, LinkedIn.',
+      'Contact Matthew Le, data, AI and project management, based in Lyon and open to relocating to Switzerland: email, phone, LinkedIn.'
     )
   );
 
@@ -74,8 +74,8 @@ export default function Contact() {
         <h1>{t('Contact', 'Contact')}</h1>
         <div className="page-intro">
           <p className="lead">{t(
-            'Pour un poste en ingénierie des données ou en BI, une question sur mon parcours ou un entretien, écrivez-moi ou appelez-moi.',
-            'For a position in data engineering or BI, a question about my background or an interview, write or call.'
+            'Pour un poste dans la data ou la conduite de projet, une question sur mon parcours ou un entretien, écrivez-moi ou appelez-moi.',
+            'For a data or project management position, a question about my background or an interview, write or call.'
           )}</p>
           <a className="big-mail" href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
           <div className="links">

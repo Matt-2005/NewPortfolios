@@ -41,8 +41,8 @@ export const PARCOURS = [
     period: { fr: 'Depuis 2023', en: 'Since 2023' },
     title: { fr: 'Master of Engineering, SUPINFO Lyon', en: 'Master of Engineering, SUPINFO Lyon' },
     text: {
-      fr: 'Cursus de cinq ans, spécialité Ingénierie Data : bases de données, développement, réseaux et cloud. Président du bureau des étudiants et ambassadeur de l’école.',
-      en: 'Five-year programme, majoring in data engineering: databases, software development, networking and cloud. President of the student union and school ambassador.',
+      fr: 'Cursus de cinq ans, spécialisation data et IA : bases de données, développement, réseaux et cloud. Président du bureau des étudiants et ambassadeur de l’école.',
+      en: 'Five-year programme, specialising in data and AI: databases, software development, networking and cloud. President of the student union and school ambassador.',
     },
   },
 ];
@@ -58,7 +58,91 @@ export const TIMELINE = [
   { id: 'suisse', label: { fr: 'Premier poste en Suisse', en: 'First position in Switzerland' }, start: '2028', end: '2028', yearOnly: true, planned: true },
 ];
 
+/* Repères de l'accueil : quatre faits vérifiables, pas plus. */
+export const KEY_FIGURES = [
+  { n: { fr: '30', en: '30' }, label: { fr: 'utilisateurs environ pour l’application que je développe à la SNCF : responsables cybersécurité et RSSI', en: 'or so users of the application I develop at SNCF: cybersecurity managers and CISOs' } },
+  { n: { fr: '1 000', en: '1,000' }, label: { fr: 'projets environ suivis dans cette application', en: 'or so projects tracked in that application' } },
+  { n: { fr: '2', en: '2' }, label: { fr: 'grands groupes pendant mes études : VICAT, puis SNCF', en: 'large groups during my studies: VICAT, then SNCF' } },
+  { n: { fr: '2024', en: '2024' }, label: { fr: 'année où j’ai cofondé une agence web, en parallèle de mes études ; je suis né en 2005', en: 'the year I co-founded a web agency alongside my studies; I was born in 2005' } },
+];
+
+/* Des premiers projets à l'objectif. Le futur est annoncé comme tel. */
+export const TRAJECTORY = [
+  {
+    when: { fr: '2024 – 2025', en: '2024 – 2025' },
+    title: { fr: 'Mener un projet seul', en: 'Running a project alone' },
+    text: {
+      fr: 'Cofondation de WebDesign&Co, puis site de Hola la Déco : seul en charge du projet, du recueil du besoin à la mise en ligne.',
+      en: 'Co-founding WebDesign&Co, then the Hola la Déco website: sole responsibility, from requirements to launch.',
+    },
+  },
+  {
+    when: { fr: '2025 – 2026', en: '2025 – 2026' },
+    title: { fr: 'Faire aboutir un chantier technique', en: 'Seeing a technical project through' },
+    text: {
+      fr: 'Chez VICAT, montée de version de la passerelle d’API d’un groupe présent dans 12 pays : composants séparés et architecture AWS redéfinie.',
+      en: 'At VICAT, upgrading the API gateway of a group operating in 12 countries: separate components and a redefined AWS architecture.',
+    },
+  },
+  {
+    when: { fr: 'Aujourd’hui', en: 'Today' },
+    title: { fr: 'Faire le lien entre les utilisateurs et la technique', en: 'Linking users and technology' },
+    text: {
+      fr: 'À la SNCF, je présente les nouveautés à des responsables cybersécurité et à des RSSI, je recueille leurs besoins et j’évalue chaque demande. Les priorités se décident deux fois par semaine avec mon tuteur et la responsable de projet.',
+      en: 'At SNCF, I demonstrate new features to cybersecurity managers and CISOs, gather their needs and assess each request. Priorities are settled twice a week with my mentor and the project manager.',
+    },
+  },
+  {
+    when: { fr: 'Prévu en 2027', en: 'Planned for 2027' },
+    title: { fr: 'Gérer l’essentiel du projet', en: 'Handling most of the project' },
+    text: {
+      fr: 'Je dois prendre en charge la plus grande partie de la gestion de ce projet, toujours en alternance et sous la responsabilité de mon tuteur. L’application est appelée à évoluer.',
+      en: 'I am due to take on most of the management of this project, still on a work-study contract and under my mentor’s responsibility. The application is set to grow.',
+    },
+  },
+  {
+    when: { fr: 'Objectif', en: 'Goal' },
+    title: { fr: 'Devenir data manager', en: 'Becoming a data manager' },
+    text: {
+      fr: 'Commencer en 2028 par un poste data en Suisse, au plus près des données et des équipes, puis prendre progressivement la responsabilité de projets et d’une équipe data.',
+      en: 'Start in 2028 with a data position in Switzerland, close to the data and the teams, then gradually take responsibility for projects and a data team.',
+    },
+  },
+];
+
+/* Ce que j'ai appris, et ce que j'en ai fait. */
+export const LEARNING = [
+  {
+    what: { fr: 'AWS, Terraform et GitLab CI/CD', en: 'AWS, Terraform and GitLab CI/CD' },
+    how: { fr: 'Un premier mois d’autoformation chez VICAT, avec les formations officielles AWS.', en: 'A first month of self-study at VICAT, including the official AWS training.' },
+    use: { fr: 'J’ai ensuite remis en état les pipelines, migré une application vers AWS et redéfini en Terraform l’architecture de la passerelle d’API.', en: 'I then repaired the pipelines, migrated an application to AWS and redefined the API gateway’s architecture in Terraform.' },
+  },
+  {
+    what: { fr: 'Power BI et DAX', en: 'Power BI and DAX' },
+    how: { fr: 'Formations de niveaux intermédiaire et expert pendant mon alternance.', en: 'Intermediate and expert training during my work-study contract.' },
+    use: { fr: 'Je construis aujourd’hui le reporting de la direction Cybersécurité de SNCF Holding.', en: 'I now build the reporting for the cybersecurity division of SNCF Holding.' },
+  },
+  {
+    next: true, // pas encore appliqué : affiché « À venir »
+    what: { fr: 'Data et IA', en: 'Data and AI' },
+    how: { fr: 'Spécialisation choisie pour mon Master à SUPINFO Lyon. En cours d’apprentissage : dbt, Airflow et Spark.', en: 'The specialisation I chose for my Master’s at SUPINFO Lyon. Currently learning: dbt, Airflow and Spark.' },
+    use: { fr: 'La data doit devenir ma mission principale à la SNCF.', en: 'Data is due to become my main assignment at SNCF.' },
+  },
+];
+
 export const SKILLS = [
+  {
+    title: { fr: 'Conduite de projet', en: 'Project management' },
+    desc: {
+      fr: 'Je transforme les demandes des utilisateurs en priorités, puis en fonctions livrées, sur une application utilisée par des responsables cybersécurité et des RSSI.',
+      en: 'I turn user requests into priorities, then into delivered features, on an application used by cybersecurity managers and CISOs.',
+    },
+    tools: [{ fr: 'recueil du besoin', en: 'requirements gathering' }, { fr: 'priorisation', en: 'prioritisation' }, { fr: 'démonstrations', en: 'demos' }],
+    points: {
+      fr: ['Démonstrations et recueil des retours', 'Évaluation de la portée de chaque demande', 'Priorités arrêtées avec le tuteur et la responsable de projet', 'Projets clients menés du besoin à la mise en ligne'],
+      en: ['Demos and feedback gathering', 'Assessing the scope of each request', 'Priorities settled with my mentor and the project manager', 'Client projects taken from requirements to launch'],
+    },
+  },
   {
     title: { fr: 'Business Intelligence', en: 'Business intelligence' },
     desc: {
@@ -79,8 +163,20 @@ export const SKILLS = [
     },
     tools: ['SQL', 'PostgreSQL', 'Python', 'Kafka'],
     points: {
-      fr: ['Analyse des temps d’exécution et optimisation des requêtes', 'Modélisation relationnelle', 'Scripts Python de traitement', 'En cours d’apprentissage : dbt, Airflow et Spark'],
-      en: ['Execution-time analysis and query tuning', 'Relational modelling', 'Python processing scripts', 'Currently learning: dbt, Airflow and Spark'],
+      fr: ['Analyse des temps d’exécution et optimisation des requêtes', 'Modélisation relationnelle', 'Scripts Python de traitement'],
+      en: ['Execution-time analysis and query tuning', 'Relational modelling', 'Python processing scripts'],
+    },
+  },
+  {
+    title: { fr: 'Data et IA, en formation', en: 'Data and AI, in training' },
+    desc: {
+      fr: 'C’est la spécialisation de mon Master. Je la complète avec les outils qui alimentent et préparent les données.',
+      en: 'This is the specialisation of my Master’s. I am adding the tools that feed and prepare data.',
+    },
+    tools: ['dbt', 'Airflow', 'Spark'],
+    points: {
+      fr: ['Spécialisation data et IA à SUPINFO Lyon', 'En cours d’apprentissage : dbt, Airflow et Spark'],
+      en: ['Data and AI specialisation at SUPINFO Lyon', 'Currently learning: dbt, Airflow and Spark'],
     },
   },
   {

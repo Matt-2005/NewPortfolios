@@ -4,7 +4,7 @@
    - un texte n'existe que dans une langue ;
    - un fichier local cité n'existe pas (sauf CV, film et captures, facultatifs) ;
    - un projet « brouillon » sort en production ;
-   - la frise, une démonstration, un site ou les mesures Lighthouse sont mal remplis. */
+   - la frise, une démonstration ou un site sont mal remplis. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,6 @@ import * as content from '../src/data/content.js';
 import * as pages from '../src/data/pages.js';
 import * as profile from '../src/data/profile.js';
 import * as projects from '../src/data/projects.js';
-import { MESURES } from '../src/data/mesures.js';
 import { FIRST_YEAR, LAST_YEAR, currentMonth, isActiveAt, parseMonth, segments } from '../src/lib/timeline.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -106,13 +105,6 @@ expect('mars 2026', content.TIMELINE.filter(e => isActiveAt(e, parseMonth('2026-
 for (const p of projects.PROJECTS) {
   if (p.demo && !['report', 'pipeline'].includes(p.demo)) errors.push(`projects.js : démo inconnue « ${p.demo} »`);
   if (p.site && (!/^https:\/\//.test(p.site.url) || typeof p.site.embed !== 'boolean')) errors.push(`projects.js : site mal rempli pour ${p.id}`);
-}
-
-/* Lighthouse : rien, ou une mesure complète */
-if (MESURES !== null) {
-  const m = MESURES;
-  if (!['performance', 'accessibility', 'bestPractices', 'seo'].every(k => Number.isInteger(m[k]) && m[k] >= 0 && m[k] <= 100)
-    || !(m.lcp > 0) || !(m.cls >= 0) || !(m.runs > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(m.date)) errors.push('mesures.js : mesure incomplète, relancer npm run mesure');
 }
 
 if (errors.length) {
