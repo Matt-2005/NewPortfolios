@@ -1,102 +1,80 @@
-import { useRef } from 'react';
-import { useApp } from '../context/AppContext';
+import { Link } from 'react-router-dom';
 import { useLang } from '../i18n/lang';
-import { useReveals } from '../hooks/useReveals';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useProjectMotion } from '../hooks/useProjectMotion';
 import { HOME_PROJECTS } from '../data/projects';
-import Marquee from '../components/Marquee';
-import ProjectCard from '../components/ProjectCard';
-import ProfileFacts from '../components/ProfileFacts';
+import { SKILLS } from '../data/content';
+import { PROFILE, WORK_STUDY } from '../data/profile';
+import ContactBlock from '../components/ContactBlock';
 import CvButton from '../components/CvButton';
-import Footer from '../components/Footer';
-import NextPage from '../components/NextPage';
-import Hero from './home/Hero';
-import Manifesto from './home/Manifesto';
-import ContactSection from './home/ContactSection';
-import Icon from '../components/Icon';
+import ExperienceRow from '../components/ExperienceRow';
+import ProfileFacts from '../components/ProfileFacts';
+import Section from '../components/Section';
 
 export default function Home() {
-  const { go } = useApp();
-  const { lang, t } = useLang();
-  const mainRef = useRef(null);
-  const gridRef = useRef(null);
+  const { t } = useLang();
   useDocumentTitle(
-    t('Matthew LE — Data Engineer & BI · Lyon · Suisse', 'Matthew LE — Data Engineer & BI · Lyon · Switzerland'),
+    t('Matthew Le, ingénierie des données et BI', 'Matthew Le, data engineering and BI'),
     t(
-      'Matthew LE, futur data engineer et ingénieur BI : alternant à la SNCF, Master Ingénierie Data à SUPINFO Lyon. SQL, Power BI, AWS. Mobile en Suisse.',
-      "Matthew LE, aspiring data engineer and BI engineer: work-study at SNCF, Master's in Data Engineering at SUPINFO Lyon. SQL, Power BI, AWS. Open to Switzerland."
+      'Développeur et ingénieur BI en alternance à la SNCF, Master en ingénierie data à SUPINFO Lyon. Recherche un premier poste en Suisse à partir de 2028.',
+      'Developer and BI engineer (work-study) at SNCF, Master’s in data engineering at SUPINFO Lyon. Looking for a first position in Switzerland from 2028.'
     )
   );
-  useReveals(mainRef, lang);
-  useProjectMotion(gridRef);
 
   return (
-    <main ref={mainRef}>
-      {/* Hero et manifeste sont remontés au changement de langue (texte découpé) */}
-      <Hero key={'hero-' + lang} />
-
-      <Marquee
-        seg={<>
-          <span>SQL</span><span className="star"><Icon name="spark" /></span>
-          <span>Python</span><span className="star"><Icon name="spark" /></span>
-          <span>Power BI</span><span className="star"><Icon name="spark" /></span>
-          <span>AWS</span><span className="star"><Icon name="spark" /></span>
-          <span>Kafka</span><span className="star"><Icon name="spark" /></span>
-          <span>ETL <em>&amp;</em> pipelines</span><span className="star"><Icon name="spark" /></span>
-          <span>{t('Modélisation', 'Data modelling')}</span><span className="star"><Icon name="spark" /></span>
-          <span>Data <em>viz</em></span><span className="star"><Icon name="spark" /></span>
-        </>}
-      />
-
-      <Manifesto key={'manifesto-' + lang} />
-
-      <section className="profile wrap" id="profil">
-        <div className="sec-head">
-          <h2 className="line-mask"><span>{t(<>Profil <em>en bref</em></>, <>At a <em>glance</em></>)}</span></h2>
-          <span className="num reveal">{t('(01) — Pour les recruteurs', '(01) — For recruiters')}</span>
+    <>
+      <section className="hero wrap grid">
+        <h1>{PROFILE.name}</h1>
+        <p className="hero-line">{t(PROFILE.discipline)}</p>
+        <div className="hero-body">
+          <p className="lead">{t(
+            'Développeur et ingénieur BI en alternance à la SNCF, je prépare un Master en ingénierie data à SUPINFO Lyon. Je recherche un premier poste en Suisse à partir de 2028.',
+            'I work as a developer and BI engineer at SNCF while completing a Master’s in data engineering at SUPINFO Lyon. I am looking for a first position in Switzerland from 2028.'
+          )}</p>
+          <div className="actions">
+            <Link className="btn solid" to="/contact">{t('Me contacter', 'Get in touch')}</Link>
+            <CvButton />
+          </div>
         </div>
+      </section>
+
+      <div className="band">
+        <picture>
+          <source media="(max-width: 799px)" srcSet="/media/alpes-mobile.webp" width="900" height="1125" />
+          <img
+            src="/media/alpes-large.webp"
+            srcSet="/media/alpes-large-800.webp 800w, /media/alpes-large.webp 1500w"
+            sizes="(min-width: 1280px) 1152px, 90vw"
+            width="1500" height="750" fetchPriority="high"
+            alt={t(
+              'Silhouette de Matthew Le sur une crête, face aux montagnes, à l’heure bleue',
+              'Silhouette of Matthew Le on a ridge, facing the mountains at blue hour'
+            )}
+          />
+        </picture>
+      </div>
+
+      <Section id="work" title={t('Expérience', 'Experience')} note={t(WORK_STUDY)}>
+        <ul className="rows">{HOME_PROJECTS.map(p => <ExperienceRow p={p} key={p.id} />)}</ul>
+        <p className="after"><Link className="link" to="/projets">{t('Toutes les expériences et réalisations', 'All experience and work')}</Link></p>
+      </Section>
+
+      <Section id="skills" title={t('Compétences', 'Skills')}>
+        <dl className="defs">
+          {SKILLS.map(s => (
+            <div key={s.title.fr}>
+              <dt>{t(s.title)}</dt>
+              <dd>{t(s.desc)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="after"><Link className="link" to="/a-propos">{t('Parcours et compétences en détail', 'Background and skills in detail')}</Link></p>
+      </Section>
+
+      <Section id="profil" title={t('Profil', 'Profile')} className="tint">
         <ProfileFacts />
-        <div className="profile-actions reveal">
-          <CvButton />
-          <a className="btn" href="/a-propos" onClick={e => { e.preventDefault(); go('/a-propos'); }}>
-            <span className="fill" /><span className="dot-arrow" /><span className="lbl">{t('Parcours & compétences', 'Background & skills')}</span>
-          </a>
-        </div>
-      </section>
+      </Section>
 
-      <section className="projects wrap" id="work">
-        <div className="sec-head">
-          <h2 className="line-mask"><span>{t(<>Expériences <em>&amp; projets</em></>, <>Experience <em>&amp; projects</em></>)}</span></h2>
-          <span className="num reveal">{t('(02) — Alternances, entrepreneuriat & projets', '(02) — Work-study, entrepreneurship & projects')}</span>
-        </div>
-        <div className="proj-grid" ref={gridRef}>
-          {HOME_PROJECTS.map(p => <ProjectCard p={p} key={p.id} />)}
-        </div>
-        <div style={{ marginTop: 'clamp(40px,6vh,64px)' }} className="reveal">
-          <a
-            className="btn accent"
-            href="/projets"
-            onClick={e => { e.preventDefault(); go('/projets'); }}
-          >
-            <span className="fill" /><span className="dot-arrow" /><span className="lbl">{t('Tout le parcours', 'Full background')}</span>
-          </a>
-        </div>
-      </section>
-
-      <NextPage to="/a-propos" label={t('À propos', 'About')} kicker={t('Parcours année par année, compétences', 'Year-by-year background, skills')} />
-
-      <Marquee
-        dark dir="right" speed={0.6}
-        seg={<>
-          <span>{t(<>Parlons <em>data</em></>, <>Let's talk <em>data</em></>)}</span><span className="star"><Icon name="spark" /></span>
-          <span>Data Engineer · BI</span><span className="star"><Icon name="spark" /></span>
-          <span>{t(<>Cap sur la <em>Suisse</em></>, <>Next stop <em>Switzerland</em></>)}</span><span className="star"><Icon name="spark" /></span>
-        </>}
-      />
-
-      <ContactSection />
-      <Footer />
-    </main>
+      <ContactBlock />
+    </>
   );
 }

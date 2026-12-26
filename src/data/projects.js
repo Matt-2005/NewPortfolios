@@ -1,242 +1,209 @@
 /* Source unique des expériences ET des projets.
-   Chaque entrée a une carte (accueil, /projets) et sa page détaillée
+   Chaque entrée a une ligne (accueil, /projets) et sa page détaillée
    (/projets/<id>). Ordre du tableau = ordre d'affichage.
 
-   type: 'exp'  → expérience pro : carte typographique (entreprise en grand)
-   type: 'proj' → projet : visuel (public/media/projets/…) ou nom en grand
+   type: 'exp'  → expérience professionnelle      type: 'proj' → projet
    parent       → id de l'expérience dont le projet fait partie
                   (ex. les sites clients de WebDesign&Co)
-   home: true   → affiché sur l'accueil      wide: true → pleine largeur
+   home: true   → affiché sur l'accueil
    draft: true  → projet data PROPOSÉ, non réalisé : visible en dev uniquement
    todo         → infos manquantes : liste des questions affichée en dev
                   sur la page du projet (jamais en production)
+   img          → capture facultative, affichée seulement si le fichier existe
 
    detail : contenu de la page
      intro     paragraphe d'ouverture
      facts     fiche [{ k, v }]
      context   paragraphes « Contexte »
-     missions  [{ title, text }] — « Ce que j'ai fait »
+     missions  [{ title, text }] « Contributions »
      results   paragraphes « Résultats »
-     learned   paragraphes « Ce que j'en retiens »
-   Tous les textes sont { fr, en }. */
+   Tous les textes sont { fr, en }.
+
+   Garder la forme « id: '…', » en début de ligne : scripts/sitemap.mjs la lit. */
 
 const T = (fr, en) => ({ fr, en });
 
 export const PROJECTS = [
   /* ——————————————— Expériences ——————————————— */
   {
-    id: 'sncf', type: 'exp', home: true, wide: true, cats: ['exp', 'data'],
-    yr: '2026',
-    period: T('Juil. 2026 — aujourd’hui', 'Jul 2026 — present'),
-    company: 'SNCF', place: T('SNCF Holding · Lyon', 'SNCF Holding · Lyon'),
-    kind: T('Alternance · Direction Cybersécurité', 'Work-study · Cybersecurity division'),
-    name: T(['Développeur & ', 'ingénieur BI'], ['Developer & ', 'BI engineer']),
+    id: 'sncf', type: 'exp', home: true, cats: ['exp', 'data'],
+    period: T('Juillet 2026 – aujourd’hui', 'July 2026 – present'),
+    company: 'SNCF',
+    name: T('Développeur et ingénieur BI en alternance', 'Developer and BI engineer (work-study)'),
     meta: T(
-      "Ma 2e année d'alternance. Dans une équipe de 5 personnes, je fais évoluer PCM, l'application qui centralise la conformité cybersécurité de tous les projets du groupe (environ 1 000 projets), et je construis le reporting Power BI de la direction.",
-      'My second year of work-study. In a five-person team, I develop PCM, the application that centralises cybersecurity compliance for every project in the group (around 1,000 projects), and I build the Power BI reporting for senior management.'
+      'Je fais évoluer une application interne de suivi de conformité, qui couvre environ 1 000 projets, et je construis le reporting Power BI de la direction.',
+      'I develop an internal compliance-tracking application covering around 1,000 projects, and build the Power BI reporting for senior management.'
     ),
     tags: ['Power BI', 'DAX', 'SQL', 'PostgreSQL', 'Spring Boot', 'Angular'],
     detail: {
       intro: T(
-        "Depuis juillet 2026, je travaille à la direction Cybersécurité de la SNCF Holding, à Lyon, sur un poste hybride : développement d'une application métier et Business Intelligence sous Power BI. C'est ma deuxième année d'alternance.",
-        'Since July 2026 I have been working in the cybersecurity division of SNCF Holding in Lyon, in a hybrid role: developing a business application and building Business Intelligence in Power BI. This is my second year of work-study.'
+        'À la direction Cybersécurité de SNCF Holding, à Lyon, je partage mon temps entre le développement d’une application interne et la Business Intelligence.',
+        'In the cybersecurity division of SNCF Holding in Lyon, I divide my time between developing an internal application and business intelligence.'
       ),
       facts: [
-        { k: T('Période', 'Period'), v: T('Juillet 2026 — aujourd’hui', 'July 2026 — present') },
-        { k: T('Contrat', 'Contract'), v: T('Alternance · 2e année d’expérience', 'Work-study · 2nd year of experience') },
-        { k: T('Lieu', 'Location'), v: T('Tour Oxygène, Lyon', 'Tour Oxygène, Lyon') },
-        { k: T('Équipe', 'Team'), v: T('5 personnes, pôle cybersécurité de la Holding', '5 people, Holding cybersecurity unit') },
-        { k: T('Rôle', 'Role'), v: T('Développeur & ingénieur BI', 'Developer & BI engineer') },
+        { k: T('Période', 'Period'), v: T('Juillet 2026 – aujourd’hui', 'July 2026 – present') },
+        { k: T('Contrat', 'Contract'), v: T('Alternance, deuxième année d’expérience', 'Work-study, second year of experience') },
+        { k: T('Lieu', 'Location'), v: T('Lyon', 'Lyon') },
+        { k: T('Équipe', 'Team'), v: T('5 personnes', '5 people') },
       ],
       context: [
         T(
-          'Le groupe SNCF compte environ 284 000 collaborateurs et plusieurs sociétés (SNCF Voyageurs, SNCF Réseau…). La Holding gère les services communs à tout le groupe, dont la cybersécurité. Les infrastructures ferroviaires sont classées d’importance vitale : la SNCF est soumise aux exigences de l’ANSSI, bientôt renforcées par la directive européenne NIS 2.',
-          'The SNCF group has around 284,000 employees and several companies (SNCF Voyageurs, SNCF Réseau…). The Holding runs services shared across the group, including cybersecurity. Rail infrastructure is classified as vital: SNCF must meet ANSSI requirements, soon strengthened by the EU NIS 2 directive.'
-        ),
-        T(
-          'Mon équipe veille à ce que chaque projet informatique des 5 sociétés du groupe suive un parcours de conformité cybersécurité, du cahier des charges à la mise en production : analyse de risque, contrôles et validations.',
-          'My team makes sure every IT project across the group’s five companies follows a cybersecurity compliance path, from specifications to production: risk analysis, controls and sign-offs.'
+          'Le groupe ferroviaire SNCF compte environ 284 000 collaborateurs ; sa Holding assure les services communs, dont la cybersécurité. Mon équipe accompagne la mise en conformité des projets informatiques du groupe, du cahier des charges à la mise en production.',
+          'The SNCF rail group has around 284,000 employees; its Holding provides shared services, including cybersecurity. My team supports the compliance of the group’s IT projects, from specifications to production.'
         ),
       ],
       missions: [
         {
           title: T('Reporting Power BI pour la direction', 'Power BI reporting for senior management'),
           text: T(
-            'Je déploie une application Power BI qui croise les données exportées de PCM avec d’autres sources de la SNCF, pour donner à la direction une vue globale de l’avancement de la sécurité sur tous les projets. Nettoyage des tables importées, modèle en étoile, connexion de plusieurs sources, mesures DAX dynamiques qui suivent les filtres de l’utilisateur. À terme, ce volet data deviendra ma mission principale.',
-            'I am rolling out a Power BI application that combines data exported from PCM with other SNCF sources, giving senior management an overall view of security progress across all projects. Cleaning imported tables, star schema, connecting several sources, dynamic DAX measures that follow the user’s filters. Over time, this data work will become my main mission.'
+            'Je croise les données de l’application avec d’autres sources internes : nettoyage des tables, modèle en étoile et mesures DAX. La direction dispose ainsi d’une vue d’ensemble de l’avancement des projets.',
+            'I combine the application’s data with other internal sources: table cleaning, star schema and DAX measures. This gives senior management an overall view of project progress.'
           ),
         },
         {
-          title: T('Application PCM (Parcours Cyber Métier)', 'PCM application (Cyber compliance path)'),
+          title: T('Évolution de l’application de suivi', 'Development of the tracking application'),
           text: T(
-            'J’ai repris le développement de PCM, l’outil qui centralise toutes les données de conformité cybersécurité des projets du groupe. Il remplace une application Power Apps devenue trop lente face au volume de données. J’en assure le maintien en conditions opérationnelles et j’ajoute les fonctionnalités demandées par les utilisateurs, côté ergonomie comme côté logique métier (Angular, Spring Boot).',
-            'I took over development of PCM, the tool that centralises all cybersecurity compliance data for the group’s projects. It replaced a Power Apps tool that had become too slow for the data volume. I keep it running and add the features users ask for, both UX and business logic (Angular, Spring Boot).'
+            'J’ai repris le développement d’une application Angular et Spring Boot, successeur d’un outil Power Apps. J’en assure la maintenance et j’y ajoute les fonctions demandées par les utilisateurs, avec un contrôle des droits d’accès au niveau de l’API.',
+            'I took over development of an Angular and Spring Boot application that replaced a Power Apps tool. I maintain it and add the features users request, with access rights enforced at API level.'
           ),
         },
         {
-          title: T('Base de données et performance', 'Database and performance'),
+          title: T('Performance de la base de données', 'Database performance'),
           text: T(
-            'La base PostgreSQL recense environ un millier de projets : la moindre erreur de conception ralentirait toute l’application. J’analyse les temps d’exécution et j’optimise les requêtes SQL pour garder un rendu fluide au quotidien. J’explore et j’édite les données avec DBGate, de préférence en SQL.',
-            'The PostgreSQL database holds around a thousand projects: any design mistake would slow the whole application down. I analyse execution times and optimise SQL queries to keep it fast in daily use. I explore and edit data with DBGate, preferably in SQL.'
+            'J’analyse les temps d’exécution et j’optimise les requêtes SQL sur PostgreSQL, afin que l’application reste rapide avec environ 1 000 projets enregistrés.',
+            'I analyse execution times and tune SQL queries on PostgreSQL, so that the application stays fast with around 1,000 projects on record.'
           ),
         },
         {
-          title: T('Sécurité et habilitations', 'Security and access control'),
+          title: T('Recueil et priorisation des besoins', 'Gathering and prioritising requirements'),
           text: T(
-            'L’application recense les failles et mesures de sécurité de tous les projets du groupe : chaque route d’API vérifie que l’utilisateur connecté a bien les droits, et chacun ne voit que son périmètre. Un responsable cybersécurité ne doit jamais accéder aux projets d’une autre filiale.',
-            'The application lists the vulnerabilities and security measures of every project in the group: each API route checks the signed-in user’s rights, and everyone only sees their own scope. A security officer must never access another subsidiary’s projects.'
-          ),
-        },
-        {
-          title: T('Priorisation et rôle produit', 'Prioritisation and product role'),
-          text: T(
-            'Les demandes arrivent sous forme de tickets priorisés, discutés deux fois par semaine avec mon tuteur et la cheffe de projet. Je recueille les retours lors des démonstrations, j’évalue si une demande peut servir à plus d’utilisateurs, et je décide des choix techniques avec mon tuteur. L’équipe me fait monter en compétence vers le rôle de Product Owner.',
-            'Requests come in as prioritised tickets, discussed twice a week with my mentor and the project manager. I collect feedback during demos, assess whether a request can serve more users, and make technical decisions with my mentor. The team is training me towards a Product Owner role.'
+            'Je présente les nouveautés aux utilisateurs, recueille leurs retours et évalue la portée de chaque demande. Les priorités et les choix techniques sont arrêtés deux fois par semaine avec mon tuteur et la responsable de projet.',
+            'I demonstrate new features to users, collect their feedback and assess the scope of each request. Priorities and technical choices are settled twice a week with my mentor and the project manager.'
           ),
         },
       ],
       results: [
         T(
-          'Les responsables cybersécurité retrouvent en un seul endroit l’état d’avancement de tous les projets de leur périmètre, et la direction dispose d’une vue d’ensemble dans Power BI. Les indicateurs suivis : le nombre d’utilisateurs de PCM, la qualité des données et l’usage des tableaux de bord.',
-          'Security officers find the progress of every project in their scope in one place, and senior management gets an overall view in Power BI. What we track: the number of PCM users, data quality and dashboard usage.'
-        ),
-      ],
-      learned: [
-        T(
-          'Travailler en autonomie dans une culture de confiance, gérer mes priorités et mon temps. Et un point à travailler : communiquer davantage en dehors des réunions prévues, pour améliorer mon travail en continu.',
-          'Working autonomously in a culture of trust, managing my own priorities and time. And something I am working on: communicating more outside scheduled meetings, to keep improving my work continuously.'
+          'Les responsables concernés consultent en un seul endroit l’avancement des projets de leur périmètre, et la direction suit l’ensemble dans Power BI.',
+          'The managers concerned can check the progress of projects in their remit in one place, and senior management follows the whole portfolio in Power BI.'
         ),
       ],
     },
+    todo: [
+      'Résultats chiffrés communicables : nombre de tableaux de bord, d’utilisateurs, temps de requête gagné',
+      'La SNCF autorise-t-elle ce niveau de détail ?',
+    ],
   },
   {
     id: 'vicat', type: 'exp', home: true, cats: ['exp'],
-    yr: '2025',
-    period: T('Oct. 2025 — juin 2026', 'Oct 2025 — Jun 2026'),
-    company: 'VICAT', place: T('L’Isle-d’Abeau · DSI', 'L’Isle-d’Abeau · IT department'),
-    kind: T('Alternance · Pôle DevOps', 'Work-study · DevOps team'),
-    name: T(['Ingénieur ', 'DevOps'], ['DevOps ', 'engineer']),
+    period: T('Octobre 2025 – juin 2026', 'October 2025 – June 2026'),
+    company: 'VICAT',
+    name: T('Ingénieur DevOps en alternance', 'DevOps engineer (work-study)'),
     meta: T(
-      "Ma 1re année d'alternance, dans un groupe cimentier international (10 000 collaborateurs, 12 pays dont la Suisse). J'ai fiabilisé les pipelines de déploiement et l'infrastructure AWS, et mené la montée de version de la passerelle d'API du groupe.",
-      'My first year of work-study, in an international cement group (10,000 employees, 12 countries including Switzerland). I made deployment pipelines and AWS infrastructure more reliable, and led the upgrade of the group’s API gateway.'
+      'J’ai fiabilisé les pipelines de déploiement et mené la montée de version de la passerelle d’API d’un groupe cimentier présent dans 12 pays, dont la Suisse.',
+      'I made deployment pipelines more reliable and led the API gateway upgrade for a cement group operating in 12 countries, including Switzerland.'
     ),
-    tags: ['AWS', 'Terraform', 'Docker', 'Kafka', 'GitLab CI/CD'],
+    tags: ['AWS', 'Terraform', 'Docker', 'Kafka', 'WSO2', 'GitLab CI/CD'],
     detail: {
       intro: T(
-        "D'octobre 2025 à juin 2026, j'ai été ingénieur DevOps en alternance à la DSI du groupe VICAT, au siège de L'Isle-d'Abeau. Mon rôle : fluidifier, automatiser et sécuriser le déploiement des applications, entre les équipes de développement et d'exploitation.",
-        "From October 2025 to June 2026 I was a work-study DevOps engineer in the IT department of the VICAT group, at its headquarters in L'Isle-d'Abeau. My job: make application deployment smoother, automated and secure, bridging development and operations teams."
+        'À la direction informatique du groupe VICAT, j’ai automatisé, fiabilisé et sécurisé le déploiement des applications, entre les équipes de développement et d’exploitation.',
+        'In the IT department of the VICAT group, I automated, secured and improved the reliability of application deployments, working between the development and operations teams.'
       ),
       facts: [
-        { k: T('Période', 'Period'), v: T('Octobre 2025 — juin 2026', 'October 2025 — June 2026') },
-        { k: T('Contrat', 'Contract'), v: T('Alternance · 1re année d’expérience', 'Work-study · 1st year of experience') },
-        { k: T('Lieu', 'Location'), v: T('Siège du groupe, L’Isle-d’Abeau (Isère)', 'Group HQ, L’Isle-d’Abeau (Isère)') },
-        { k: T('Équipe', 'Team'), v: T('Pôle DevOps de la DSI', 'DevOps team, IT department') },
-        { k: T('Rythme', 'Schedule'), v: T('2 jours à l’école, 3 jours en entreprise', '2 days at school, 3 days at work') },
+        { k: T('Période', 'Period'), v: T('Octobre 2025 – juin 2026', 'October 2025 – June 2026') },
+        { k: T('Contrat', 'Contract'), v: T('Alternance : 3 jours en entreprise et 2 jours à l’école par semaine', 'Work-study: 3 days at work and 2 days at school per week') },
+        { k: T('Lieu', 'Location'), v: T('L’Isle-d’Abeau (Isère), siège du groupe', 'L’Isle-d’Abeau (Isère, France), group headquarters') },
+        { k: T('Équipe', 'Team'), v: T('Pôle DevOps de la direction informatique', 'DevOps team, IT department') },
       ],
       context: [
         T(
-          'Fondé en 1853, VICAT est l’un des acteurs majeurs des matériaux de construction (ciment, béton, granulats) : plus de 10 000 collaborateurs, 17 cimenteries, une présence dans 12 pays dont la Suisse, et environ 3,9 milliards d’euros de chiffre d’affaires en 2025.',
-          'Founded in 1853, VICAT is a major building materials player (cement, concrete, aggregates): over 10,000 employees, 17 cement plants, operations in 12 countries including Switzerland, and around €3.9 billion in revenue in 2025.'
-        ),
-        T(
-          'Toute l’infrastructure cloud du groupe est hébergée chez AWS. Le pôle DevOps assure la disponibilité, la sécurité et la mise à jour continue des applications métier et des infrastructures qui pilotent les opérations du groupe.',
-          'The group’s entire cloud infrastructure runs on AWS. The DevOps team ensures availability, security and continuous updates for the business applications and infrastructure that run the group’s operations.'
+          'Fondé en 1853, VICAT produit du ciment, du béton et des granulats : plus de 10 000 collaborateurs dans 12 pays, dont la Suisse. Le pôle DevOps assure la disponibilité, la sécurité et la mise à jour des applications du groupe, hébergées chez AWS.',
+          'Founded in 1853, VICAT produces cement, concrete and aggregates, with over 10,000 employees in 12 countries including Switzerland. The DevOps team keeps the group’s applications, hosted on AWS, available, secure and up to date.'
         ),
       ],
       missions: [
         {
-          title: T('Montée de version de WSO2 API Manager', 'WSO2 API Manager upgrade'),
+          title: T('Montée de version de la passerelle d’API', 'API gateway upgrade'),
           text: T(
-            'Mon projet le plus complexe : passer la passerelle d’API du groupe de la version 4.2 à 4.6, pour la sécurité et la performance. La nouvelle version sépare strictement la Gateway, le Traffic Manager et le Control Plane : j’ai restructuré les conteneurs Docker en trois images et redéfini l’architecture AWS en Terraform pour héberger les nouveaux composants.',
-            'My most complex project: upgrading the group’s API gateway from version 4.2 to 4.6, for security and performance. The new version strictly separates the Gateway, Traffic Manager and Control Plane: I restructured the Docker containers into three images and redefined the AWS architecture in Terraform to host the new components.'
-          ),
-        },
-        {
-          title: T('Projet Kafka et harmonisation des environnements', 'Kafka project and environment alignment'),
-          text: T(
-            'Avec Kafka, les applications ne communiquent plus directement : elles publient et s’abonnent à des topics, ce qui rend l’ensemble plus résilient, notamment en cas de coupure réseau entre entités. J’ai aligné les environnements local et de production pour supprimer les bugs liés aux différences de configuration et accélérer les mises en production.',
-            'With Kafka, applications no longer talk to each other directly: they publish and subscribe to topics, which makes the system more resilient, especially during network outages between sites. I aligned local and production environments to remove configuration-related bugs and speed up releases.'
-          ),
-        },
-        {
-          title: T('Migration d’un projet complet vers AWS', 'Full project migration to AWS'),
-          text: T(
-            'Un projet développé hors de l’infrastructure du groupe (front sur Vercel, back sur DigitalOcean, base de données en local) devait rejoindre AWS. J’ai créé toute l’infrastructure nécessaire, migré chaque partie, puis redéployé le projet en production après validation de mon tuteur.',
-            'A project built outside the group’s infrastructure (front end on Vercel, back end on DigitalOcean, local database) had to move to AWS. I built all the required infrastructure, migrated each part, then redeployed it to production after my mentor’s review.'
+            'J’ai fait passer WSO2 API Manager de la version 4.2 à la version 4.6. Cette évolution imposait de séparer les composants : j’ai réparti les conteneurs Docker en trois images et redéfini l’architecture AWS en Terraform, pour une gestion des API plus robuste et plus sûre.',
+            'I upgraded WSO2 API Manager from version 4.2 to 4.6. The new version required separate components: I split the Docker containers into three images and redefined the AWS architecture in Terraform, making API management more robust and secure.'
           ),
         },
         {
           title: T('Fiabilité des pipelines CI/CD', 'CI/CD pipeline reliability'),
           text: T(
-            'J’ai repris les pipelines GitLab de l’ancien alternant : analyser, trouver les points bloquants, corriger les configurations YAML ou Terraform. Un pipeline en échec bloque toutes les équipes de développement.',
-            'I took over the GitLab pipelines from the previous work-study student: analysing them, finding the blockers, fixing YAML or Terraform configurations. A failing pipeline blocks every development team.'
+            'J’ai repris les pipelines GitLab existants, identifié les points de blocage et corrigé les configurations YAML et Terraform, afin que les équipes de développement puissent livrer sans interruption.',
+            'I took over the existing GitLab pipelines, identified the blocking points and corrected the YAML and Terraform configurations, so that development teams could release without interruption.'
           ),
         },
         {
-          title: T('Montée en compétence', 'Ramping up'),
+          title: T('Migration d’une application vers AWS', 'Migration of an application to AWS'),
           text: T(
-            'Le premier mois a été consacré à l’autoformation : GitLab et l’intégration continue, la syntaxe YAML, les formations officielles AWS et Terraform, indispensable pour toutes mes missions.',
-            'The first month was dedicated to self-training: GitLab and continuous integration, YAML, official AWS training and Terraform, which proved essential for all my missions.'
+            'Une application développée hors de l’infrastructure du groupe devait la rejoindre. J’ai créé l’environnement AWS nécessaire, migré l’interface, le serveur et la base de données, puis redéployé l’ensemble en production après validation.',
+            'An application built outside the group’s infrastructure had to be brought in. I created the AWS environment, migrated the front end, back end and database, then redeployed everything to production after review.'
+          ),
+        },
+        {
+          title: T('Messagerie Kafka et alignement des environnements', 'Kafka messaging and environment alignment'),
+          text: T(
+            'Sur un projet d’échanges entre applications par Kafka, j’ai aligné les environnements local et de production, pour supprimer les anomalies dues aux écarts de configuration et accélérer les mises en production.',
+            'On a project connecting applications through Kafka, I aligned the local and production environments to remove faults caused by configuration differences and speed up releases.'
           ),
         },
       ],
       results: [
         T(
-          'Les pipelines repassent, les erreurs de déploiement ont diminué, et la gestion des API est plus robuste et plus sûre depuis la mise à jour de WSO2. L’équipe m’a fait de très bons retours à mon départ.',
-          'Pipelines pass again, deployment errors went down, and API management is more robust and secure since the WSO2 upgrade. The team gave me very positive feedback when I left.'
-        ),
-      ],
-      learned: [
-        T(
-          'Décrire une infrastructure en Terraform oblige à penser chaque règle réseau et chaque permission dès le départ, et aucun secret ne doit apparaître en clair dans un pipeline. J’ai aussi appris qu’une simple migration a toujours beaucoup d’impact : il faut tester, anticiper et documenter.',
-          'Describing infrastructure in Terraform forces you to think through every network rule and permission from the start, and no secret should ever appear in plain text in a pipeline. I also learned that even a simple migration always has a wide impact: you have to test, anticipate and document.'
+          'Les pipelines sont de nouveau opérationnels, les erreurs de déploiement ont diminué et la passerelle d’API a été mise à niveau.',
+          'The pipelines are operational again, deployment errors have decreased and the API gateway has been upgraded.'
         ),
       ],
     },
+    todo: [
+      'Résultats chiffrés communicables : nombre de pipelines, temps de déploiement, taux d’échec avant / après',
+      'VICAT autorise-t-il ce niveau de détail ?',
+    ],
   },
   {
     id: 'webdesignco', type: 'exp', home: true, cats: ['exp', 'dev'],
-    yr: '2024',
-    period: T('2024 — aujourd’hui', '2024 — present'),
-    company: 'WebDesign&Co', place: T('Agence web', 'Web agency'),
-    kind: T('Entrepreneuriat', 'Entrepreneurship'),
-    name: T(['Co-', 'fondateur'], ['Co-', 'founder']),
+    period: T('2024 – aujourd’hui', '2024 – present'),
+    company: 'WebDesign&Co',
+    name: T('Cofondateur', 'Co-founder'),
     meta: T(
-      "Agence de création de sites web professionnels que j'ai cofondée : design sous Figma, développement, maintenance et gestion de l'entreprise. Sites réalisés pour Hola la Déco, Thermipose et GEAE Bâtiment.",
-      'Professional web design agency I co-founded: design in Figma, development, maintenance and running the business. Websites delivered for Hola la Déco, Thermipose and GEAE Bâtiment.'
+      'J’ai cofondé une agence de création de sites web, dont j’assure la conception, le développement, la maintenance et la gestion.',
+      'I co-founded a web design agency, where I handle design, development, maintenance and running the business.'
     ),
     url: 'https://webdesignco.agency/',
-    tags: ['React', 'WordPress', 'Figma', T('Gestion d’entreprise', 'Business management')],
+    tags: ['React', 'WordPress', 'Figma'],
     detail: {
       intro: T(
-        "En 2024, j'ai cofondé WebDesign&Co, une agence de création de sites web professionnels. Je m'occupe du design, du développement et de la maintenance des sites, ainsi que de la gestion de l'entreprise, en parallèle de mes études.",
-        'In 2024 I co-founded WebDesign&Co, a professional web design agency. I handle the design, development and maintenance of the websites, as well as running the business, alongside my studies.'
+        'Agence de création de sites web professionnels, cofondée en 2024 et menée en parallèle de mes études.',
+        'A professional web design agency, co-founded in 2024 and run alongside my studies.'
       ),
       facts: [
-        { k: T('Période', 'Period'), v: T('2024 — aujourd’hui', '2024 — present') },
-        { k: T('Rôle', 'Role'), v: T('Co-fondateur', 'Co-founder') },
-        { k: T('Activité', 'Business'), v: T('Création de sites web professionnels', 'Professional website design and development') },
+        { k: T('Période', 'Period'), v: T('2024 – aujourd’hui', '2024 – present') },
+        { k: T('Rôle', 'Role'), v: T('Cofondateur', 'Co-founder') },
+        { k: T('Activité', 'Business'), v: T('Création et maintenance de sites web', 'Website design, development and maintenance') },
       ],
       missions: [
         {
-          title: T('Le site de l’agence', 'The agency website'),
+          title: T('Sites des clients', 'Client websites'),
           text: T(
-            'Conception sous Figma et développement en React du site de WebDesign&Co, puis maintenance et améliorations continues.',
-            'Designed in Figma and built in React, followed by ongoing maintenance and improvements.'
+            'Je conduis les projets du besoin du client à la mise en ligne : maquettes, développement et suivi.',
+            'I take projects from the client’s requirements to launch: mock-ups, development and follow-up.'
           ),
         },
         {
-          title: T('Les sites de nos clients', 'Client websites'),
+          title: T('Site de l’agence', 'Agency website'),
           text: T(
-            'Du besoin du client à la mise en ligne : maquettes, développement et suivi. Les projets sont détaillés ci-dessous.',
-            'From the client’s needs to launch: mock-ups, development and follow-up. The projects are detailed below.'
+            'J’ai conçu le site sous Figma et l’ai développé en React ; j’en assure la maintenance.',
+            'I designed the website in Figma and built it in React; I also maintain it.'
           ),
         },
         {
-          title: T('La gestion de l’entreprise', 'Running the business'),
+          title: T('Gestion de l’entreprise', 'Running the business'),
           text: T(
-            'Faire vivre une entreprise en parallèle de mes études et de mon alternance.',
-            'Running a company alongside my studies and my work-study role.'
+            'Je participe à la gestion de l’entreprise, en parallèle de mes études et de mon alternance.',
+            'I take part in running the business, alongside my studies and my work-study position.'
           ),
         },
       ],
@@ -250,35 +217,32 @@ export const PROJECTS = [
 
   /* ——————————————— Projets ——————————————— */
   {
-    id: 'hola-la-deco', type: 'proj', parent: 'webdesignco', yr: '2025', cats: ['dev'],
-    period: T('Déc. 2024 — mars 2025', 'Dec 2024 — Mar 2025'),
+    id: 'hola-la-deco', type: 'proj', parent: 'webdesignco', cats: ['dev'],
+    period: T('Décembre 2024 – mars 2025', 'December 2024 – March 2025'),
     img: '/media/projets/hola-la-deco.jpg',
-    kind: T('Site WordPress · WebDesign&Co', 'WordPress website · WebDesign&Co'),
-    role: T('Seul sur le projet', 'Sole developer'),
-    name: T(['Hola ', 'la Déco'], ['Hola ', 'la Déco']),
+    name: T('Hola la Déco', 'Hola la Déco'),
     meta: T(
-      'Conception et développement du site de Hola la Déco sous WordPress, maquettes Figma. Seul sur le projet, de la gestion à la mise en ligne.',
-      'Designed and built the Hola la Déco website on WordPress, with Figma mock-ups. Sole owner of the project, from planning to launch.'
+      'Conception et développement du site WordPress, seul en charge du projet, du recueil du besoin à la mise en ligne.',
+      'Design and development of the WordPress website, with sole responsibility from requirements to launch.'
     ),
-    tags: ['WordPress', 'Figma', T('Gestion de projet', 'Project management')],
+    tags: ['WordPress', 'Figma'],
     detail: {
-      intro: T(
-        'De décembre 2024 à mars 2025, en stage alterné à temps partiel, j’ai conçu et développé le site internet de Hola la Déco avec le CMS WordPress.',
-        'From December 2024 to March 2025, as a part-time internship, I designed and built the Hola la Déco website with the WordPress CMS.'
-      ),
       facts: [
-        { k: T('Période', 'Period'), v: T('Décembre 2024 — mars 2025', 'December 2024 — March 2025') },
+        { k: T('Période', 'Period'), v: T('Décembre 2024 – mars 2025', 'December 2024 – March 2025') },
         { k: T('Cadre', 'Setting'), v: T('Stage à temps partiel', 'Part-time internship') },
-        { k: T('Rôle', 'Role'), v: T('Seul en charge du projet', 'Sole owner of the project') },
+        { k: T('Rôle', 'Role'), v: T('Seul en charge du projet', 'Sole responsibility for the project') },
       ],
       missions: [
         {
-          title: T('Gestion de projet', 'Project management'),
-          text: T('J’ai été seul à piloter le projet, du recueil du besoin à la mise en ligne.', 'I ran the project on my own, from gathering requirements to launch.'),
+          title: T('Conduite du projet', 'Project management'),
+          text: T(
+            'J’ai piloté le projet seul, du recueil du besoin à la mise en ligne.',
+            'I ran the project on my own, from gathering requirements to launch.'
+          ),
         },
         {
           title: T('Maquettes et développement', 'Mock-ups and development'),
-          text: T('Maquettes sous Figma, puis développement du site sous WordPress.', 'Mock-ups in Figma, then development on WordPress.'),
+          text: T('J’ai dessiné les maquettes sous Figma, puis développé le site sous WordPress.', 'I drew the mock-ups in Figma, then built the website in WordPress.'),
         },
       ],
     },
@@ -292,14 +256,9 @@ export const PROJECTS = [
   {
     id: 'thermipose', type: 'proj', parent: 'webdesignco', cats: ['dev'],
     img: '/media/projets/thermipose.jpg',
-    kind: T('Site web · WebDesign&Co', 'Website · WebDesign&Co'),
-    role: T('Conception & développement', 'Design & development'),
-    name: T(['Thermipose', ''], ['Thermipose', '']),
+    name: T('Thermipose', 'Thermipose'),
     meta: T('Site web réalisé pour Thermipose avec WebDesign&Co.', 'Website built for Thermipose with WebDesign&Co.'),
-    tags: ['WebDesign&Co'],
-    detail: {
-      intro: T('Site web réalisé pour Thermipose avec WebDesign&Co.', 'Website built for Thermipose with WebDesign&Co.'),
-    },
+    role: T('Conception et développement', 'Design and development'),
     todo: [
       'Activité de Thermipose et URL du site',
       'Année et durée du projet',
@@ -311,14 +270,9 @@ export const PROJECTS = [
   {
     id: 'geae-batiment', type: 'proj', parent: 'webdesignco', cats: ['dev'],
     img: '/media/projets/geae-batiment.jpg',
-    kind: T('Site web · WebDesign&Co', 'Website · WebDesign&Co'),
-    role: T('Conception & développement', 'Design & development'),
-    name: T(['GEAE ', 'Bâtiment'], ['GEAE ', 'Bâtiment']),
+    name: T('GEAE Bâtiment', 'GEAE Bâtiment'),
     meta: T('Site web réalisé pour GEAE Bâtiment avec WebDesign&Co.', 'Website built for GEAE Bâtiment with WebDesign&Co.'),
-    tags: ['WebDesign&Co'],
-    detail: {
-      intro: T('Site web réalisé pour GEAE Bâtiment avec WebDesign&Co.', 'Website built for GEAE Bâtiment with WebDesign&Co.'),
-    },
+    role: T('Conception et développement', 'Design and development'),
     todo: [
       'Activité de GEAE Bâtiment et URL du site',
       'Année et durée du projet',
@@ -328,52 +282,52 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'cff', type: 'proj', draft: true, yr: '2026', cats: ['data'],
+    id: 'cff', type: 'proj', draft: true, cats: ['data'],
     img: '/media/projets/cff.jpg',
-    kind: T('Pipeline de données · Dashboard', 'Data pipeline · Dashboard'),
+    period: T('2026', '2026'),
+    name: T('Ponctualité CFF', 'SBB punctuality'),
     role: T('Projet personnel', 'Personal project'),
-    name: T(['Ponctualité ', 'CFF'], ['SBB ', 'punctuality']),
     meta: T(
-      "Ingestion quotidienne des données ouvertes de circulation (opentransportdata.swiss), modélisation dans PostgreSQL et dashboard Power BI des retards par ligne et par gare.",
+      'Ingestion quotidienne des données ouvertes de circulation (opentransportdata.swiss), modélisation dans PostgreSQL et tableau de bord Power BI des retards par ligne et par gare.',
       'Daily ingestion of open train data (opentransportdata.swiss), modelling in PostgreSQL and a Power BI dashboard of delays by line and station.'
     ),
     tags: ['Python', 'SQL', 'Power BI'],
   },
   {
-    id: 'logement-ge', type: 'proj', draft: true, yr: '2026', cats: ['data'],
+    id: 'logement-ge', type: 'proj', draft: true, cats: ['data'],
     img: '/media/projets/logement-ge.jpg',
-    kind: T('Modélisation · Business intelligence', 'Data modelling · Business intelligence'),
+    period: T('2026', '2026'),
+    name: T('Logement à Genève', 'Housing in Geneva'),
     role: T('Projet personnel', 'Personal project'),
-    name: T(['Logement à ', 'Genève'], ['Housing in ', 'Geneva']),
     meta: T(
-      "Modèle en étoile construit sur les données de l'OCSTAT : loyers, taux de vacance et construction par commune, restitués dans un tableau de bord interactif.",
+      'Modèle en étoile construit sur les données de l’OCSTAT : loyers, taux de vacance et construction par commune, restitués dans un tableau de bord interactif.',
       'Star schema built on OCSTAT open data: rents, vacancy rates and construction by municipality, delivered as an interactive dashboard.'
     ),
     tags: ['SQL', T('Modèle en étoile', 'Star schema'), 'Power BI'],
   },
   {
-    id: 'energie-ch', type: 'proj', draft: true, yr: '2026', cats: ['data'],
+    id: 'energie-ch', type: 'proj', draft: true, cats: ['data'],
     img: '/media/projets/energie-ch.jpg',
-    kind: T('Streaming · Qualité des données', 'Streaming · Data quality'),
+    period: T('2026', '2026'),
+    name: T('Énergie suisse', 'Swiss energy'),
     role: T('Projet personnel', 'Personal project'),
-    name: T(['Énergie ', 'suisse'], ['Swiss ', 'energy']),
     meta: T(
-      "Production et consommation d'électricité en Suisse (données ouvertes) : ingestion avec Kafka et Python, tests de qualité automatisés et dashboard Power BI.",
+      'Production et consommation d’électricité en Suisse (données ouvertes) : ingestion avec Kafka et Python, tests de qualité automatisés et tableau de bord Power BI.',
       'Electricity production and consumption in Switzerland (open data): ingestion with Kafka and Python, automated data quality checks and a Power BI dashboard.'
     ),
     tags: ['Kafka', 'Python', 'Power BI'],
   },
   {
-    id: 'belki', type: 'proj', yr: '2024', cats: ['dev'],
+    id: 'belki', type: 'proj', cats: ['dev'],
     img: '/media/projets/belki.jpg',
-    kind: T('Site vitrine · Réservation', 'Website · Booking'),
-    role: T('Design + développement', 'Design + development'),
-    name: T(['Cabanes ', 'Belki'], ['Cabanes ', 'Belki']),
+    period: T('2024', '2024'),
+    name: T('Cabanes Belki', 'Cabanes Belki'),
+    role: T('Conception et développement', 'Design and development'),
     meta: T(
-      'Hébergements nature haut de gamme. Site sur-mesure avec moteur de réservation, de la maquette à la mise en production.',
-      'High-end nature lodges. Custom website with a booking engine, from mock-up to production.'
+      'Site sur mesure avec réservation en ligne pour des hébergements en pleine nature, de la maquette à la mise en production.',
+      'Custom website with online booking for nature lodges, from mock-up to production.'
     ),
-    tags: ['React', 'GSAP', 'Design'],
+    tags: ['React', 'GSAP'],
     todo: [
       'Projet réalisé avec WebDesign&Co ? (si oui, je le range avec les autres sites clients)',
       'URL, contexte du client et fonctionnement du moteur de réservation',
@@ -381,16 +335,16 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'petits-reves', type: 'proj', yr: '2024', cats: ['dev'],
+    id: 'petits-reves', type: 'proj', cats: ['dev'],
     img: '/media/projets/petits-reves.jpg',
-    kind: T('Site associatif · Multipage', 'Non-profit website · Multipage'),
+    period: T('2024', '2024'),
+    name: T('Petits Rêves d’Enfants', 'Petits Rêves d’Enfants'),
     role: T('Intégration', 'Front-end integration'),
-    name: T(['Petits Rêves ', "d'Enfants"], ['Petits Rêves ', "d'Enfants"]),
     meta: T(
-      "Plateforme d'une association humanitaire : collecte de dons en ligne, accessibilité et clarté du message.",
-      'Platform for a humanitarian charity: online donations, accessibility and a clear message.'
+      'Site d’une association humanitaire, avec collecte de dons en ligne et une attention portée à l’accessibilité.',
+      'Website for a humanitarian charity, with online donations and attention to accessibility.'
     ),
-    tags: ['CMS', 'SEO', T('Dons en ligne', 'Online donations')],
+    tags: ['CMS', 'SEO'],
     todo: [
       'Projet réalisé avec WebDesign&Co ?',
       'URL, CMS utilisé et ton rôle exact',
@@ -398,36 +352,36 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'above-geneve', type: 'proj', yr: '2025', cats: ['creative'], play: true,
+    id: 'above-geneve', type: 'proj', cats: ['creative'],
     img: '/media/projets/above-lyon.jpg',
-    kind: T('Film FPV · Montage', 'FPV film · Editing'),
-    role: T('Pilote + montage', 'Pilot + editor'),
-    name: T(['Above ', 'Genève'], ['Above ', 'Geneva']),
+    period: T('2025', '2025'),
+    name: T('Above Genève', 'Above Geneva'),
+    role: T('Pilotage du drone et montage', 'Drone pilot and editor'),
     meta: T(
-      'Court-métrage FPV au-dessus de la ville. Tournage drone, étalonnage et montage rythmé au son.',
-      'FPV short film above the city. Drone filming, colour grading and an edit cut to the music.'
+      'Court-métrage tourné au drone FPV au-dessus de la ville : prise de vue, étalonnage et montage.',
+      'Short film shot with an FPV drone above the city: filming, colour grading and editing.'
     ),
-    tags: ['Drone', 'DaVinci', 'Sound design'],
+    tags: ['DaVinci Resolve'],
+    todo: ['Genève ou Lyon ? (l’image attendue s’appelle above-lyon.jpg)', 'Lien vers la vidéo'],
   },
   {
-    id: 'sunset-ride', type: 'proj', yr: '2025', cats: ['creative'], play: true,
+    id: 'sunset-ride', type: 'proj', cats: ['creative'],
     img: '/media/projets/sunset-ride.jpg',
-    kind: T('Vidéo moto · Réalisation', 'Motorbike video · Direction'),
-    role: T('Réalisation + montage', 'Director + editor'),
-    name: T(['450 ', 'Sunset Ride'], ['450 ', 'Sunset Ride']),
+    period: T('2025', '2025'),
+    name: T('450 Sunset Ride', '450 Sunset Ride'),
+    role: T('Réalisation et montage', 'Director and editor'),
     meta: T(
-      'Une sortie au coucher du soleil avec la CFMoto 450SR. Cadrage, vitesse et lumière rasante.',
-      'A sunset ride on the CFMoto 450SR. Framing, speed and low golden light.'
+      'Film d’une sortie à moto au coucher du soleil : réalisation, étalonnage et montage.',
+      'Film of a motorbike ride at sunset: direction, colour grading and editing.'
     ),
-    tags: ['CFMoto', 'Color grade', 'Edit'],
+    todo: ['Lien vers la vidéo'],
   },
 ];
 
-/* Les brouillons ne sortent jamais en production. */
-const SHOW_DRAFTS = import.meta.env.DEV;
-export const VISIBLE_PROJECTS = PROJECTS
-  .filter(p => SHOW_DRAFTS || !p.draft)
-  .map((p, i) => ({ ...p, num: String(i + 1).padStart(2, '0') }));
+/* Les brouillons ne sortent jamais en production.
+   « ?. » : Node lit aussi ce fichier (scripts/check.mjs), sans import.meta.env. */
+const SHOW_DRAFTS = Boolean(import.meta.env?.DEV);
+export const VISIBLE_PROJECTS = PROJECTS.filter(p => SHOW_DRAFTS || !p.draft);
 
 export const HOME_PROJECTS = VISIBLE_PROJECTS.filter(p => p.home);
 
@@ -435,42 +389,29 @@ export const projectPath = p => '/projets/' + p.id;
 export const findProject = id => VISIBLE_PROJECTS.find(p => p.id === id);
 export const childProjects = id => VISIBLE_PROJECTS.filter(p => p.parent === id);
 
-export const FILTERS = [
-  { cat: 'all', label: { fr: 'Tout', en: 'All' } },
-  { cat: 'exp', label: { fr: 'Expériences', en: 'Experience' } },
-  { cat: 'data', label: { fr: 'Data', en: 'Data' } },
-  { cat: 'dev', label: { fr: 'Web & applications', en: 'Web & apps' } },
-  { cat: 'creative', label: { fr: 'Vidéo & drone', en: 'Video & drone' } },
+/* Groupes de la page /projets, dans l'ordre d'affichage. */
+export const GROUPS = [
+  { title: T('Expérience professionnelle', 'Professional experience'), has: p => p.type === 'exp' },
+  { title: T('Sites réalisés pour des clients', 'Client websites'), has: p => p.type === 'proj' && Boolean(p.parent) },
+  { title: T('Autres réalisations', 'Other work'), has: p => p.type === 'proj' && !p.parent },
 ];
 
-/* Scène animée de l'en-tête (affichée tant qu'il n'y a pas de photo) :
-   [scène, graine, couleur d'accent facultative] — voir src/lib/scenes.js */
-const MOTION = {
-  sncf: ['flow', 1],            // données → tableau de bord
-  vicat: ['network', 2],        // messages Kafka entre serveurs
-  webdesignco: ['layout', 3],   // maquettes de sites
-  'hola-la-deco': ['layout', 4, 'oklch(0.64 0.11 195)'],  // bleu-vert
-  thermipose: ['layout', 5, 'oklch(0.64 0.19 30)'],       // orange chaud
-  'geae-batiment': ['layout', 6, 'oklch(0.74 0.15 75)'],  // ambre chantier
-  belki: ['layout', 7, 'oklch(0.6 0.12 150)'],             // vert forêt
-  'petits-reves': ['layout', 8, 'oklch(0.64 0.15 330)'],   // rose-violet
-  cff: ['chart', 9],
-  'logement-ge': ['chart', 10],
-  'energie-ch': ['chart', 11],
-  'above-geneve': ['flight', 12],
-  'sunset-ride': ['flight', 13],
-};
-export const motionFor = p => MOTION[p.id] || [p.cats.includes('data') ? 'chart' : 'layout', p.id.length];
+export const FILTERS = [
+  { cat: 'all', label: T('Tout', 'All') },
+  { cat: 'exp', label: T('Expériences', 'Experience') },
+  { cat: 'data', label: T('Data', 'Data') },
+  { cat: 'dev', label: T('Web et applications', 'Web and applications') },
+  { cat: 'creative', label: T('Vidéo', 'Video') },
+];
 
-/* Logos des entreprises, intégrés aux scènes animées. Versions optimisées
-   (480 px max, WebP) dans public/media/logos/ ; les originaux restent dans public/media/.
-   tone 'light' : logo clair → posé sur une plaque sombre quand le fond est clair. */
+/* Logos (480 px max, WebP) affichés sur les pages détaillées.
+   tone 'light' : logo clair, posé sur un fond bleu nuit. */
 const LOGOS = {
-  sncf: { src: '/media/logos/sncf.webp' },
-  vicat: { src: '/media/logos/vicat.webp' },
-  webdesignco: { src: '/media/logos/webdesignco.webp' },
-  'hola-la-deco': { src: '/media/logos/hola-la-deco.webp', tone: 'light' },
-  thermipose: { src: '/media/logos/thermipose.webp' },
-  'geae-batiment': { src: '/media/logos/geae-batiment.webp' },
+  sncf: { src: '/media/logos/sncf.webp', w: 480, h: 251 },
+  vicat: { src: '/media/logos/vicat.webp', w: 480, h: 414 },
+  webdesignco: { src: '/media/logos/webdesignco.webp', w: 150, h: 150 },
+  'hola-la-deco': { src: '/media/logos/hola-la-deco.webp', w: 480, h: 362, tone: 'light' },
+  thermipose: { src: '/media/logos/thermipose.webp', w: 480, h: 448 },
+  'geae-batiment': { src: '/media/logos/geae-batiment.webp', w: 178, h: 130 },
 };
 export const logoFor = p => LOGOS[p.id] || null;
