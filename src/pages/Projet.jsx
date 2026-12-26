@@ -1,12 +1,26 @@
+import { Suspense, lazy } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLang } from '../i18n/lang';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFileExists } from '../hooks/useFileExists';
 import { VISIBLE_PROJECTS, childProjects, findProject, logoFor, projectPath } from '../data/projects';
 import ExperienceRow from '../components/ExperienceRow';
+import LiveSite from '../components/LiveSite';
 import { Facts } from '../components/ProfileFacts';
 import Section from '../components/Section';
 import NotFound from './NotFound';
+
+/* Démonstrations : chargées seulement sur leur page. Si le fichier ne peut pas
+   être chargé (réseau coupé), un message remplace la démo, pas toute la page. */
+const demo = load => lazy(() => load().catch(() => ({ default: DemoError })));
+const DEMOS = {
+  report: demo(() => import('../components/demos/ReportDemo')),
+  pipeline: demo(() => import('../components/demos/PipelineDemo')),
+};
+function DemoError() {
+  const { t } = useLang();
+  return <p>{t('La démonstration n’a pas pu être chargée. Rechargez la page pour réessayer.', 'The demo could not be loaded. Reload the page to try again.')}</p>;
+}
 
 /* Page détaillée d'une expérience ou d'un projet : /projets/:id */
 export default function Projet() {
@@ -26,6 +40,7 @@ function ProjetPage({ p }) {
   const { t } = useLang();
   const isExp = p.type === 'exp';
   const logo = logoFor(p);
+  const Demo = DEMOS[p.demo];
   const d = p.detail || {};
   const name = t(p.name);
   const title = isExp ? p.company : name;
@@ -61,13 +76,21 @@ function ProjetPage({ p }) {
             />
           )}
           <p className="lead">{t(d.intro || p.meta)}</p>
-          {p.url && <p><a className="link" href={p.url} target="_blank" rel="noreferrer">{t('Consulter le site', 'Visit the website')}</a></p>}
+          {p.url && !p.site && <p><a className="link" href={p.url} target="_blank" rel="noreferrer">{t('Consulter le site', 'Visit the website')}</a></p>}
         </div>
       </header>
 
       {p.img && <Capture src={p.img} alt={t('Capture : ', 'Screenshot: ') + title} />}
 
       {facts.length > 0 && <Section title={t('Fiche', 'Key facts')} className="tint"><Facts items={facts} /></Section>}
+
+      {Demo && (
+        <Section title={t('Démonstration', 'Demonstration')}>
+          <Suspense fallback={<p className="demo-wait">{t('Chargement…', 'Loading…')}</p>}><Demo /></Suspense>
+        </Section>
+      )}
+
+      {p.site && <LiveSite site={p.site} name={title} />}
 
       {d.context && (
         <Section title={t('Contexte', 'Context')}>

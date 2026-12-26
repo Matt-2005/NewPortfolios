@@ -9,6 +9,8 @@ import CvButton from '../components/CvButton';
 import ExperienceRow from '../components/ExperienceRow';
 import ProfileFacts from '../components/ProfileFacts';
 import Section from '../components/Section';
+import SiteFigures from '../components/SiteFigures';
+import Timeline from '../components/Timeline';
 
 export default function Home() {
   const { t } = useLang();
@@ -37,6 +39,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Timeline />
+
       <div className="band">
         <picture>
           <source media="(max-width: 799px)" srcSet="/media/alpes-mobile.webp" width="900" height="1125" />
@@ -44,7 +48,7 @@ export default function Home() {
             src="/media/alpes-large.webp"
             srcSet="/media/alpes-large-800.webp 800w, /media/alpes-large.webp 1500w"
             sizes="(min-width: 1280px) 1152px, 90vw"
-            width="1500" height="750" fetchPriority="high"
+            width="1500" height="750" loading="lazy"
             alt={t(
               'Silhouette de Matthew Le sur une crête, face aux montagnes, à l’heure bleue',
               'Silhouette of Matthew Le on a ridge, facing the mountains at blue hour'
@@ -69,6 +73,8 @@ export default function Home() {
         </dl>
         <p className="after"><Link className="link" to="/a-propos">{t('Parcours et compétences en détail', 'Background and skills in detail')}</Link></p>
       </Section>
+
+      <SiteFigures />
 
       <Section id="profil" title={t('Profil', 'Profile')} className="tint">
         <ProfileFacts />

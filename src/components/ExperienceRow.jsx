@@ -14,6 +14,8 @@ export default function ExperienceRow({ p }) {
           <strong className="row-title">{p.company || t(p.name)}</strong>
           {p.company && <span className="row-role">{t(p.name)}</span>}
           <span className="row-text">{t(p.meta)}</span>
+          {p.demo && <span className="row-demo">{t('Avec une démonstration à essayer', 'With a demo to try')}</span>}
+          {p.site?.embed && <span className="row-demo">{t('Site à essayer sur la page', 'Website to try on the page')}</span>}
         </span>
       </Link>
     </li>

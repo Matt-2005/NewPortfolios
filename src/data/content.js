@@ -1,4 +1,4 @@
-/* Contenus éditoriaux : parcours et compétences (FR / EN). */
+/* Contenus éditoriaux : parcours, frise et compétences (FR / EN). */
 
 export const PARCOURS = [
   {
@@ -45,6 +45,17 @@ export const PARCOURS = [
       en: 'Five-year programme, majoring in data engineering: databases, software development, networking and cloud. President of the student union and school ambassador.',
     },
   },
+];
+
+/* Frise de l'accueil. Dates : 'AAAA-MM', ou 'AAAA' avec yearOnly quand le mois
+   n'est pas connu. end: null → en cours. planned → pas encore commencé. */
+export const TIMELINE = [
+  { id: 'supinfo', label: { fr: 'SUPINFO Lyon', en: 'SUPINFO Lyon' }, start: '2023', end: '2028', yearOnly: true },
+  { id: 'webdesignco', label: { fr: 'WebDesign&Co', en: 'WebDesign&Co' }, start: '2024', end: null, yearOnly: true, to: '/projets/webdesignco' },
+  { id: 'hola-la-deco', label: { fr: 'Hola la Déco', en: 'Hola la Déco' }, start: '2024-12', end: '2025-03', to: '/projets/hola-la-deco' },
+  { id: 'vicat', label: { fr: 'VICAT', en: 'VICAT' }, start: '2025-10', end: '2026-06', to: '/projets/vicat' },
+  { id: 'sncf', label: { fr: 'SNCF', en: 'SNCF' }, start: '2026-07', end: null, to: '/projets/sncf' },
+  { id: 'suisse', label: { fr: 'Premier poste en Suisse', en: 'First position in Switzerland' }, start: '2028', end: '2028', yearOnly: true, planned: true },
 ];
 
 export const SKILLS = [

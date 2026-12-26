@@ -39,6 +39,13 @@ export default function Projets() {
             ))}
           </div>
           <p className="sr" role="status">{visible.length} {t('résultats affichés', 'results shown')}</p>
+          <div className="sql">
+            {t('Équivalent SQL', 'SQL equivalent')}
+            <code>
+              SELECT * FROM experiences{cat !== 'all' && <> WHERE '{cat}' = ANY(domaines)</>};
+              {' '}-- {visible.length} {visible.length > 1 ? t('lignes', 'rows') : t('ligne', 'row')}
+            </code>
+          </div>
         </div>
       </header>
 

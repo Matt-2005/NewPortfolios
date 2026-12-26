@@ -11,6 +11,7 @@ npm install      # première fois
 npm run dev      # développement → http://localhost:5173
 npm test         # contrôles (voir plus bas)
 npm run build    # build de production → dist/
+npm run mesure   # Lighthouse sur le build → src/data/mesures.js (Chrome requis)
 npm run preview  # prévisualiser le build → http://localhost:4173
 ```
 
@@ -27,11 +28,13 @@ src/
   i18n/lang.jsx         langue FR / EN : t('fr', 'en') ou t({ fr, en })
   data/
     profile.js          contact, statut, langues, disponibilité, liens, CV
-    content.js          parcours et compétences
+    content.js          parcours, frise (TIMELINE) et compétences
+    mesures.js          résultats Lighthouse, écrits par npm run mesure
     projects.js         expériences et projets
   components/           Nav, FsMenu (téléphone), Footer, Section, ExperienceRow…
   pages/                /  /a-propos  /projets  /projets/:id  /contact  404
-  styles/               base.css (éléments communs), sections.css (pages)
+  styles/               base.css (éléments communs), sections.css (pages),
+                        signature.css (frise, démonstrations, code)
 legacy/                 ancienne version statique (référence, supprimable)
 ```
 
@@ -39,9 +42,22 @@ legacy/                 ancienne version statique (référence, supprimable)
 
 - Trame de 12 colonnes : intitulé en colonnes 1–4, contenu en 5–12.
 - Titres en Libre Caslon Display, tout le reste en Libre Franklin.
-- Blanc, gris froid, bleu nuit ; le rouge ne sert qu'à la page active et aux
-  erreurs du formulaire.
-- Pas de carte, d'ombre, de dégradé ni d'animation au défilement.
+- Blanc, gris froid, bleu nuit ; le rouge ne sert qu'à la page active, au
+  curseur de date de la frise et aux erreurs.
+- Pas de carte, d'ombre, de dégradé ni d'animation au défilement. Le mouvement
+  ne suit qu'une action du visiteur.
+
+## Signature technique
+
+- **Frise** (`Timeline.jsx`) : dessinée depuis `TIMELINE`. Barre pleine =
+  période effectuée ; trait fin = futur, ou année dont le mois est inconnu.
+- **Démonstrations** (`components/demos/`) : champ `demo` d'un projet. Chargées
+  seulement sur leur page, avec des données fictives signalées comme telles.
+- **Sites en direct** (`LiveSite.jsx`) : champ `site`. Si un site refuse d'être
+  intégré, mettre `embed: false` : il ne reste que le lien.
+- **Chiffres** (`SiteFigures.jsx`) : relevés dans le navigateur du visiteur.
+  Lighthouse apparaît après `npm run build`, `npm run mesure`, puis un nouveau
+  `npm run build`. Ne jamais remplir `mesures.js` à la main.
 
 ## Contrôles (`npm test`)
 
