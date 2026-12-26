@@ -5,6 +5,7 @@ import { LangProvider } from './i18n/lang';
 import App from './App';
 import './styles/base.css';
 import './styles/sections.css';
+import './styles/signature.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

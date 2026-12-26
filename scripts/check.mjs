@@ -3,7 +3,8 @@
    - une police ou un style est chargé depuis un autre site ;
    - un texte n'existe que dans une langue ;
    - un fichier local cité n'existe pas (sauf CV, film et captures, facultatifs) ;
-   - un projet « brouillon » sort en production. */
+   - un projet « brouillon » sort en production ;
+   - la frise, une démonstration ou un site sont mal remplis. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ import * as content from '../src/data/content.js';
 import * as pages from '../src/data/pages.js';
 import * as profile from '../src/data/profile.js';
 import * as projects from '../src/data/projects.js';
+import { FIRST_YEAR, LAST_YEAR, currentMonth, isActiveAt, parseMonth, segments } from '../src/lib/timeline.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const errors = [];
@@ -80,6 +82,30 @@ for (const f of [...src, 'index.html', 'public/site.webmanifest']) {
 if (projects.VISIBLE_PROJECTS.some(p => p.draft)) errors.push('projects.js : un brouillon est visible en production');
 const ids = projects.PROJECTS.map(p => p.id);
 if (new Set(ids).size !== ids.length) errors.push('projects.js : identifiant en double');
+
+/* Frise du parcours */
+const visibleIds = projects.VISIBLE_PROJECTS.map(p => p.id);
+for (const e of content.TIMELINE) {
+  const where = `content.js : frise « ${e.id} »`;
+  const format = e.yearOnly ? /^\d{4}$/ : /^\d{4}-(0[1-9]|1[0-2])$/;
+  if (!format.test(e.start) || (e.end !== null && !format.test(e.end))) { errors.push(`${where} : date invalide`); continue; }
+  if ([e.start, e.end].some(d => d && (+d.slice(0, 4) < FIRST_YEAR || +d.slice(0, 4) > LAST_YEAR))) errors.push(`${where} : date hors de la frise`);
+  if (e.end && parseMonth(e.start) > parseMonth(e.end, true)) errors.push(`${where} : fin avant le début`);
+  if (e.to && !visibleIds.includes(e.to.replace('/projets/', ''))) errors.push(`${where} : lien vers un projet inconnu`);
+}
+const at = currentMonth(new Date(2026, 11, 15)); // décembre 2026
+const entry = id => content.TIMELINE.find(e => e.id === id);
+const expect = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) errors.push(`timeline.js : ${what} donne ${JSON.stringify(got)}`); };
+expect('le mois courant', at, 47);
+expect('les barres de SUPINFO', segments(entry('supinfo'), at).map(s => [s.from, s.to, s.solid]), [[0, 11, false], [12, 47, true], [48, 71, false]]);
+expect('les barres du futur poste', segments(entry('suisse'), at).map(s => [s.from, s.to, s.solid]), [[60, 71, false]]);
+expect('mars 2026', content.TIMELINE.filter(e => isActiveAt(e, parseMonth('2026-03'), at)).map(e => e.id), ['supinfo', 'webdesignco', 'vicat']);
+
+/* Démonstrations et sites */
+for (const p of projects.PROJECTS) {
+  if (p.demo && !['report', 'pipeline'].includes(p.demo)) errors.push(`projects.js : démo inconnue « ${p.demo} »`);
+  if (p.site && (!/^https:\/\//.test(p.site.url) || typeof p.site.embed !== 'boolean')) errors.push(`projects.js : site mal rempli pour ${p.id}`);
+}
 
 if (errors.length) {
   console.error(errors.map(e => '✗ ' + e).join('\n'));

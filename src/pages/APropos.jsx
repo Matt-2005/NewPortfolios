@@ -26,12 +26,12 @@ export default function APropos() {
         <h1>{t('À propos', 'About')}</h1>
         <div className="page-intro">
           <p className="lead">{t(
-            'Je suis étudiant en quatrième année de Master of Engineering à SUPINFO Lyon, spécialité Ingénierie Data, et en deuxième année d’alternance.',
-            'I am a fourth-year Master of Engineering student at SUPINFO Lyon, majoring in data engineering, and in my second year of work-study.'
+            'Je suis en quatrième année de Master of Engineering à SUPINFO Lyon, avec une spécialisation data et IA, et en deuxième année d’alternance. Je m’oriente vers la conduite de projets data.',
+            'I am a fourth-year Master of Engineering student at SUPINFO Lyon, specialising in data and AI, and in my second year of work-study. I am moving towards managing data projects.'
           )}</p>
           <p>{t(
-            'Chez VICAT puis à la SNCF, j’ai travaillé sur des systèmes que d’autres avaient construits et dont des équipes entières dépendent. J’y ai pris l’habitude de comprendre l’existant, de documenter et de tester avant de modifier. Je souhaite mettre cette méthode au service d’une équipe data en Suisse.',
-            'At VICAT and then at SNCF, I have worked on systems built by others, on which whole teams depend. There I learned to understand what exists, document and test before making changes. I would like to bring this approach to a data team in Switzerland.'
+            'Chez VICAT puis à la SNCF, j’ai travaillé sur des systèmes que d’autres avaient construits et dont des équipes entières dépendent. J’y ai pris l’habitude de comprendre l’existant, de documenter et de tester avant de modifier. Je souhaite mettre cette méthode au service d’une équipe data en Suisse, et devenir à terme data manager.',
+            'At VICAT and then at SNCF, I have worked on systems built by others, on which whole teams depend. There I learned to understand what exists, document and test before making changes. I would like to bring this approach to a data team in Switzerland and, in time, become a data manager.'
           )}</p>
         </div>
       </header>

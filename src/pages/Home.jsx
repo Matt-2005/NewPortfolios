@@ -2,21 +2,22 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../i18n/lang';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { HOME_PROJECTS } from '../data/projects';
-import { SKILLS } from '../data/content';
+import { KEY_FIGURES, LEARNING, SKILLS, TRAJECTORY } from '../data/content';
 import { PROFILE, WORK_STUDY } from '../data/profile';
 import ContactBlock from '../components/ContactBlock';
 import CvButton from '../components/CvButton';
 import ExperienceRow from '../components/ExperienceRow';
 import ProfileFacts from '../components/ProfileFacts';
 import Section from '../components/Section';
+import Timeline from '../components/Timeline';
 
 export default function Home() {
   const { t } = useLang();
   useDocumentTitle(
-    t('Matthew Le, ingénierie des données et BI', 'Matthew Le, data engineering and BI'),
+    t('Matthew Le, data, IA et conduite de projet', 'Matthew Le, data, AI and project management'),
     t(
-      'Développeur et ingénieur BI en alternance à la SNCF, Master en ingénierie data à SUPINFO Lyon. Recherche un premier poste en Suisse à partir de 2028.',
-      'Developer and BI engineer (work-study) at SNCF, Master’s in data engineering at SUPINFO Lyon. Looking for a first position in Switzerland from 2028.'
+      'Data, IA et conduite de projet : en alternance à la SNCF et en Master à SUPINFO Lyon. Recherche un premier poste data en Suisse à partir de 2028.',
+      'Data, AI and project management: work-study at SNCF and Master’s at SUPINFO Lyon. Looking for a first data position in Switzerland from 2028.'
     )
   );
 
@@ -27,8 +28,8 @@ export default function Home() {
         <p className="hero-line">{t(PROFILE.discipline)}</p>
         <div className="hero-body">
           <p className="lead">{t(
-            'Développeur et ingénieur BI en alternance à la SNCF, je prépare un Master en ingénierie data à SUPINFO Lyon. Je recherche un premier poste en Suisse à partir de 2028.',
-            'I work as a developer and BI engineer at SNCF while completing a Master’s in data engineering at SUPINFO Lyon. I am looking for a first position in Switzerland from 2028.'
+            'À la SNCF, je développe une application utilisée par des responsables cybersécurité et des RSSI, et j’en construis le reporting. En Master à SUPINFO Lyon, je me spécialise en data et IA. Je cherche un premier poste data en Suisse à partir de 2028, avec un objectif : devenir data manager.',
+            'At SNCF, I develop an application used by cybersecurity managers and CISOs, and build its reporting. In my Master’s at SUPINFO Lyon, I specialise in data and AI. I am looking for a first data position in Switzerland from 2028, with one goal: becoming a data manager.'
           )}</p>
           <div className="actions">
             <Link className="btn solid" to="/contact">{t('Me contacter', 'Get in touch')}</Link>
@@ -37,6 +38,17 @@ export default function Home() {
         </div>
       </section>
 
+      <dl className="figures wrap">
+        {KEY_FIGURES.map(f => (
+          <div key={f.n.fr}>
+            <dt>{t(f.n)}</dt>
+            <dd>{t(f.label)}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <Timeline />
+
       <div className="band">
         <picture>
           <source media="(max-width: 799px)" srcSet="/media/alpes-mobile.webp" width="900" height="1125" />
@@ -44,7 +56,7 @@ export default function Home() {
             src="/media/alpes-large.webp"
             srcSet="/media/alpes-large-800.webp 800w, /media/alpes-large.webp 1500w"
             sizes="(min-width: 1280px) 1152px, 90vw"
-            width="1500" height="750" fetchPriority="high"
+            width="1500" height="750" loading="lazy"
             alt={t(
               'Silhouette de Matthew Le sur une crête, face aux montagnes, à l’heure bleue',
               'Silhouette of Matthew Le on a ridge, facing the mountains at blue hour'
@@ -53,9 +65,40 @@ export default function Home() {
         </picture>
       </div>
 
+      <Section
+        id="trajectoire" title={t('Vers la conduite de projet', 'Towards project management')}
+        note={t('Ce que l’on m’a confié, étape par étape, et la suite que je vise.', 'What I have been trusted with, step by step, and where I am heading.')}
+      >
+        <ol className="rows">
+          {TRAJECTORY.map(s => (
+            <li className="row" key={s.title.fr}>
+              <span className="row-when">{t(s.when)}</span>
+              <div className="row-body">
+                <h3 className="row-title">{t(s.title)}</h3>
+                <p className="row-text">{t(s.text)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       <Section id="work" title={t('Expérience', 'Experience')} note={t(WORK_STUDY)}>
         <ul className="rows">{HOME_PROJECTS.map(p => <ExperienceRow p={p} key={p.id} />)}</ul>
         <p className="after"><Link className="link" to="/projets">{t('Toutes les expériences et réalisations', 'All experience and work')}</Link></p>
+      </Section>
+
+      <Section id="apprendre" title={t('Apprendre, puis appliquer', 'Learning, then applying')}>
+        <div className="contribs learn">
+          {LEARNING.map(l => (
+            <article key={l.what.fr}>
+              <h3>{t(l.what)}</h3>
+              <dl>
+                <dt>{l.next ? t('En cours', 'Ongoing') : t('Appris', 'Learned')}</dt><dd>{t(l.how)}</dd>
+                <dt>{l.next ? t('À venir', 'Next') : t('Appliqué', 'Applied')}</dt><dd>{t(l.use)}</dd>
+              </dl>
+            </article>
+          ))}
+        </div>
       </Section>
 
       <Section id="skills" title={t('Compétences', 'Skills')}>

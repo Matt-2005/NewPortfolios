@@ -11,6 +11,10 @@
                   sur la page du projet (jamais en production)
    img          → capture facultative, affichée seulement si le fichier existe
 
+   demo         → démonstration jouable : 'report' ou 'pipeline'
+   site         → { url, embed } : site en ligne ; embed: true permet de
+                  l'essayer dans la page (false : lien seul)
+
    detail : contenu de la page
      intro     paragraphe d'ouverture
      facts     fiche [{ k, v }]
@@ -28,11 +32,11 @@ export const PROJECTS = [
   {
     id: 'sncf', type: 'exp', home: true, cats: ['exp', 'data'],
     period: T('Juillet 2026 – aujourd’hui', 'July 2026 – present'),
-    company: 'SNCF',
+    company: 'SNCF', demo: 'report',
     name: T('Développeur et ingénieur BI en alternance', 'Developer and BI engineer (work-study)'),
     meta: T(
-      'Je fais évoluer une application interne de suivi de conformité, qui couvre environ 1 000 projets, et je construis le reporting Power BI de la direction.',
-      'I develop an internal compliance-tracking application covering around 1,000 projects, and build the Power BI reporting for senior management.'
+      'Je fais évoluer une application de suivi de conformité utilisée par une trentaine de responsables cybersécurité et de RSSI, pour environ 1 000 projets, et je construis le reporting Power BI de la direction.',
+      'I develop a compliance-tracking application used by around thirty cybersecurity managers and CISOs, covering some 1,000 projects, and build the Power BI reporting for senior management.'
     ),
     tags: ['Power BI', 'DAX', 'SQL', 'PostgreSQL', 'Spring Boot', 'Angular'],
     detail: {
@@ -45,6 +49,7 @@ export const PROJECTS = [
         { k: T('Contrat', 'Contract'), v: T('Alternance, deuxième année d’expérience', 'Work-study, second year of experience') },
         { k: T('Lieu', 'Location'), v: T('Lyon', 'Lyon') },
         { k: T('Équipe', 'Team'), v: T('5 personnes', '5 people') },
+        { k: T('Utilisateurs', 'Users'), v: T('Une trentaine : responsables cybersécurité et RSSI', 'Around thirty: cybersecurity managers and CISOs') },
       ],
       context: [
         T(
@@ -53,6 +58,13 @@ export const PROJECTS = [
         ),
       ],
       missions: [
+        {
+          title: T('Recueil et priorisation des besoins', 'Gathering and prioritising requirements'),
+          text: T(
+            'Je présente les nouveautés aux utilisateurs, recueille leurs retours et évalue la portée de chaque demande. Les priorités et les choix techniques sont arrêtés deux fois par semaine avec mon tuteur et la responsable de projet.',
+            'I demonstrate new features to users, collect their feedback and assess the scope of each request. Priorities and technical choices are settled twice a week with my mentor and the project manager.'
+          ),
+        },
         {
           title: T('Reporting Power BI pour la direction', 'Power BI reporting for senior management'),
           text: T(
@@ -75,10 +87,10 @@ export const PROJECTS = [
           ),
         },
         {
-          title: T('Recueil et priorisation des besoins', 'Gathering and prioritising requirements'),
+          title: T('Vers la gestion du projet', 'Towards managing the project'),
           text: T(
-            'Je présente les nouveautés aux utilisateurs, recueille leurs retours et évalue la portée de chaque demande. Les priorités et les choix techniques sont arrêtés deux fois par semaine avec mon tuteur et la responsable de projet.',
-            'I demonstrate new features to users, collect their feedback and assess the scope of each request. Priorities and technical choices are settled twice a week with my mentor and the project manager.'
+            'En 2027, je dois prendre en charge la plus grande partie de la gestion du projet, toujours en alternance et sous la responsabilité de mon tuteur.',
+            'In 2027, I am due to take on most of the management of the project, still on a work-study contract and under my mentor’s responsibility.'
           ),
         },
       ],
@@ -97,7 +109,7 @@ export const PROJECTS = [
   {
     id: 'vicat', type: 'exp', home: true, cats: ['exp'],
     period: T('Octobre 2025 – juin 2026', 'October 2025 – June 2026'),
-    company: 'VICAT',
+    company: 'VICAT', demo: 'pipeline',
     name: T('Ingénieur DevOps en alternance', 'DevOps engineer (work-study)'),
     meta: T(
       'J’ai fiabilisé les pipelines de déploiement et mené la montée de version de la passerelle d’API d’un groupe cimentier présent dans 12 pays, dont la Suisse.',
@@ -172,7 +184,7 @@ export const PROJECTS = [
       'J’ai cofondé une agence de création de sites web, dont j’assure la conception, le développement, la maintenance et la gestion.',
       'I co-founded a web design agency, where I handle design, development, maintenance and running the business.'
     ),
-    url: 'https://webdesignco.agency/',
+    site: { url: 'https://webdesignco.agency/', embed: true },
     tags: ['React', 'WordPress', 'Figma'],
     detail: {
       intro: T(
@@ -256,11 +268,11 @@ export const PROJECTS = [
   {
     id: 'thermipose', type: 'proj', parent: 'webdesignco', cats: ['dev'],
     img: '/media/projets/thermipose.jpg',
+    site: { url: 'https://thermipose.fr/', embed: true },
     name: T('Thermipose', 'Thermipose'),
     meta: T('Site web réalisé pour Thermipose avec WebDesign&Co.', 'Website built for Thermipose with WebDesign&Co.'),
     role: T('Conception et développement', 'Design and development'),
     todo: [
-      'Activité de Thermipose et URL du site',
       'Année et durée du projet',
       'Ton rôle exact et la stack (React ? WordPress ?)',
       'Fonctionnalités clés et un résultat concret',
@@ -320,6 +332,7 @@ export const PROJECTS = [
   {
     id: 'belki', type: 'proj', cats: ['dev'],
     img: '/media/projets/belki.jpg',
+    site: { url: 'https://cabanebelki.matthewle.fr/', embed: true },
     period: T('2024', '2024'),
     name: T('Cabanes Belki', 'Cabanes Belki'),
     role: T('Conception et développement', 'Design and development'),
@@ -330,7 +343,7 @@ export const PROJECTS = [
     tags: ['React', 'GSAP'],
     todo: [
       'Projet réalisé avec WebDesign&Co ? (si oui, je le range avec les autres sites clients)',
-      'URL, contexte du client et fonctionnement du moteur de réservation',
+      'Contexte du client et fonctionnement du moteur de réservation',
       'Une capture d’écran : public/media/projets/belki.jpg',
     ],
   },
