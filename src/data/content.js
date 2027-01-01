@@ -197,8 +197,8 @@ export const SKILLS = [
   {
     title: { fr: 'Développement d’applications', en: 'Application development' },
     desc: {
-      fr: 'Je reprends et fais évoluer des applications en production : Angular et Spring Boot à la SNCF, React pour WebDesign&Co.',
-      en: 'I take over and extend applications in production: Angular and Spring Boot at SNCF, React for WebDesign&Co.',
+      fr: 'Je reprends et fais évoluer une application Angular et Spring Boot à la SNCF. J’ai aussi développé en React pour WebDesign&Co.',
+      en: 'I take over and extend an Angular and Spring Boot application at SNCF. I also built in React for WebDesign&Co.',
     },
     tools: ['Angular', 'Spring Boot', 'Java', 'React', 'Git'],
     points: {
