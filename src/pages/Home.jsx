@@ -44,7 +44,7 @@ const CHAPTERS = {
   A: {
     label: { fr: 'Langues', en: 'Languages' }, to: '/a-propos#langues',
     text: { fr: 'Français et russe depuis toujours, anglais B1–B2.', en: 'French and Russian are native, English is B1–B2.' },
-    link: { fr: 'Les trois, dans le texte', en: 'All three, in their own words' },
+    link: { fr: 'Les trois, dans le texte', en: 'Read all three' },
   },
   B: {
     label: { fr: 'Suisse 2028', en: 'Switzerland' }, to: '/contact',
@@ -64,39 +64,35 @@ function Hero() {
   const chapters = Object.fromEntries(Object.entries(CHAPTERS).map(([k, v]) => [k, { label: t(v.label) }]));
   return (
     <section className="hero">
-      <div className="wrap hero-text">
-        <div className="hero-id">
-          <h1>{PROFILE.name}</h1>
-          <div className="hero-line">
-            <p>{t(
-              'Développeur et ingénieur BI en alternance à la SNCF. Je cherche un premier poste data en Suisse pour 2028.',
-              'Developer and BI engineer on a work-study contract at SNCF. Looking for a first data position in Switzerland in 2028.'
-            )}</p>
-            <div className="actions">
-              <PageLink className="btn" to="/contact">{t('Me contacter', 'Get in touch')}</PageLink>
-              <CvButton />
-            </div>
+      <div className="hero-id">
+        <h1>{PROFILE.name}</h1>
+        <div className="hero-line">
+          <p>{t(
+            'Développeur et ingénieur BI en alternance à la SNCF. Je cherche un premier poste data en Suisse pour 2028.',
+            'Developer and BI engineer on a work-study contract at SNCF. Looking for a first data position in Switzerland in 2028.'
+          )}</p>
+          <div className="actions">
+            <PageLink className="btn" to="/contact">{t('Me contacter', 'Get in touch')}</PageLink>
+            <CvButton />
+            <SoundButton />
           </div>
-        </div>
-        <div className="chapter">
-          <div aria-live="polite">
-            {c ? (
-              <div key={note} className="chapter-in">
-                <h2>{t(c.label)}</h2>
-                <p>{t(c.text)}</p>
-                <PageLink className="link" to={c.to}>{t(c.link)}</PageLink>
-              </div>
-            ) : (
-              <div>
-                <h2>{t('Appuyez sur une touche', 'Press a key')}</h2>
-                <p>{t('Les blanches racontent mon parcours. Les noires, ce que je fais pour le plaisir.', 'The white keys tell my story. The black ones are what I do for fun.')}</p>
-              </div>
-            )}
-          </div>
-          <SoundButton />
         </div>
       </div>
       <Keyboard eager chapters={chapters} selected={note} onSelect={setNote} label={t('Clavier de piano : mon parcours et mes passions', 'Piano keyboard: my story and my interests')} />
+      <div className="chapter" aria-live="polite">
+        {c ? (
+          <div key={note} className="chapter-in">
+            <h2>{t(c.label)}</h2>
+            <p>{t(c.text)}</p>
+            <PageLink className="link" to={c.to}>{t(c.link)}</PageLink>
+          </div>
+        ) : (
+          <div>
+            <h2>{t('Appuyez sur une touche', 'Press a key')}</h2>
+            <p>{t('Les blanches racontent mon parcours. Les noires, ce que je fais pour le plaisir.', 'The white keys tell my story. The black ones are what I do for fun.')}</p>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

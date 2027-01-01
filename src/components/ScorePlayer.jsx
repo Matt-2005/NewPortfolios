@@ -25,11 +25,16 @@ export default function ScorePlayer() {
   const done = useRef(0); // notes déjà programmées jusqu'à cet instant
 
   useEffect(() => {
-    const a = head.current.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], { duration: DURATION, fill: 'both' });
+    /* Mouvement réduit : la tête saute d'un mois au suivant au lieu de glisser. Le son reste. */
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const easing = () => (reduced.matches ? `steps(${MONTHS}, end)` : 'linear');
+    const a = head.current.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], { duration: DURATION, fill: 'both', easing: easing() });
     a.pause();
     a.currentTime = (today + 0.5) * MONTH_MS;
     anim.current = a;
-    return () => { a.cancel(); stopAll(); };
+    const change = () => a.effect.updateTiming({ easing: easing() });
+    reduced.addEventListener('change', change);
+    return () => { reduced.removeEventListener('change', change); a.cancel(); stopAll(); };
   }, [today]);
 
   useEffect(() => {
@@ -42,7 +47,8 @@ export default function ScorePlayer() {
       }
       done.current = Math.max(done.current, at + AHEAD);
       setMonth(Math.min(MONTHS - 1, Math.floor(at / MONTH_MS)));
-      if (at >= DURATION) setStatus('idle');
+      // sans pause, une animation finie repart seule dès qu'on déplace le curseur
+      if (at >= DURATION) { anim.current.pause(); setStatus('idle'); }
     };
     tick();
     const id = setInterval(tick, 60);
@@ -55,6 +61,7 @@ export default function ScorePlayer() {
 
   const seek = m => {
     stopAll();
+    if (status !== 'playing') anim.current.pause();
     anim.current.currentTime = (m + (status === 'playing' ? 0 : 0.5)) * MONTH_MS;
     done.current = m * MONTH_MS;
     setMonth(m);

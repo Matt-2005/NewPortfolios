@@ -148,6 +148,7 @@ main:focus { outline: none; }
 
 /* — Son actif : bouton toujours à l'écran — */
 .mute { position: fixed; z-index: 6; right: 16px; bottom: 16px; min-height: 48px; padding: 0 20px; border-radius: 4px 4px 12px 12px; background: var(--ink); color: var(--ivory); box-shadow: 0 0 0 2px var(--ivory); font-size: 1rem; font-weight: 560; }
+[data-sound-near] .mute { display: none; }
 .sound { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 1rem; }
 
 /* — Pied de page — */

@@ -36,11 +36,15 @@ function geometry(view) {
       // poly : bas gauche, bas droit, arête avant droite, … , arête avant gauche
       const right = poly[2], left = poly[poly.length - 1];
       const r2 = poly[3], l2 = poly[poly.length - 2];
-      if (view === 'wide') { // sur la face avant de la touche
-        Object.assign(g, { lx: pc((left[0] - x0) / bw * 100), lw: pc((right[0] - left[0]) / bw * 100), ly: pc((right[1] - y0) / bh * 100), lh: pc((h * 0.875 - right[1]) / bh * 100) });
-      } else { // couchée sur l'ivoire, entre la touche noire et le bord
+      const deep = Math.max(r2[1], l2[1]); // pied des touches noires
+      if (view === 'wide') {
+        // couchée sur l'ivoire, devant les touches noires : visible même si le bas du clavier dépasse de l'écran
+        const mid = h * 0.64, half = h * 0.06;
+        const edge = (near, far) => near[0] + (far[0] - near[0]) * (near[1] - mid) / (near[1] - far[1]);
+        const xl = edge(left, l2), xr = edge(right, r2);
+        Object.assign(g, { lx: pc((xl - x0) / bw * 100), lw: pc((xr - xl) / bw * 100), ly: pc((mid - half - y0) / bh * 100), lh: pc(2 * half / bh * 100) });
+      } else { // dans la longueur de la touche
         const lean = (r2[1] > l2[1] ? r2[0] - right[0] : l2[0] - left[0]) / 2;
-        const deep = Math.max(r2[1], l2[1]);
         Object.assign(g, { lx: pc((left[0] + lean - x0) / bw * 100), lw: pc((right[0] - left[0]) / bw * 100), ly: pc((deep - y0) / bh * 100), lh: pc((right[1] - deep) / bh * 100) });
       }
     }
