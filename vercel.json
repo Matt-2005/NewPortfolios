@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/projets/above-geneve", "destination": "/projets", "permanent": true },
+    { "source": "/projets/sunset-ride", "destination": "/projets", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {

@@ -63,7 +63,7 @@ export default function PipelineDemo() {
         'A miniature pipeline: run it, then try again with an error to see what protects production.'
       )}</p>
       <div className="actions demo-run">
-        <button type="button" className="btn solid" onClick={start}>{run.status === 'idle' ? t('Lancer', 'Run') : t('Relancer', 'Run again')}</button>
+        <button type="button" className="btn" onClick={start}>{run.status === 'idle' ? t('Lancer', 'Run') : t('Relancer', 'Run again')}</button>
         <label className="demo-check">
           <input type="checkbox" checked={broken} onChange={e => { setBroken(e.target.checked); setRun({ status: 'idle', at: 0 }); }} />
           {t('Introduire une erreur de configuration', 'Introduce a configuration error')}
@@ -84,7 +84,7 @@ deploy:
   stage: `}{broken ? <mark>{stage}</mark> : stage}{`
   script:
     - terraform apply`}</code></pre>
-      <p className="note demo-note">{t(
+      <p className="small demo-note">{t(
         'Simulation dans votre navigateur : rien n’est déployé, et ce n’est pas une configuration de VICAT.',
         'Simulation in your browser: nothing is deployed, and this is not a VICAT configuration.'
       )}</p>

@@ -5,10 +5,8 @@
    type: 'exp'  → expérience professionnelle      type: 'proj' → projet
    parent       → id de l'expérience dont le projet fait partie
                   (ex. les sites clients de WebDesign&Co)
-   home: true   → affiché sur l'accueil
-   draft: true  → projet data PROPOSÉ, non réalisé : visible en dev uniquement
-   todo         → infos manquantes : liste des questions affichée en dev
-                  sur la page du projet (jamais en production)
+   Projets proposés mais non réalisés, et questions en attente : drafts.js,
+   lu en développement uniquement, absent du site publié.
    img          → capture facultative, affichée seulement si le fichier existe
 
    demo         → démonstration jouable : 'report' ou 'pipeline'
@@ -25,12 +23,14 @@
 
    Garder la forme « id: '…', » en début de ligne : scripts/sitemap.mjs la lit. */
 
+import { DRAFTS, TODO } from './drafts.js';
+
 const T = (fr, en) => ({ fr, en });
 
-export const PROJECTS = [
+const PUBLISHED = [
   /* ——————————————— Expériences ——————————————— */
   {
-    id: 'sncf', type: 'exp', home: true, cats: ['exp', 'data'],
+    id: 'sncf', type: 'exp', cats: ['exp', 'data'],
     period: T('Juillet 2026 – aujourd’hui', 'July 2026 – present'),
     company: 'SNCF', demo: 'report',
     name: T('Développeur et ingénieur BI en alternance', 'Developer and BI engineer (work-study)'),
@@ -101,13 +101,9 @@ export const PROJECTS = [
         ),
       ],
     },
-    todo: [
-      'Résultats chiffrés communicables : nombre de tableaux de bord, d’utilisateurs, temps de requête gagné',
-      'La SNCF autorise-t-elle ce niveau de détail ?',
-    ],
   },
   {
-    id: 'vicat', type: 'exp', home: true, cats: ['exp'],
+    id: 'vicat', type: 'exp', cats: ['exp'],
     period: T('Octobre 2025 – juin 2026', 'October 2025 – June 2026'),
     company: 'VICAT', demo: 'pipeline',
     name: T('Ingénieur DevOps en alternance', 'DevOps engineer (work-study)'),
@@ -170,13 +166,9 @@ export const PROJECTS = [
         ),
       ],
     },
-    todo: [
-      'Résultats chiffrés communicables : nombre de pipelines, temps de déploiement, taux d’échec avant / après',
-      'VICAT autorise-t-il ce niveau de détail ?',
-    ],
   },
   {
-    id: 'webdesignco', type: 'exp', home: true, cats: ['exp', 'dev'],
+    id: 'webdesignco', type: 'exp', cats: ['exp', 'dev'],
     period: T('2024 – aujourd’hui', '2024 – present'),
     company: 'WebDesign&Co',
     name: T('Cofondateur', 'Co-founder'),
@@ -220,11 +212,6 @@ export const PROJECTS = [
         },
       ],
     },
-    todo: [
-      'Date de création exacte (mois/année) et nom de ton associé·e (si tu veux le citer)',
-      'Nombre de clients / de sites livrés',
-      'Ce que la gestion d’entreprise implique pour toi : devis, prospection, facturation… ?',
-    ],
   },
 
   /* ——————————————— Projets ——————————————— */
@@ -258,12 +245,6 @@ export const PROJECTS = [
         },
       ],
     },
-    todo: [
-      'Activité de Hola la Déco (boutique ? décoratrice ?) et URL du site',
-      'Fonctionnalités clés (pages, e-commerce, formulaire, SEO…)',
-      'Un résultat concret (mise en ligne, trafic, retour du client…)',
-      'Une capture d’écran : public/media/projets/hola-la-deco.jpg',
-    ],
   },
   {
     id: 'thermipose', type: 'proj', parent: 'webdesignco', cats: ['dev'],
@@ -272,12 +253,6 @@ export const PROJECTS = [
     name: T('Thermipose', 'Thermipose'),
     meta: T('Site web réalisé pour Thermipose avec WebDesign&Co.', 'Website built for Thermipose with WebDesign&Co.'),
     role: T('Conception et développement', 'Design and development'),
-    todo: [
-      'Année et durée du projet',
-      'Ton rôle exact et la stack (React ? WordPress ?)',
-      'Fonctionnalités clés et un résultat concret',
-      'Une capture d’écran : public/media/projets/thermipose.jpg',
-    ],
   },
   {
     id: 'geae-batiment', type: 'proj', parent: 'webdesignco', cats: ['dev'],
@@ -285,49 +260,6 @@ export const PROJECTS = [
     name: T('GEAE Bâtiment', 'GEAE Bâtiment'),
     meta: T('Site web réalisé pour GEAE Bâtiment avec WebDesign&Co.', 'Website built for GEAE Bâtiment with WebDesign&Co.'),
     role: T('Conception et développement', 'Design and development'),
-    todo: [
-      'Activité de GEAE Bâtiment et URL du site',
-      'Année et durée du projet',
-      'Ton rôle exact et la stack (React ? WordPress ?)',
-      'Fonctionnalités clés et un résultat concret',
-      'Une capture d’écran : public/media/projets/geae-batiment.jpg',
-    ],
-  },
-  {
-    id: 'cff', type: 'proj', draft: true, cats: ['data'],
-    img: '/media/projets/cff.jpg',
-    period: T('2026', '2026'),
-    name: T('Ponctualité CFF', 'SBB punctuality'),
-    role: T('Projet personnel', 'Personal project'),
-    meta: T(
-      'Ingestion quotidienne des données ouvertes de circulation (opentransportdata.swiss), modélisation dans PostgreSQL et tableau de bord Power BI des retards par ligne et par gare.',
-      'Daily ingestion of open train data (opentransportdata.swiss), modelling in PostgreSQL and a Power BI dashboard of delays by line and station.'
-    ),
-    tags: ['Python', 'SQL', 'Power BI'],
-  },
-  {
-    id: 'logement-ge', type: 'proj', draft: true, cats: ['data'],
-    img: '/media/projets/logement-ge.jpg',
-    period: T('2026', '2026'),
-    name: T('Logement à Genève', 'Housing in Geneva'),
-    role: T('Projet personnel', 'Personal project'),
-    meta: T(
-      'Modèle en étoile construit sur les données de l’OCSTAT : loyers, taux de vacance et construction par commune, restitués dans un tableau de bord interactif.',
-      'Star schema built on OCSTAT open data: rents, vacancy rates and construction by municipality, delivered as an interactive dashboard.'
-    ),
-    tags: ['SQL', T('Modèle en étoile', 'Star schema'), 'Power BI'],
-  },
-  {
-    id: 'energie-ch', type: 'proj', draft: true, cats: ['data'],
-    img: '/media/projets/energie-ch.jpg',
-    period: T('2026', '2026'),
-    name: T('Énergie suisse', 'Swiss energy'),
-    role: T('Projet personnel', 'Personal project'),
-    meta: T(
-      'Production et consommation d’électricité en Suisse (données ouvertes) : ingestion avec Kafka et Python, tests de qualité automatisés et tableau de bord Power BI.',
-      'Electricity production and consumption in Switzerland (open data): ingestion with Kafka and Python, automated data quality checks and a Power BI dashboard.'
-    ),
-    tags: ['Kafka', 'Python', 'Power BI'],
   },
   {
     id: 'belki', type: 'proj', cats: ['dev'],
@@ -341,11 +273,6 @@ export const PROJECTS = [
       'Custom website with online booking for nature lodges, from mock-up to production.'
     ),
     tags: ['React', 'GSAP'],
-    todo: [
-      'Projet réalisé avec WebDesign&Co ? (si oui, je le range avec les autres sites clients)',
-      'Contexte du client et fonctionnement du moteur de réservation',
-      'Une capture d’écran : public/media/projets/belki.jpg',
-    ],
   },
   {
     id: 'petits-reves', type: 'proj', cats: ['dev'],
@@ -358,49 +285,16 @@ export const PROJECTS = [
       'Website for a humanitarian charity, with online donations and attention to accessibility.'
     ),
     tags: ['CMS', 'SEO'],
-    todo: [
-      'Projet réalisé avec WebDesign&Co ?',
-      'URL, CMS utilisé et ton rôle exact',
-      'Une capture d’écran : public/media/projets/petits-reves.jpg',
-    ],
-  },
-  {
-    id: 'above-geneve', type: 'proj', cats: ['creative'],
-    img: '/media/projets/above-lyon.jpg',
-    period: T('2025', '2025'),
-    name: T('Above Genève', 'Above Geneva'),
-    role: T('Pilotage du drone et montage', 'Drone pilot and editor'),
-    meta: T(
-      'Court-métrage tourné au drone FPV au-dessus de la ville : prise de vue, étalonnage et montage.',
-      'Short film shot with an FPV drone above the city: filming, colour grading and editing.'
-    ),
-    tags: ['DaVinci Resolve'],
-    todo: ['Genève ou Lyon ? (l’image attendue s’appelle above-lyon.jpg)', 'Lien vers la vidéo'],
-  },
-  {
-    id: 'sunset-ride', type: 'proj', cats: ['creative'],
-    img: '/media/projets/sunset-ride.jpg',
-    period: T('2025', '2025'),
-    name: T('450 Sunset Ride', '450 Sunset Ride'),
-    role: T('Réalisation et montage', 'Director and editor'),
-    meta: T(
-      'Film d’une sortie à moto au coucher du soleil : réalisation, étalonnage et montage.',
-      'Film of a motorbike ride at sunset: direction, colour grading and editing.'
-    ),
-    todo: ['Lien vers la vidéo'],
   },
 ];
 
-/* Les brouillons ne sortent jamais en production.
-   « ?. » : Node lit aussi ce fichier (scripts/check.mjs), sans import.meta.env. */
-const SHOW_DRAFTS = Boolean(import.meta.env?.DEV);
-export const VISIBLE_PROJECTS = PROJECTS.filter(p => SHOW_DRAFTS || !p.draft);
-
-export const HOME_PROJECTS = VISIBLE_PROJECTS.filter(p => p.home);
+/* « ?. » : Node lit aussi ce fichier (scripts/check.mjs), sans import.meta.env. */
+export const PROJECTS = import.meta.env?.DEV ? [...PUBLISHED, ...DRAFTS] : PUBLISHED;
+export const todoFor = id => (import.meta.env?.DEV ? TODO[id] : null);
 
 export const projectPath = p => '/projets/' + p.id;
-export const findProject = id => VISIBLE_PROJECTS.find(p => p.id === id);
-export const childProjects = id => VISIBLE_PROJECTS.filter(p => p.parent === id);
+export const findProject = id => PROJECTS.find(p => p.id === id);
+export const childProjects = id => PROJECTS.filter(p => p.parent === id);
 
 /* Groupes de la page /projets, dans l'ordre d'affichage. */
 export const GROUPS = [
@@ -414,8 +308,15 @@ export const FILTERS = [
   { cat: 'exp', label: T('Expériences', 'Experience') },
   { cat: 'data', label: T('Data', 'Data') },
   { cat: 'dev', label: T('Web et applications', 'Web and applications') },
-  { cat: 'creative', label: T('Vidéo', 'Video') },
 ];
+
+/* Objet en rendu 3D de chaque expérience (scripts/art) et couleur de sa page. */
+const ART = {
+  sncf: { tone: 'cobalt', alt: T('Un tronçon de voie ferrée, rails et traverses', 'A section of railway track, rails and sleepers') },
+  vicat: { tone: 'peri', alt: T('Un bloc de béton fendu en trois', 'A block of concrete split into three') },
+  webdesignco: { tone: 'dawn', alt: T('Quatre plaques de verre coloré, comme des fenêtres ouvertes', 'Four panes of coloured glass, like open windows') },
+};
+export const artFor = p => ART[p.id] || null;
 
 /* Logos (480 px max, WebP) affichés sur les pages détaillées.
    tone 'light' : logo clair, posé sur un fond bleu nuit. */

@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
 import { PAGES } from '../data/pages';
 import { PROFILE } from '../data/profile';
 import { useLang } from '../i18n/lang';
 import LangSwitch from './LangSwitch';
+import PageLink from './PageLink';
 import Socials from './Socials';
 
 export default function Footer() {
@@ -20,7 +20,7 @@ export default function Footer() {
           <Socials />
         </div>
         <nav className="foot-col foot-pages" aria-label={t('Pied de page', 'Footer')}>
-          {PAGES.map(l => <Link key={l.to} to={l.to}>{t(l.label)}</Link>)}
+          {PAGES.map(l => <PageLink key={l.to} to={l.to}>{t(l.label)}</PageLink>)}
         </nav>
         <div className="foot-lang"><LangSwitch full /></div>
         <p className="foot-legal">© {new Date().getFullYear()} Matthew Le. {t(PROFILE.location)}</p>

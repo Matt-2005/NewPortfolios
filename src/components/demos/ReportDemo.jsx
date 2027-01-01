@@ -93,7 +93,7 @@ export default function ReportDemo() {
           );
         })}
       </ul>
-      <p className="note">{t('Barre foncée : projets conformes. Barre claire : tous les projets.', 'Dark bar: compliant projects. Light bar: all projects.')}</p>
+      <p className="small">{t('Barre foncée : projets conformes. Barre claire : tous les projets.', 'Dark bar: compliant projects. Light bar: all projects.')}</p>
 
       <p className="demo-code-title">{t('La mesure DAX correspondante', 'The matching DAX measure')}</p>
       <pre className="code" tabIndex={0} role="region" aria-label={t('Mesure DAX', 'DAX measure')}><code>{`-- ${t('Contexte', 'Context')} : ${context}
@@ -102,7 +102,7 @@ DIVIDE(
     CALCULATE(COUNTROWS(Projets), Projets[Statut] = "Conforme"),
     COUNTROWS(Projets)
 )`}</code></pre>
-      <p className="note demo-note">{t(
+      <p className="small demo-note">{t(
         'Données fictives, sans lien avec la SNCF. Calcul refait ici en JavaScript.',
         'Fictitious data, unrelated to SNCF. The calculation is redone here in JavaScript.'
       )}</p>

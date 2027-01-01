@@ -4,7 +4,6 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { PROFILE } from '../data/profile';
 import CvButton from '../components/CvButton';
 import ProfileFacts from '../components/ProfileFacts';
-import Section from '../components/Section';
 import Socials from '../components/Socials';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -70,29 +69,33 @@ export default function Contact() {
 
   return (
     <>
-      <header className="page-head wrap grid">
-        <h1>{t('Contact', 'Contact')}</h1>
-        <div className="page-intro">
-          <p className="lead">{t(
-            'Pour un poste dans la data ou la conduite de projet, une question sur mon parcours ou un entretien, écrivez-moi ou appelez-moi.',
-            'For a data or project management position, a question about my background or an interview, write or call.'
-          )}</p>
-          <a className="big-mail" href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
-          <div className="links">
-            <a href={PROFILE.phoneHref}>{PROFILE.phone}</a>
-            <Socials />
+      <header className="contact-head">
+        <div className="wrap">
+          <h1>{t('Contact', 'Contact')}</h1>
+          <p className="contact-mail"><a href={'mailto:' + PROFILE.email}>{PROFILE.email}</a></p>
+          <div className="contact-row">
+            <p>{t(
+              'Un poste dans la data ou la conduite de projet, une question sur mon parcours, un entretien : écrivez-moi ou appelez-moi.',
+              'A data or project management position, a question about my background, an interview: write or call.'
+            )}</p>
+            <div className="links">
+              <a href={PROFILE.phoneHref}>{PROFILE.phone}</a>
+              <Socials />
+              <CvButton />
+            </div>
           </div>
-          <div className="actions"><CvButton /></div>
         </div>
       </header>
 
-      <Section
-        title={t('Écrire un message', 'Write a message')}
-        note={t(
-          'Ce formulaire prépare un e-mail dans votre messagerie. Il ne vous reste qu’à l’envoyer.',
-          'This form prepares an email in your own mail application. You then only need to send it.'
-        )}
-      >
+      <section className="contact-form">
+        <div className="wrap">
+        <div>
+          <h2>{t('Écrire un message', 'Write a message')}</h2>
+          <p>{t(
+            'Ce formulaire prépare un e-mail dans votre messagerie. Il ne vous reste qu’à l’envoyer.',
+            'This form prepares an email in your own mail application. You then only need to send it.'
+          )}</p>
+        </div>
         <form className="form" ref={formRef} onSubmit={onSubmit} noValidate>
           <Field name="name" label={t('Nom', 'Name')} type="text" autoComplete="name" required error={err('name')} />
           <Field name="email" label={t('E-mail', 'Email')} type="email" autoComplete="email" required error={err('email')} />
@@ -100,18 +103,22 @@ export default function Contact() {
           <Field name="subject" label={t('Objet (facultatif)', 'Subject (optional)')} type="text" />
           <Field name="message" label={t('Message', 'Message')} area rows={7} required error={err('message')} />
           <div className="form-end">
-            <button type="submit" className="btn solid">{t('Préparer l’e-mail', 'Prepare the email')}</button>
+            <button type="submit" className="btn">{t('Préparer l’e-mail', 'Prepare the email')}</button>
             <p role="status">{sent && t(
               'Votre messagerie s’ouvre avec le message prêt à envoyer. Si rien ne se passe, écrivez à ' + PROFILE.email + '.',
               'Your mail application is opening with the message ready to send. If nothing happens, write to ' + PROFILE.email + '.'
             )}</p>
           </div>
         </form>
-      </Section>
+        </div>
+      </section>
 
-      <Section title={t('Profil', 'Profile')} className="tint">
-        <ProfileFacts />
-      </Section>
+      <section className="seek">
+        <div className="wrap">
+          <h2>{t('Ce que je cherche', 'What I am looking for')}</h2>
+          <ProfileFacts />
+        </div>
+      </section>
     </>
   );
 }

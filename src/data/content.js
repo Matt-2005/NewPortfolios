@@ -44,10 +44,14 @@ export const PARCOURS = [
       fr: 'Cursus de cinq ans, spécialisation data et IA : bases de données, développement, réseaux et cloud. Président du bureau des étudiants et ambassadeur de l’école.',
       en: 'Five-year programme, specialising in data and AI: databases, software development, networking and cloud. President of the student union and school ambassador.',
     },
+    study: {
+      fr: 'Le cursus dure cinq ans : bases de données, développement, réseaux et cloud, puis la spécialité data et IA que j’ai choisie. Je termine en 2028.',
+      en: 'The programme lasts five years: databases, software development, networking and cloud, then the data and AI specialisation I chose. I finish in 2028.',
+    },
   },
 ];
 
-/* Frise de l'accueil. Dates : 'AAAA-MM', ou 'AAAA' avec yearOnly quand le mois
+/* Partition du parcours (ScorePlayer). Dates : 'AAAA-MM', ou 'AAAA' avec yearOnly quand le mois
    n'est pas connu. end: null → en cours. planned → pas encore commencé. */
 export const TIMELINE = [
   { id: 'supinfo', label: { fr: 'SUPINFO Lyon', en: 'SUPINFO Lyon' }, start: '2023', end: '2028', yearOnly: true },
@@ -56,15 +60,6 @@ export const TIMELINE = [
   { id: 'vicat', label: { fr: 'VICAT', en: 'VICAT' }, start: '2025-10', end: '2026-06', to: '/projets/vicat' },
   { id: 'sncf', label: { fr: 'SNCF', en: 'SNCF' }, start: '2026-07', end: null, to: '/projets/sncf' },
   { id: 'suisse', label: { fr: 'Premier poste en Suisse', en: 'First position in Switzerland' }, start: '2028', end: '2028', yearOnly: true, planned: true },
-];
-
-/* Repères de l'accueil : quatre faits vérifiables, pas plus.
-   dots : nombre de points dessinés, égal au nombre affiché ; cols : points par ligne. */
-export const KEY_FIGURES = [
-  { dots: 30, cols: 6, n: { fr: '30', en: '30' }, label: { fr: 'utilisateurs environ pour l’application que je développe à la SNCF : responsables cybersécurité et RSSI', en: 'or so users of the application I develop at SNCF: cybersecurity managers and CISOs' } },
-  { dots: 1000, cols: 50, n: { fr: '1 000', en: '1,000' }, label: { fr: 'projets environ suivis dans cette application', en: 'or so projects tracked in that application' } },
-  { n: { fr: '2', en: '2' }, label: { fr: 'grands groupes pendant mes études : VICAT, puis SNCF', en: 'large groups during my studies: VICAT, then SNCF' } },
-  { n: { fr: '2024', en: '2024' }, label: { fr: 'année où j’ai cofondé une agence web, en parallèle de mes études ; je suis né en 2005', en: 'the year I co-founded a web agency alongside my studies; I was born in 2005' } },
 ];
 
 /* Des premiers projets à l'objectif. Le futur est annoncé comme tel.

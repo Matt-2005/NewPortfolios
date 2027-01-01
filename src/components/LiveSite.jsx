@@ -26,15 +26,15 @@ export default function LiveSite({ site, name }) {
             : t('Le site est en ligne.', 'The website is online.')}</p>
           <div className="actions live-actions">
             {site.embed && !open && (
-              <button ref={openBtn} type="button" className="btn solid" onClick={() => toggle(true)}>{t('Essayer le site ici', 'Try the website here')}</button>
+              <button ref={openBtn} type="button" className="btn" onClick={() => toggle(true)}>{t('Essayer le site ici', 'Try the website here')}</button>
             )}
             {open && (
               <>
                 <span className="live-sizes" role="group" aria-label={t('Taille d’affichage', 'Display size')}>
-                  <button type="button" className="btn" aria-pressed={!phone} onClick={() => setPhone(false)}>{t('Ordinateur', 'Desktop')}</button>
-                  <button type="button" className="btn" aria-pressed={phone} onClick={() => setPhone(true)}>{t('Téléphone', 'Phone')}</button>
+                  <button type="button" className="btn line" aria-pressed={!phone} onClick={() => setPhone(false)}>{t('Ordinateur', 'Desktop')}</button>
+                  <button type="button" className="btn line" aria-pressed={phone} onClick={() => setPhone(true)}>{t('Téléphone', 'Phone')}</button>
                 </span>
-                <button ref={closeBtn} type="button" className="btn" onClick={() => toggle(false)}>{t('Fermer', 'Close')}</button>
+                <button ref={closeBtn} type="button" className="btn line" onClick={() => toggle(false)}>{t('Fermer', 'Close')}</button>
               </>
             )}
             <a className="link" href={site.url} target="_blank" rel="noreferrer">{t('Ouvrir le site', 'Open the website')}</a>
@@ -49,7 +49,7 @@ export default function LiveSite({ site, name }) {
             loading="lazy" referrerPolicy="no-referrer"
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
           />
-          <p className="note live-note">{t(
+          <p className="small live-note">{t(
             'Rien ne s’affiche ? Le site refuse peut-être d’être intégré : utilisez « Ouvrir le site ».',
             'Nothing showing? The website may refuse to be embedded: use “Open the website”.'
           )}</p>
