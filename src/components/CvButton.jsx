@@ -6,5 +6,5 @@ import { useFileExists } from '../hooks/useFileExists';
 export default function CvButton() {
   const { t } = useLang();
   if (!useFileExists(PROFILE.cv)) return null;
-  return <a className="btn" href={PROFILE.cv} download>{t('Télécharger le CV', 'Download CV')}</a>;
+  return <a className="btn line" href={PROFILE.cv} download>{t('Télécharger le CV', 'Download CV')}</a>;
 }

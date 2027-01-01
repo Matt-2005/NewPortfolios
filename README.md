@@ -18,79 +18,74 @@ npm run preview  # prévisualiser le build → http://localhost:4173
 
 ```
 index.html              entrée Vite : balises de partage, schema.org, polices
-public/fonts/           Archivo et Libre Caslon Display (licence OFL)
-public/media/           photos, logos, CV, film : voir le README dedans
+public/fonts/           Geologica et Literata, latin et cyrillique (licence OFL)
+public/media/           photo, logos, CV, piano.mp3 : voir le README dedans
+public/media/art/       clavier, objets, horizon : produits par scripts/art
+scripts/art/            modèles 3D et découpe de la photo (Python, hors du site)
 scripts/check.mjs       contrôles lancés par npm test
 scripts/sitemap.mjs     sitemap.xml, généré après chaque build
 src/
-  App.jsx               routes, en-tête, pied de page, focus à chaque page
+  App.jsx               routes, focus à chaque page, silence à chaque changement
   i18n/lang.jsx         langue FR / EN : t('fr', 'en') ou t({ fr, en })
   data/
     profile.js          contact, statut, langues, disponibilité, liens, CV
-    content.js          parcours, frise (TIMELINE) et compétences
+    personal.js         piano, langues, études, passions
+    content.js          parcours, partition (TIMELINE) et compétences
     projects.js         expériences et projets
-  components/           Nav, FsMenu (téléphone), Footer, Section, ExperienceRow…
+    drafts.js           brouillons et questions en attente (développement seul)
+    keys.json           contours des touches, calculés par scripts/art
+  lib/                  score.js (dates → notes), piano.js (son), timeline.js
+  components/           Keyboard, ScorePlayer, Horizon, PageLink, Nav, FsMenu…
   pages/                /  /a-propos  /projets  /projets/:id  /contact  404
-  styles/               base.css (éléments communs), sections.css (pages),
-                        signature.css (frise, démonstrations, code)
+  styles/               base.css, sections.css, instrument.css
 legacy/                 ancienne version statique (référence, supprimable)
 ```
 
-## Message du site
+## Idée directrice
 
-Montrer à un recruteur un profil data et IA qui va vers la conduite de projet,
-avec l'objectif de devenir data manager. Dans `content.js` : `KEY_FIGURES`
-(repères), `TRAJECTORY` (responsabilités), `LEARNING` (appris puis appliqué).
-Ce qui n'a pas encore eu lieu porte la mention « prévu » ou « objectif ».
+Matthew joue du piano et travaille avec des données : le site est un instrument
+alimenté par ses vraies dates. Recherche, choix et revue critique :
+`docs/direction-2027-01.md`.
 
-## Principes de design
-
-- Idée directrice : le vrai parcours, dessiné comme des données, est l'identité
-  graphique. Aucun graphique décoratif : tout vient de `content.js`.
-- Trame de 12 colonnes : intitulé en 1–4 et contenu en 5–12, ou section `wide`
-  (intitulé au-dessus, contenu sur toute la largeur).
-- Archivo pour les titres, le texte et les chiffres (resserrés à 75 %).
-  Libre Caslon Display seulement à partir de 26 px : introductions, date de la
-  frise, e-mail, page suivante.
-- Blanc, gris froid, bleu nuit. Le rouge veut dire « maintenant, et contact » :
-  mois en cours, étape actuelle, bloc contact, page active (et les erreurs).
-- Pas de carte, d'ombre portée ni de dégradé décoratif.
-- Mouvement en CSS seulement : la frise se trace à l'ouverture ; au défilement,
-  les filets se tracent et les blocs montent de 24 px (`animation-timeline`).
-  Le texte n'est jamais masqué, et tout est fixe avec `prefers-reduced-motion`.
-
-## Signature technique
-
-- **Frise** (`Timeline.jsx`) : dessinée depuis `TIMELINE`. Une case =
-  un mois ; pleine = effectué, contour = futur ou année dont le mois est inconnu.
-  `PeriodStrip.jsx` en reprend le dessin en petit sur les expériences.
-- **Points** (`DotField.jsx`) : champ `dots` de `KEY_FIGURES`, un point par unité.
-- **Escalier** : `state` de `TRAJECTORY` (`done`, `now`, `next`).
-- **Démonstrations** (`components/demos/`) : champ `demo` d'un projet. Chargées
-  seulement sur leur page, avec des données fictives signalées comme telles.
-- **Sites en direct** (`LiveSite.jsx`) : champ `site`. Si un site refuse d'être
-  intégré, mettre `embed: false` : il ne reste que le lien.
+- **Clavier** (`Keyboard.jsx`) : les touches blanches ouvrent le parcours, les
+  noires les passions. L'image et les boutons partagent la même boîte : ne jamais
+  la recadrer.
+- **Partition** (`ScorePlayer.jsx`) : chaque entrée de `TIMELINE` tient une note
+  de son début à sa fin. Le son est synthétisé, et coupé tant qu'on ne le demande pas.
+- **Horizon 2028** (`Horizon.jsx`) : la photo en deux plans, l'année derrière la crête.
+- Une couleur par expérience, prise dans la photo. Les touches servent aussi de
+  navigation, de filtres et de boutons.
+- Mouvement en CSS et transitions de page du navigateur. Ni WebGL, ni bibliothèque
+  d'animation, ni écoute du défilement. Tout est fixe avec `prefers-reduced-motion`.
+- **Démonstrations** (`components/demos/`) : champ `demo` d'un projet, données
+  fictives signalées. **Sites en direct** (`LiveSite.jsx`) : champ `site`.
 
 ## Contrôles (`npm test`)
 
-Le contrôle échoue si un effet qui ralentissait le défilement revient (boucle
+Le contrôle échoue si une touche du clavier ne tombe plus sur son image, si la
+partition ne suit plus les dates, si un brouillon est publié, si un effet qui ralentissait le défilement revient (boucle
 d'animation, écoute du défilement, canvas, flou…), si une police est chargée
 depuis un autre site, si un texte manque dans une langue ou si un fichier cité
 n'existe pas.
 
 ## Ménage restant
 
-Les fichiers de l'ancien design (animations) sont encore dans `src/`, mais plus
-rien ne les importe : ils ne sont pas livrés aux visiteurs. `npm test` en donne
-la liste. À supprimer par petits lots, puis `npm uninstall gsap lenis`.
+Les fichiers de l'ancien design sont encore là, mais plus rien ne les importe :
+ils ne sont pas chargés par les visiteurs. À supprimer par petits lots, chacun
+dans son propre changement, en relançant `npm test` et `npm run build` :
+
+1. `src/pages/home/` et `src/pages/apropos/` ;
+2. les composants de la liste « À supprimer plus tard » donnée par `npm test` ;
+3. le reste de cette liste (`context`, `hooks`, `lib`, `styles/signature.css`) ;
+4. `public/media/alpes-*.webp`, les polices Archivo et Libre, leurs licences ;
+5. `npm uninstall gsap lenis`, une fois les lots 1 à 3 faits.
 
 ## Notes
 
 - **Textes** : n'écrire que des faits vérifiables. Les questions en attente
-  sont dans les champs `todo` de `projects.js`, affichés seulement avec
-  `npm run dev`.
-- **Projets « brouillon »** : `draft: true` = projet proposé, non réalisé,
-  visible seulement avec `npm run dev`.
+  sont dans `TODO` (`drafts.js`), affichées seulement avec `npm run dev`.
+- **Projets « brouillon »** (`DRAFTS`, `drafts.js`) : proposés, non réalisés,
+  visibles seulement avec `npm run dev`.
 - **Référencement** : titre, description et adresse canonique mis à jour à
   chaque page (`src/hooks/useDocumentTitle.js`). Le domaine (matthewle.fr) est
   défini dans ce fichier, dans `index.html`, `public/robots.txt` et

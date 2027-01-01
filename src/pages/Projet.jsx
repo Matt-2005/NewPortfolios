@@ -1,14 +1,16 @@
 import { Suspense, lazy } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useLang } from '../i18n/lang';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFileExists } from '../hooks/useFileExists';
-import { VISIBLE_PROJECTS, childProjects, findProject, logoFor, projectPath } from '../data/projects';
+import { PROJECTS, artFor, childProjects, findProject, logoFor, projectPath, todoFor } from '../data/projects';
+import ArtImage from '../components/ArtImage';
 import ExperienceRow from '../components/ExperienceRow';
 import LiveSite from '../components/LiveSite';
-import PeriodStrip from '../components/PeriodStrip';
+import PageLink from '../components/PageLink';
 import { Facts } from '../components/ProfileFacts';
 import Section from '../components/Section';
+import Todo from '../components/Todo';
 import NotFound from './NotFound';
 
 /* Démonstrations : chargées seulement sur leur page. Si le fichier ne peut pas
@@ -40,6 +42,7 @@ function Capture({ src, alt }) {
 function ProjetPage({ p }) {
   const { t } = useLang();
   const isExp = p.type === 'exp';
+  const art = artFor(p);
   const logo = logoFor(p);
   const Demo = DEMOS[p.demo];
   const d = p.detail || {};
@@ -47,7 +50,7 @@ function ProjetPage({ p }) {
   const title = isExp ? p.company : name;
   const parent = p.parent ? findProject(p.parent) : null;
   const children = childProjects(p.id);
-  const next = VISIBLE_PROJECTS[(VISIBLE_PROJECTS.indexOf(p) + 1) % VISIBLE_PROJECTS.length];
+  const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
 
   useDocumentTitle((isExp ? p.company + ', ' + name : name) + ' | Matthew Le', t(p.meta));
 
@@ -61,33 +64,33 @@ function ProjetPage({ p }) {
 
   return (
     <>
-      <header className="page-head wrap grid">
-        <div className="page-title">
+      <header className={'job-head tone-' + (art ? art.tone : 'night') + (art ? ' has-art' : '')}>
+        {art && <ArtImage p={p} eager sizes="(max-width: 799px) 100vw, 60vw" />}
+        <div className="wrap">
           <p className="back">
-            <Link className="link" to={parent ? projectPath(parent) : '/projets'}>{parent ? parent.company : t('Expériences', 'Experience')}</Link>
+            <PageLink className="link" to={parent ? projectPath(parent) : '/projets'}>
+              {parent ? t('Retour à ', 'Back to ') + parent.company : t('Toutes les expériences', 'All experience')}
+            </PageLink>
           </p>
           <h1>{title}</h1>
-          {isExp && <p className="hero-line">{name}</p>}
-        </div>
-        <PeriodStrip to={projectPath(p)} />
-        <div className="page-intro">
-          {logo && (
-            <img
-              className={'logo' + (logo.tone === 'light' ? ' on-night' : '')}
-              src={logo.src} width={logo.w} height={logo.h} alt={t('Logo ', 'Logo ') + title}
-            />
-          )}
-          <p className="lead">{t(d.intro || p.meta)}</p>
-          {p.url && !p.site && <p><a className="link" href={p.url} target="_blank" rel="noreferrer">{t('Consulter le site', 'Visit the website')}</a></p>}
+          <div className="job-intro">
+            {isExp && <p className="job-role">{name}</p>}
+            <p className="lead">{t(d.intro || p.meta)}</p>
+            {logo && (
+              <span className={'logo' + (logo.tone === 'light' ? ' on-night' : '')}>
+                <img src={logo.src} width={logo.w} height={logo.h} alt={t('Logo ', 'Logo ') + title} />
+              </span>
+            )}
+          </div>
         </div>
       </header>
 
       {p.img && <Capture src={p.img} alt={t('Capture : ', 'Screenshot: ') + title} />}
 
-      {facts.length > 0 && <Section title={t('Fiche', 'Key facts')} className="tint"><Facts items={facts} /></Section>}
+      {facts.length > 0 && <Section title={t('En bref', 'In brief')}><Facts items={facts} /></Section>}
 
       {Demo && (
-        <Section title={t('Démonstration', 'Demonstration')}>
+        <Section className="demo-sec" title={t('À essayer', 'Try it')}>
           <Suspense fallback={<p className="demo-wait">{t('Chargement…', 'Loading…')}</p>}><Demo /></Suspense>
         </Section>
       )}
@@ -95,13 +98,13 @@ function ProjetPage({ p }) {
       {p.site && <LiveSite site={p.site} name={title} />}
 
       {d.context && (
-        <Section title={t('Contexte', 'Context')}>
+        <Section title={t('Le contexte', 'Context')}>
           {d.context.map(c => <p key={c.fr}>{t(c)}</p>)}
         </Section>
       )}
 
       {d.missions && (
-        <Section title={t('Contributions', 'Contributions')}>
+        <Section title={t('Ce que j’ai fait', 'What I did')}>
           <div className="contribs">
             {d.missions.map(m => (
               <article key={m.title.fr}>
@@ -114,26 +117,24 @@ function ProjetPage({ p }) {
       )}
 
       {children.length > 0 && (
-        <Section title={t('Sites réalisés', 'Websites delivered')} className="wide">
-          <ul className="rows">{children.map(c => <ExperienceRow p={c} key={c.id} />)}</ul>
+        <Section title={t('Les sites livrés', 'Websites delivered')}>
+          <ul className="lines">{children.map(c => <ExperienceRow p={c} key={c.id} />)}</ul>
         </Section>
       )}
 
       {d.results && (
-        <Section title={t('Résultats', 'Results')}>
+        <Section title={t('Ce que ça a changé', 'What changed')}>
           {d.results.map(c => <p className="lead" key={c.fr}>{t(c)}</p>)}
         </Section>
       )}
 
-      {import.meta.env.DEV && p.todo && (
-        <Section title="À compléter (visible en développement uniquement)">
-          <ul>{p.todo.map(q => <li key={q}>{q}</li>)}</ul>
-        </Section>
-      )}
+      <div className="wrap"><Todo items={todoFor(p.id)} /></div>
 
-      <nav className="next wrap grid" aria-label={t('Page suivante', 'Next page')}>
-        <span>{t('Suivant', 'Next')}</span>
-        <Link to={projectPath(next)}>{next.company || t(next.name)}</Link>
+      <nav className={'next tone-' + (artFor(next)?.tone || 'night')} aria-label={t('Page suivante', 'Next page')}>
+        <PageLink className="wrap" to={projectPath(next)}>
+          <span>{t('Ensuite', 'Next')}</span>
+          <strong>{next.company || t(next.name)}</strong>
+        </PageLink>
       </nav>
     </>
   );

@@ -9,22 +9,22 @@ Gardez exactement ces noms. Tout fonctionne sans les fichiers facultatifs.
    Conseil Suisse : 1 à 2 pages, nationalité et statut, langues avec niveaux,
    dates précises (mois et année).
 
-2) immersive.mp4   (facultatif)
-   Film tourné au drone, format 16:9. Il apparaît dans « À propos », section
-   « En dehors du travail », avec les commandes de lecture.
-   Conseil : MP4 H.264, 1080p, moins de 25 Mo, export « fast start ».
+2) piano.mp3   (facultatif)
+   Un enregistrement de vous au piano, même fait au téléphone. Un lecteur
+   apparaît dans « Moi », sous « Je joue du piano ». Rien ne se lance tout seul.
 
 3) projets/*.jpg   (facultatif)
-   Captures affichées en haut de la page du projet :
+   Captures affichées dans la page du projet :
      hola-la-deco.jpg, thermipose.jpg, geae-batiment.jpg, belki.jpg,
-     petits-reves.jpg, above-lyon.jpg, sunset-ride.jpg
+     petits-reves.jpg
 
 4) portrait.jpg
-   Photo d'origine. Utilisée par Google (données structurées) et source des
-   recadrages de l'accueil :
-     alpes-large.webp      1500 x 750, ordinateur
-     alpes-large-800.webp  800 x 400
-     alpes-mobile.webp     900 x 1125, téléphone
+   Photo d'origine. Utilisée par Google (données structurées), source des
+   couleurs du site et de la séquence « 2028 » (art/horizon-*.webp).
 
-5) logos/
+5) art/
+   Clavier, objets et horizon. Fabriqués par scripts/art (voir son README) :
+   ne pas les retoucher à la main, les touches ne tomberaient plus sous le doigt.
+
+6) logos/
    Logos affichés sur les pages détaillées (480 px maximum, WebP).

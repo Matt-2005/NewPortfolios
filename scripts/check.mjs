@@ -2,16 +2,22 @@
    - un effet qui ralentissait le défilement revient dans le code ;
    - une police ou un style est chargé depuis un autre site ;
    - un texte n'existe que dans une langue ;
-   - un fichier local cité n'existe pas (sauf CV, film et captures, facultatifs) ;
-   - un projet « brouillon » sort en production ;
-   - la frise, les points, l'escalier, une démonstration ou un site sont mal remplis. */
+   - un fichier local cité n'existe pas (sauf CV, enregistrement et captures, facultatifs) ;
+   - un projet « brouillon » ou une question en attente sort en production ;
+   - la partie drone et films revient ailleurs que dans personal.js ;
+   - les contours des touches ne correspondent plus à l'image du clavier ;
+   - la partition ne suit plus les dates de TIMELINE ;
+   - une démonstration ou un site est mal rempli. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as content from '../src/data/content.js';
+import * as drafts from '../src/data/drafts.js';
 import * as pages from '../src/data/pages.js';
+import * as personal from '../src/data/personal.js';
 import * as profile from '../src/data/profile.js';
 import * as projects from '../src/data/projects.js';
+import { buildScore } from '../src/lib/score.js';
 import { FIRST_YEAR, LAST_YEAR, currentMonth, isActiveAt, parseMonth, segments } from '../src/lib/timeline.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -30,7 +36,8 @@ const reached = new Set();
   reached.add(f);
   for (const [, spec] of read(f).matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)) {
     const base = path.join(path.dirname(f), spec);
-    const file = [base, base + '.jsx', base + '.js'].find(x => all.includes(x));
+    const file = [base + '.jsx', base + '.js', base].find(x => all.includes(x) || fs.existsSync(path.join(ROOT, x)));
+    if (file?.endsWith('.json')) continue;
     if (file) visit(file);
     else errors.push(`${f} : import introuvable ${spec}`);
   }
@@ -68,10 +75,10 @@ function walk(v, where) {
   }
   for (const [k, x] of Object.entries(v)) walk(x, `${where}.${k}`);
 }
-Object.entries({ content, pages, profile, projects }).forEach(([name, mod]) => walk({ ...mod }, name));
+Object.entries({ content, drafts, pages, personal, profile, projects }).forEach(([name, mod]) => walk({ ...mod }, name));
 
 /* Fichiers locaux */
-const OPTIONAL = [profile.PROFILE.cv, '/media/immersive.mp4'];
+const OPTIONAL = [profile.PROFILE.cv, personal.PERSONAL.piano.recording];
 for (const f of [...src, 'index.html', 'public/site.webmanifest']) {
   for (const [, url] of read(f).matchAll(/['"(\s,](\/[\w./-]+\.(?:woff2|webp|jpe?g|png|svg|mp4|pdf|webmanifest))\b/g)) {
     if (OPTIONAL.includes(url) || url.startsWith('/media/projets/')) continue;
@@ -79,19 +86,25 @@ for (const f of [...src, 'index.html', 'public/site.webmanifest']) {
   }
 }
 
-if (projects.VISIBLE_PROJECTS.some(p => p.draft)) errors.push('projects.js : un brouillon est visible en production');
+const draftIds = new Set(drafts.DRAFTS.map(p => p.id));
+if (projects.PROJECTS.some(p => p.draft || draftIds.has(p.id))) errors.push('projects.js : un brouillon est visible en production');
+for (const f of src) {
+  if (f.endsWith('drafts.js') || f.endsWith('personal.js')) continue;
+  if (/drone|FPV|showreel|Above Gen|Sunset Ride/i.test(read(f))) errors.push(`${f} : la partie drone et films a été retirée`);
+}
 const ids = projects.PROJECTS.map(p => p.id);
 if (new Set(ids).size !== ids.length) errors.push('projects.js : identifiant en double');
 
 /* Frise du parcours */
-const visibleIds = projects.VISIBLE_PROJECTS.map(p => p.id);
+const visibleIds = projects.PROJECTS.map(p => p.id);
 for (const e of content.TIMELINE) {
   const where = `content.js : frise « ${e.id} »`;
   const format = e.yearOnly ? /^\d{4}$/ : /^\d{4}-(0[1-9]|1[0-2])$/;
   if (!format.test(e.start) || (e.end !== null && !format.test(e.end))) { errors.push(`${where} : date invalide`); continue; }
   if ([e.start, e.end].some(d => d && (+d.slice(0, 4) < FIRST_YEAR || +d.slice(0, 4) > LAST_YEAR))) errors.push(`${where} : date hors de la frise`);
   if (e.end && parseMonth(e.start) > parseMonth(e.end, true)) errors.push(`${where} : fin avant le début`);
-  if (e.to && !visibleIds.includes(e.to.replace('/projets/', ''))) errors.push(`${where} : lien vers un projet inconnu`);
+  const [page] = (e.to || '').split('#');
+  if (!visibleIds.includes(page.replace('/projets/', '')) && !pages.PAGES.some(p => p.to === page)) errors.push(`${where} : lien « ${e.to} » vers une page inconnue`);
 }
 const at = currentMonth(new Date(2026, 11, 15)); // décembre 2026
 const entry = id => content.TIMELINE.find(e => e.id === id);
@@ -101,11 +114,44 @@ expect('les barres de SUPINFO', segments(entry('supinfo'), at).map(s => [s.from,
 expect('les barres du futur poste', segments(entry('suisse'), at).map(s => [s.from, s.to, s.solid]), [[60, 71, false]]);
 expect('mars 2026', content.TIMELINE.filter(e => isActiveAt(e, parseMonth('2026-03'), at)).map(e => e.id), ['supinfo', 'webdesignco', 'vicat']);
 
-/* Champs de points et escalier */
-for (const f of content.KEY_FIGURES.filter(x => x.dots)) {
-  for (const l of ['fr', 'en']) if (Number(f.n[l].replace(/\D/g, '')) !== f.dots) errors.push(`content.js : ${f.dots} points dessinés pour « ${f.n[l]} »`);
-  if (!f.cols || f.dots % f.cols) errors.push(`content.js : ${f.dots} points ne remplissent pas des lignes de ${f.cols}`);
+/* Partition : mêmes dates que le parcours */
+const score = buildScore(content.TIMELINE, at);
+for (const v of score) {
+  const e = entry(v.id);
+  if (v.to !== e.to) errors.push(`score.js : le lien de « ${v.id} » est perdu`);
+  if (v.first !== parseMonth(e.start) || v.last !== (e.end ? parseMonth(e.end, true) : at)) errors.push(`score.js : « ${v.id} » ne suit pas ses dates`);
+  if (!v.strikes.length || v.strikes[0].month !== v.first) errors.push(`score.js : « ${v.id} » ne commence pas à sa date`);
+  if (!v.planned && v.strikes.some(s => s.month > at)) errors.push(`score.js : « ${v.id} » joue dans le futur`);
 }
+expect('décembre 2026', score.filter(v => isActiveAt(v, at, at)).map(v => v.id), ['supinfo', 'webdesignco', 'sncf']);
+
+/* Clavier : douze touches, contours dans l'image, images présentes */
+const keys = JSON.parse(read('src/data/keys.json'));
+for (const view of ['wide', 'tall']) {
+  const k = keys[view];
+  if (k?.keys?.length !== 12) { errors.push(`keys.json : ${view} n'a pas douze touches`); continue; }
+  for (const { note, poly, crop } of k.keys) {
+    if (poly.length < 4 || poly.some(([x, y]) => x < 0 || y < 0 || x > k.w || y > k.h)) errors.push(`keys.json : ${view} ${note} sort de l'image`);
+    if (!crop || crop.x + crop.w > k.w || crop.y + crop.h > k.h) errors.push(`keys.json : ${view} ${note} sans touche enfoncée`);
+  }
+  for (const n of [`keys-${view}`, `keys-${view}-down`]) if (!fs.existsSync(path.join(ROOT, 'public/media/art', n + '.webp'))) errors.push(`image absente : ${n}.webp`);
+}
+for (const id of ['sncf', 'vicat', 'webdesignco', 'keys-sm', 'keys-missing', 'horizon-sky', 'horizon-ridge']) {
+  if (!fs.existsSync(path.join(ROOT, 'public/media/art', id + '.webp'))) errors.push(`image absente : ${id}.webp`);
+}
+
+/* Un essai (--draft) ne doit pas partir en ligne : les objets font 1600 px de large */
+const webpWidth = f => {
+  const b = fs.readFileSync(path.join(ROOT, f));
+  const kind = b.toString('latin1', 12, 16);
+  return kind === 'VP8X' ? b.readUIntLE(24, 3) + 1 : kind === 'VP8L' ? (b.readUInt32LE(21) & 0x3fff) + 1 : b.readUInt16LE(26) & 0x3fff;
+};
+for (const id of ['sncf', 'vicat', 'webdesignco']) {
+  const w = webpWidth(`public/media/art/${id}.webp`);
+  if (w !== 1600) errors.push(`${id}.webp : ${w} px de large au lieu de 1600 (rendu d'essai ?)`);
+}
+
+/* Trajectoire */
 const states = content.TRAJECTORY.map(s => s.state);
 if (states.some(s => !['done', 'now', 'next'].includes(s))) errors.push('content.js : étape de TRAJECTORY sans état valide');
 if (states.filter(s => s === 'now').length !== 1) errors.push('content.js : TRAJECTORY doit avoir une seule étape « now »');

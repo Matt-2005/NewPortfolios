@@ -1,23 +1,27 @@
-import { Link } from 'react-router-dom';
 import { PROFILE } from '../data/profile';
 import { useLang } from '../i18n/lang';
+import CvButton from './CvButton';
+import PageLink from './PageLink';
 import Socials from './Socials';
 
 export default function ContactBlock() {
   const { t } = useLang();
   return (
-    <section className="sec contact-band" id="contact">
-      <div className="wrap grid">
-        <h2>{t('Contact', 'Contact')}</h2>
-        <p className="lead">{t(
-          'Je suis disponible dès maintenant pour un échange, par téléphone, en visioconférence ou à Genève.',
-          'I am available now for a conversation, by phone, by video call or in Geneva.'
-        )}</p>
-        <p className="contact-mail"><a className="big-mail" href={'mailto:' + PROFILE.email}>{PROFILE.email}</a></p>
-        <div className="links">
-          <a href={PROFILE.phoneHref}>{PROFILE.phone}</a>
-          <Socials />
-          <Link to="/contact">{t('Formulaire de contact', 'Contact form')}</Link>
+    <section className="contact-band" id="contact">
+      <div className="wrap">
+        <h2>{t('Écrivez-moi', 'Write to me')}</h2>
+        <p className="contact-mail"><a href={'mailto:' + PROFILE.email}>{PROFILE.email}</a></p>
+        <div className="contact-row">
+          <p>{t(
+            'Par téléphone, en visioconférence ou à Genève. Je suis disponible dès maintenant pour un échange.',
+            'By phone, by video call or in Geneva. I am available now for a conversation.'
+          )}</p>
+          <div className="links">
+            <a href={PROFILE.phoneHref}>{PROFILE.phone}</a>
+            <Socials />
+            <PageLink to="/contact">{t('Formulaire de contact', 'Contact form')}</PageLink>
+            <CvButton />
+          </div>
         </div>
       </div>
     </section>

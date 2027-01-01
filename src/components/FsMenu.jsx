@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { PAGES, isActive } from '../data/pages';
 import { PROFILE } from '../data/profile';
 import { useLang } from '../i18n/lang';
+import PageLink from './PageLink';
 
 /* Menu du téléphone. <dialog> natif : Échap le ferme, le focus y reste
    et revient sur le bouton « Menu » à la fermeture. */
@@ -32,18 +33,18 @@ export default function FsMenu({ open, onClose }) {
 
   return (
     <dialog className="menu" ref={ref} onClose={onClose} aria-label={t('Menu', 'Menu')}>
-      <div className="menu-top wrap">
-        <span className="brand">{PROFILE.name}</span>
-        <button type="button" className="menu-btn" onClick={leave}>{t('Fermer', 'Close')}</button>
+      <div className="menu-top">
+        <span className="nkey brand">{PROFILE.name}</span>
+        <button type="button" className="nkey menu-btn" onClick={leave}>{t('Fermer', 'Close')}</button>
       </div>
-      <nav className="menu-list wrap" aria-label={t('Pages', 'Pages')}>
+      <nav className="menu-list" aria-label={t('Pages', 'Pages')}>
         {PAGES.map(l => (
-          <Link key={l.to} to={l.to} aria-current={isActive(pathname, l.to) ? 'page' : undefined} onClick={leave}>{t(l.label)}</Link>
+          <PageLink key={l.to} to={l.to} aria-current={isActive(pathname, l.to) ? 'page' : undefined} onClick={leave}>{t(l.label)}</PageLink>
         ))}
       </nav>
-      <div className="menu-foot wrap">
-        <a className="link" href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
-        <a className="link" href={PROFILE.phoneHref}>{PROFILE.phone}</a>
+      <div className="menu-foot">
+        <a href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
+        <a href={PROFILE.phoneHref}>{PROFILE.phone}</a>
       </div>
     </dialog>
   );

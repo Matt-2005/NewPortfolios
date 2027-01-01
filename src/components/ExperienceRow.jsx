@@ -1,27 +1,33 @@
-import { Link } from 'react-router-dom';
-import { projectPath } from '../data/projects';
+import { artFor, projectPath } from '../data/projects';
 import { useLang } from '../i18n/lang';
-import PeriodStrip from './PeriodStrip';
+import ArtImage from './ArtImage';
+import PageLink from './PageLink';
 
-/* Une ligne du registre : période / organisation et rôle / contribution.
-   Toute la ligne est un seul lien vers la page détaillée. */
+/* Une réalisation dans une liste. Avec un objet : grand panneau de sa couleur.
+   Sans objet : une ligne de texte. Tout le bloc est un seul lien. */
 export default function ExperienceRow({ p }) {
   const { t } = useLang();
+  const art = artFor(p);
+  if (art) {
+    return (
+      <li className={'panel tone-' + art.tone + ' p-' + p.id}>
+        <PageLink to={projectPath(p)}>
+          <ArtImage p={p} />
+          <span className="panel-text">
+            <strong>{p.company}</strong>
+            <span>{t(p.name)}</span>
+            <span className="small">{t(p.period)}</span>
+          </span>
+        </PageLink>
+      </li>
+    );
+  }
   return (
-    <li>
-      <Link className="row exp-row" to={projectPath(p)}>
-        <span className="row-when">
-          {p.period ? t(p.period) : t(p.role)}
-          <PeriodStrip to={projectPath(p)} />
-        </span>
-        <span className="row-body">
-          <strong className="row-title">{p.company || t(p.name)}</strong>
-          {p.company && <span className="row-role">{t(p.name)}</span>}
-          <span className="row-text">{t(p.meta)}</span>
-          {p.demo && <span className="row-demo">{t('Avec une démonstration à essayer', 'With a demo to try')}</span>}
-          {p.site?.embed && <span className="row-demo">{t('Site à essayer sur la page', 'Website to try on the page')}</span>}
-        </span>
-      </Link>
+    <li className="line">
+      <PageLink to={projectPath(p)}>
+        <strong>{t(p.name)}</strong>
+        <span>{t(p.meta)}</span>
+      </PageLink>
     </li>
   );
 }
