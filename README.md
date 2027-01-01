@@ -68,6 +68,18 @@ d'animation, écoute du défilement, canvas, flou…), si une police est chargé
 depuis un autre site, si un texte manque dans une langue ou si un fichier cité
 n'existe pas.
 
+## Ménage restant
+
+Les fichiers de l'ancien design sont encore là, mais plus rien ne les importe :
+ils ne sont pas chargés par les visiteurs. À supprimer par petits lots, chacun
+dans son propre changement, en relançant `npm test` et `npm run build` :
+
+1. `src/pages/home/` et `src/pages/apropos/` ;
+2. les composants de la liste « À supprimer plus tard » donnée par `npm test` ;
+3. le reste de cette liste (`context`, `hooks`, `lib`, `styles/signature.css`) ;
+4. `public/media/alpes-*.webp`, les polices Archivo et Libre, leurs licences ;
+5. `npm uninstall gsap lenis`, une fois les lots 1 à 3 faits.
+
 ## Notes
 
 - **Textes** : n'écrire que des faits vérifiables. Les questions en attente
