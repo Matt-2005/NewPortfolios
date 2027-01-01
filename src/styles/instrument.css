@@ -113,6 +113,7 @@
 .horizon { background: var(--ink); color: var(--ivory); }
 .horizon-view { position: relative; height: 62vw; max-height: 100vh; max-height: 100svh; min-height: 560px; overflow: hidden; -webkit-user-select: none; user-select: none; }
 .horizon-view img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 74% 62%; }
+.horizon-view .h-ridge { height: calc(100% + 2px); } /* pas de filet clair au raccord */
 .horizon h2 { position: absolute; left: 0; right: 0; bottom: 32%; font-size: 37vw; font-weight: 640; line-height: 0.74; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
 .horizon-text { position: relative; padding-bottom: clamp(56px, 7vw, 112px); font-size: clamp(1.5rem, 2.7vw, 2.5rem); line-height: 1.35; font-family: var(--display); font-weight: 400; letter-spacing: -0.015em; text-wrap: pretty; }
 .horizon-text { max-width: none; padding-right: max(var(--side), 30vw); }
@@ -141,19 +142,20 @@
   .key { left: var(--t-x); top: var(--t-y); width: var(--t-w); height: var(--t-h); clip-path: var(--t-clip); }
   .key-down { left: var(--t-dx); top: var(--t-dy); width: var(--t-dw); height: var(--t-dh); background-size: var(--t-size); background-position: var(--t-pos); }
   .armed .key-down { background-image: url('/media/art/keys-tall-down.webp'); }
-  .key-label { left: var(--t-lx); top: var(--t-ly); width: var(--t-lw); height: var(--t-lh); writing-mode: vertical-rl; color: var(--ink); font-size: clamp(0.6875rem, 3.2vw, 1.25rem); font-weight: 640; letter-spacing: -0.02em; }
+  .key-label { left: var(--t-lx); top: var(--t-ly); width: var(--t-lw); height: var(--t-lh); writing-mode: vertical-rl; color: var(--ink); font-size: clamp(0.6875rem, 2.95vw, 1.25rem); font-weight: 640; letter-spacing: -0.02em; }
   .key[aria-pressed='true'] .key-label { transform: translateY(2.2vw); }
   .hero { --h: 66.4vw; }
   .hero .kb::before {
     background: linear-gradient(to top, var(--ink) 0 40vw, var(--orange) calc(var(--h) - 1vw), var(--orange) calc(var(--h) + 0.6vw), var(--dawn) calc(var(--h) + 3.5vw), var(--peri) calc(var(--h) + 8vw), #3f62a8 calc(var(--h) + 12vw), var(--cobalt) calc(var(--h) + 20vw), var(--night) calc(var(--h) + 90vw));
   }
   .hero-line { display: block; margin-top: 8px; }
-  .hero-line > p { min-width: 0; max-width: 34em; font-size: clamp(1rem, calc(var(--vh) * 2.3), 1.1875rem); line-height: 1.4; }
+  .hero-line > p { text-wrap: pretty; min-width: 0; max-width: 34em; font-size: clamp(1rem, calc(var(--vh) * 2.3), 1.1875rem); line-height: 1.4; }
   .hero-line .actions { margin-top: 12px; }
   .hero-line .btn { min-height: 46px; padding-block: 10px; }
   .chapter h2 { font-size: clamp(1.1875rem, 5.6vw, 1.5rem); }
   .chapter p { font-size: 1rem; line-height: 1.4; }
   .chapter .link { font-size: 1rem; }
+  .chapter > div:not(.chapter-in) h2 { grid-column: 1 / -1; }
   /* la page 404 garde l'image large à toutes les tailles */
   .lost { --h: 33.4vw; }
   .lost .kb::before { background: linear-gradient(to top, var(--ink) 0 20vw, var(--orange) calc(var(--h) - 1vw), var(--orange) calc(var(--h) + 0.3vw), var(--dawn) calc(var(--h) + 1.7vw), var(--peri) calc(var(--h) + 4.4vw), #3f62a8 calc(var(--h) + 7vw), var(--cobalt) calc(var(--h) + 11vw), var(--night) calc(var(--h) + 34vw)); }
@@ -170,6 +172,8 @@
   .score-foot .small { margin-top: 12px; padding: 0; }
   .horizon-view { height: 74vh; height: 74svh; min-height: 460px; }
   .horizon-view img { object-position: 78% 62%; }
+  /* téléphone : en entier dans le bleu, au-dessus du marcheur ; le jaune de l'horizon le rendrait illisible */
+  .horizon h2 { bottom: 69%; font-size: min(37vw, 28vh); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -182,12 +186,14 @@
   @supports (animation-timeline: view()) {
     .horizon-view { view-timeline: --horizon block; }
     .horizon h2 { animation: sunrise linear both; animation-timeline: --horizon; animation-range: entry 20% cover 50%; }
+    @media (max-width: 799px) { .horizon h2 { animation-name: sunrise-tall; animation-range: entry 0% cover 30%; } }
     .h-ridge { animation: ridge linear both; animation-timeline: --horizon; animation-range: entry 0% cover 50%; }
   }
 }
 @keyframes gliss { 35%, 65% { opacity: 1; } }
 @keyframes chapter-in { from { transform: translateY(10px); opacity: 0.2; } }
 @keyframes sunrise { from { transform: translateY(70%); } }
+@keyframes sunrise-tall { from { transform: translateY(150%); } }
 @keyframes ridge { from { transform: translateY(5%); } }
 
 @media print {

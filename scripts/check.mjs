@@ -103,7 +103,8 @@ for (const e of content.TIMELINE) {
   if (!format.test(e.start) || (e.end !== null && !format.test(e.end))) { errors.push(`${where} : date invalide`); continue; }
   if ([e.start, e.end].some(d => d && (+d.slice(0, 4) < FIRST_YEAR || +d.slice(0, 4) > LAST_YEAR))) errors.push(`${where} : date hors de la frise`);
   if (e.end && parseMonth(e.start) > parseMonth(e.end, true)) errors.push(`${where} : fin avant le début`);
-  if (e.to && !visibleIds.includes(e.to.replace('/projets/', ''))) errors.push(`${where} : lien vers un projet inconnu`);
+  const [page] = (e.to || '').split('#');
+  if (!visibleIds.includes(page.replace('/projets/', '')) && !pages.PAGES.some(p => p.to === page)) errors.push(`${where} : lien « ${e.to} » vers une page inconnue`);
 }
 const at = currentMonth(new Date(2026, 11, 15)); // décembre 2026
 const entry = id => content.TIMELINE.find(e => e.id === id);
@@ -117,8 +118,9 @@ expect('mars 2026', content.TIMELINE.filter(e => isActiveAt(e, parseMonth('2026-
 const score = buildScore(content.TIMELINE, at);
 for (const v of score) {
   const e = entry(v.id);
-  if (v.from !== parseMonth(e.start) || v.to !== (e.end ? parseMonth(e.end, true) : at)) errors.push(`score.js : « ${v.id} » ne suit pas ses dates`);
-  if (!v.strikes.length || v.strikes[0].month !== v.from) errors.push(`score.js : « ${v.id} » ne commence pas à sa date`);
+  if (v.to !== e.to) errors.push(`score.js : le lien de « ${v.id} » est perdu`);
+  if (v.first !== parseMonth(e.start) || v.last !== (e.end ? parseMonth(e.end, true) : at)) errors.push(`score.js : « ${v.id} » ne suit pas ses dates`);
+  if (!v.strikes.length || v.strikes[0].month !== v.first) errors.push(`score.js : « ${v.id} » ne commence pas à sa date`);
   if (!v.planned && v.strikes.some(s => s.month > at)) errors.push(`score.js : « ${v.id} » joue dans le futur`);
 }
 expect('décembre 2026', score.filter(v => isActiveAt(v, at, at)).map(v => v.id), ['supinfo', 'webdesignco', 'sncf']);

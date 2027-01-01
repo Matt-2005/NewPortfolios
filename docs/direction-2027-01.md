@@ -66,8 +66,8 @@ every section, rows of identical cards, intro or loader.
 
 | | Before | After | Limit |
 |---|---|---|---|
-| Main JS (gzip) | 95.58 kB | 102.40 kB | 105 kB |
-| CSS (gzip) | 6.70 kB | 9.65 kB | 14 kB |
+| Main JS (gzip) | 95.58 kB | 102.52 kB | 105 kB |
+| CSS (gzip) | 6.70 kB | 9.75 kB | 14 kB |
 | Keyboard image, desktop / phone | – | 64 kB / 32 kB | 220 / 110 kB |
 | Preloaded fonts | – | 89 kB | 100 kB |
 
@@ -76,8 +76,7 @@ The pressed keys (319 kB desktop, 171 kB phone) load after the first display.
 ## Critical review
 
 Compared with the eight screenshots and both guides, on the code, the copy and the
-rendered images. The developer had no browser: page composition still has to be
-judged on the tester's screenshots.
+rendered images, then on the tester's 71 browser screenshots.
 
 | What looked generic or unfinished | What was done |
 |---|---|
@@ -92,6 +91,8 @@ judged on the tester's screenshots.
 | Chapter text could push the keyboard down on small laptops and phones | Height reserved for the longest text |
 | On low windows (1366 × 650, 390 × 660) the key labels were below the fold | Sizes follow the window height, labels sit on the ivory, the chapter text goes under the keyboard on phones |
 | With reduced motion the section "Écouter mon parcours" had no way to listen | The controls stay; the playhead moves month by month |
+| On phones "2028" was off-white on the pale horizon, behind the hiker | It now rises into the blue, above him |
+| The image background cut the "g" of WebDesign&Co; lines could start with ":" or "?" | Title drawn above the image; French punctuation never starts a line |
 
 Still weaker than the sites studied: the detail pages (`/projets/:id`) are mostly
 text, for lack of publishable screenshots. Real photos, a piano recording and site

@@ -13,7 +13,8 @@
 
 /* — Accueil : les trois expériences — */
 .exp { position: relative; overflow: hidden; }
-.exp h2 { font-size: clamp(4rem, 13.5vw, 15.5rem); line-height: 0.86; margin-left: -0.04em; }
+.exp h2 { position: relative; z-index: 1; /* au-dessus du fond de l'image, qui couperait le bas des lettres */ font-size: clamp(4rem, 13.5vw, 15.5rem); line-height: 0.86; margin-left: -0.04em; }
+.exp-role, .job-role { text-wrap: balance; }
 .exp-role { font: 560 clamp(1.25rem, 1.7vw, 1.625rem)/1.25 var(--display); letter-spacing: -0.015em; }
 .exp-meta { margin-block: 18px 28px; }
 
@@ -105,11 +106,11 @@
 
 .me-else { padding-block: clamp(72px, 9vw, 150px); overflow: hidden; }
 .me-else h2 { font-size: clamp(1.5rem, 2vw, 2rem); letter-spacing: -0.02em; }
-.me-else ul { margin-block: clamp(20px, 2.4vw, 40px) clamp(32px, 4vw, 64px); }
-.me-else li { max-width: none; font: 560 clamp(2.5rem, 8.6vw, 10rem)/1 var(--display); font-variation-settings: 'SHRP' 100; letter-spacing: -0.04em; }
-.me-else li:nth-child(2) { padding-left: 34%; }
-.me-else li:nth-child(3) { padding-left: 12%; }
-.me-else li:nth-child(4) { padding-left: 22%; }
+.me-else .wrap > ul { margin-block: clamp(20px, 2.4vw, 40px) clamp(32px, 4vw, 64px); }
+.me-else .wrap > ul li { max-width: none; font: 560 clamp(2.5rem, 8.6vw, 10rem)/1 var(--display); font-variation-settings: 'SHRP' 100; letter-spacing: -0.04em; }
+.me-else .wrap > ul li:nth-child(2) { padding-left: 34%; }
+.me-else .wrap > ul li:nth-child(3) { padding-left: 12%; }
+.me-else .wrap > ul li:nth-child(4) { padding-left: 22%; }
 .me-else-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px var(--gap); font-size: 1.25rem; line-height: 1.5; }
 
 .path li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); column-gap: var(--gap); max-width: none; }
@@ -280,8 +281,8 @@
   .learn h3, .skills h3 { grid-row: auto; }
   .learn p, .skills p, .skills ul { grid-column: 1; }
   .path li > .small { text-align: left; }
-  .me-lang p[lang='ru'], .me-lang p[lang='en'], .me-else li:nth-child(n) { padding-left: 0; }
-  .me-else li { font-size: 10.4vw; line-height: 1.12; }
+  .me-lang p[lang='ru'], .me-lang p[lang='en'], .me-else .wrap > ul li:nth-child(n) { padding-left: 0; }
+  .me-else .wrap > ul li { font-size: 10.4vw; line-height: 1.12; }
   .me-piano { --h: 66.4vw; background: linear-gradient(to top, var(--ink) 0 40vw, var(--orange) calc(var(--h) - 1vw), var(--orange) calc(var(--h) + 0.6vw), var(--dawn) calc(var(--h) + 3.5vw), var(--peri) calc(var(--h) + 8vw), #3f62a8 calc(var(--h) + 12vw), var(--cobalt) calc(var(--h) + 20vw), var(--night) calc(var(--h) + 70vw)); }
   .beyond-piano { aspect-ratio: 1; background: linear-gradient(var(--night), var(--cobalt) 27%, #3f62a8 35%, var(--peri) 42%, var(--dawn) 47.5%, var(--orange) 50.5%, var(--ink) 68%); }
   .beyond-piano img { width: 150%; left: -20%; }
@@ -295,7 +296,7 @@
 @media print {
   .tone-cobalt, .tone-night, .tone-peri, .tone-dawn, .contact-band, .contact-head, .seek, .steps, .work-head, .me-piano { background: none; color: inherit; --soft: inherit; }
   .sec, .exp, .prose, .beyond, .seek, .steps, .contact-band, .contact-head, .job-head, .me-lang, .me-school, .me-else { padding-block: 12px; min-height: 0; }
-  h1, .exp h2, .contact-mail a, .me-lang p, .me-else li { font-size: 26pt; }
+  h1, .exp h2, .contact-mail a, .me-lang p, .me-else .wrap > ul li { font-size: 26pt; }
   .art, .beyond-piano, .form, .filters, .next, .actions, .live-frame, .todo { display: none; }
   .step-keys li, .step-keys .is-now, .step-keys .is-next { min-height: 0; padding: 8px; background: none; color: inherit; }
   article, .path li, .facts > div { break-inside: avoid; }

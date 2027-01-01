@@ -20,15 +20,16 @@ export function buildScore(timeline, now) {
   return timeline.map(e => {
     const voice = VOICES[e.id] || { midi: 60, every: 3 };
     const parts = segments(e, now);
-    const from = parts[0].from;
-    const to = parts[parts.length - 1].to;
+    const first = parts[0].from;
+    const last = parts[parts.length - 1].to;
     const strikes = [];
-    for (let m = from; m <= to; m += voice.every) {
+    for (let m = first; m <= last; m += voice.every) {
       if (m > now && !e.planned) break; // l'avenir reste muet, sauf ce qui est visé
       const sure = parts.some(p => p.solid && m >= p.from && m <= p.to);
-      strikes.push({ month: m, velocity: e.planned || !sure ? 0.3 : m === from ? 0.9 : 0.55 });
+      strikes.push({ month: m, velocity: e.planned || !sure ? 0.3 : m === first ? 0.9 : 0.55 });
     }
-    return { ...e, midi: voice.midi, from, to, parts, strikes };
+    // e.to reste l'adresse du lien : les mois s'appellent first et last
+    return { ...e, midi: voice.midi, first, last, parts, strikes };
   });
 }
 
