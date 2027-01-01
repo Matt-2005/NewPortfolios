@@ -28,7 +28,7 @@ const CHAPTERS = {
   },
   E: {
     label: { fr: 'WebDesign&Co', en: 'WebDesign&Co' }, to: '/projets/webdesignco',
-    text: { fr: 'L’agence web que j’ai cofondée en 2024 et que je mène à côté de mes études.', en: 'The web agency I co-founded in 2024 and run alongside my studies.' },
+    text: { fr: 'L’agence web que j’ai cofondée en 2024, à côté de mes études. Elle est en suspens.', en: 'The web agency I co-founded in 2024, alongside my studies. It is on hold.' },
     link: { fr: 'L’agence et ses sites', en: 'The agency and its websites' },
   },
   F: {
@@ -38,8 +38,8 @@ const CHAPTERS = {
   },
   G: {
     label: { fr: 'Piano', en: 'Piano' }, to: '/a-propos#piano',
-    text: { fr: 'Je joue du piano. Vous venez de trouver pourquoi ce site a un clavier.', en: 'I play the piano. You have just found out why this website has a keyboard.' },
-    link: { fr: 'Jouer sur un clavier libre', en: 'Play a free keyboard' },
+    text: { fr: 'J’en joue depuis mes 6 ans. Vous venez de trouver pourquoi ce site a un clavier.', en: 'I have played since I was 6. You have just found out why this website has a keyboard.' },
+    link: { fr: 'Jouer, ou écouter Chopin', en: 'Play, or listen to Chopin' },
   },
   A: {
     label: { fr: 'Langues', en: 'Languages' }, to: '/a-propos#langues',
@@ -186,9 +186,15 @@ export default function Home() {
           <div className="beyond-text">
             <p className="beyond-ru" lang="ru">{PERSONAL.langues.lines[1].text}</p>
             <p className="small">{t('Le français et le russe sont mes langues maternelles.', 'Russian for: “Russian and French are my native languages.”')}</p>
+            <p>{t(
+              'Je suis né à Bruxelles d’une mère russe et d’un père vietnamien, et j’ai grandi tout près de la Suisse, où je rêve d’habiter.',
+              'I was born in Brussels to a Russian mother and a Vietnamese father, and grew up close to Switzerland, where I dream of living.'
+            )}</p>
             <p>{t(passions.text)}</p>
-            <p>{t(PERSONAL.etudes.text)}</p>
-            <PageLink className="link" to="/a-propos">{t('Faire connaissance', 'Get to know me')}</PageLink>
+            <div className="links">
+              <PageLink to="/a-propos#histoire">{t('Mon histoire', 'My story')}</PageLink>
+              <PageLink to="/a-propos#passions">{t('Mes passions', 'What I love')}</PageLink>
+            </div>
           </div>
         </div>
       </section>

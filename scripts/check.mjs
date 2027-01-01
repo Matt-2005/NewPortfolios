@@ -7,6 +7,8 @@
    - la partie drone et films revient ailleurs que dans personal.js ;
    - les contours des touches ne correspondent plus à l'image du clavier ;
    - la partition ne suit plus les dates de TIMELINE ;
+   - l'enregistrement de piano perd sa licence, son auteur ou son dessin ;
+   - le relief de la route est incomplet ;
    - une démonstration ou un site est mal rempli. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +20,7 @@ import * as personal from '../src/data/personal.js';
 import * as profile from '../src/data/profile.js';
 import * as projects from '../src/data/projects.js';
 import { buildScore } from '../src/lib/score.js';
+import { RIDE, STOPS } from '../src/lib/relief.js';
 import { FIRST_YEAR, LAST_YEAR, currentMonth, isActiveAt, parseMonth, segments } from '../src/lib/timeline.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -80,7 +83,7 @@ Object.entries({ content, drafts, pages, personal, profile, projects }).forEach(
 /* Fichiers locaux */
 const OPTIONAL = [profile.PROFILE.cv, personal.PERSONAL.piano.recording];
 for (const f of [...src, 'index.html', 'public/site.webmanifest']) {
-  for (const [, url] of read(f).matchAll(/['"(\s,](\/[\w./-]+\.(?:woff2|webp|jpe?g|png|svg|mp4|pdf|webmanifest))\b/g)) {
+  for (const [, url] of read(f).matchAll(/['"(\s,](\/[\w./-]+\.(?:woff2|webp|jpe?g|png|svg|mp3|mp4|pdf|txt|webmanifest))\b/g)) {
     if (OPTIONAL.includes(url) || url.startsWith('/media/projets/')) continue;
     if (!fs.existsSync(path.join(ROOT, 'public', url))) errors.push(`${f} : fichier absent public${url}`);
   }
@@ -113,6 +116,20 @@ expect('le mois courant', at, 47);
 expect('les barres de SUPINFO', segments(entry('supinfo'), at).map(s => [s.from, s.to, s.solid]), [[0, 11, false], [12, 47, true], [48, 71, false]]);
 expect('les barres du futur poste', segments(entry('suisse'), at).map(s => [s.from, s.to, s.solid]), [[60, 71, false]]);
 expect('mars 2026', content.TIMELINE.filter(e => isActiveAt(e, parseMonth('2026-03'), at)).map(e => e.id), ['supinfo', 'webdesignco', 'vicat']);
+
+expect('une activité en suspens', segments(entry('webdesignco'), at).map(s => [s.from, s.to, s.solid]), [[12, 47, false]]);
+
+/* Enregistrement : un autre pianiste joue, sa licence impose de le citer */
+const { piece } = personal.PERSONAL.piano;
+const licence = fs.existsSync(path.join(ROOT, 'public/media/audio/LICENCE.md')) ? read('public/media/audio/LICENCE.md') : '';
+for (const x of [piece.performer, piece.source, piece.licence.url]) if (!x || !licence.includes(x)) errors.push(`public/media/audio/LICENCE.md : « ${x} » manque`);
+const notes = read('public' + piece.keys).trim();
+if (!/^[0-9a-f]+$/.test(notes) || Math.abs(notes.length / 24 - piece.seconds) > 1) errors.push('notes de la pièce : durée différente de l’enregistrement (relancer scripts/piano-roll.mjs)');
+for (const f of src) if (/autoplay/i.test(read(f))) errors.push(`${f} : lecture automatique interdite`);
+
+/* Route : un texte par étape, la moto reste dans le dessin */
+if (STOPS.length !== personal.PERSONAL.origines.stops.length) errors.push('relief.js : une étape n’a pas de texte');
+if (RIDE.some(p => !(p.x >= 0 && p.x <= 100 && p.y > 0 && p.y < 100) || !Number.isFinite(p.slope))) errors.push('relief.js : la moto sort du dessin');
 
 /* Partition : mêmes dates que le parcours */
 const score = buildScore(content.TIMELINE, at);

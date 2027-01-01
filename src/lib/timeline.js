@@ -17,10 +17,11 @@ export const currentMonth = (d = new Date()) =>
   Math.min(MONTHS - 1, Math.max(0, monthIndex(d.getFullYear(), d.getMonth() + 1)));
 
 /* Morceaux de barre { from, to, solid }. solid : période certaine.
-   Sinon contour : futur, ou année dont le mois exact n'est pas connu. */
+   Sinon contour : futur, activité en suspens, ou année dont le mois exact n'est pas connu. */
 export function segments(e, now) {
   const from = parseMonth(e.start);
   const to = e.end ? parseMonth(e.end, true) : now;
+  if (e.paused) return [{ from, to, solid: false }]; // date de la pause inconnue
   const sureFrom = e.yearOnly ? from + 12 : from;
   const sureTo = Math.min(now, e.yearOnly && e.end ? to - 12 : to);
   if (sureFrom > sureTo) return [{ from, to, solid: false }];

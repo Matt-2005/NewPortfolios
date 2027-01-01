@@ -6,8 +6,8 @@ export const PARCOURS = [
     title: { fr: 'Développeur et ingénieur BI en alternance, SNCF', en: 'Developer and BI engineer (work-study), SNCF' },
     to: '/projets/sncf',
     text: {
-      fr: 'Développement d’une application interne de suivi de conformité et construction de son reporting Power BI, à la direction Cybersécurité de SNCF Holding. Entrée en cycle Master (4e année sur 5).',
-      en: 'Development of an internal compliance-tracking application and its Power BI reporting, in the cybersecurity division of SNCF Holding. Start of the Master’s cycle (year 4 of 5).',
+      fr: 'Développement d’une application interne de suivi de conformité et construction de son reporting Power BI, à la direction Cybersécurité de SNCF Holding. L’équipe est petite : j’y ai un rôle très large, j’apprends vite et on me confie de plus en plus de gestion de projet. Entrée en cycle Master (4e année sur 5).',
+      en: 'Development of an internal compliance-tracking application and its Power BI reporting, in the cybersecurity division of SNCF Holding. The team is small, so my role is very broad, I learn fast and I am trusted with more and more project management. Start of the Master’s cycle (year 4 of 5).',
     },
   },
   {
@@ -15,8 +15,8 @@ export const PARCOURS = [
     title: { fr: 'Ingénieur DevOps en alternance, VICAT', en: 'DevOps engineer (work-study), VICAT' },
     to: '/projets/vicat',
     text: {
-      fr: 'Pipelines GitLab CI/CD, infrastructure AWS décrite en Terraform et montée de version de la passerelle d’API d’un groupe industriel international.',
-      en: 'GitLab CI/CD pipelines, AWS infrastructure defined in Terraform and the upgrade of the API gateway of an international industrial group.',
+      fr: 'Plusieurs projets au sein d’une grande équipe : pipelines GitLab CI/CD, infrastructure AWS décrite en Terraform et montée de version de la passerelle d’API d’un groupe industriel international.',
+      en: 'Several projects within a large team: GitLab CI/CD pipelines, AWS infrastructure defined in Terraform and the upgrade of the API gateway of an international industrial group.',
     },
   },
   {
@@ -29,12 +29,12 @@ export const PARCOURS = [
     },
   },
   {
-    period: { fr: 'Depuis 2024', en: 'Since 2024' },
+    period: { fr: 'Fondée en 2024, en suspens', en: 'Founded in 2024, on hold' },
     title: { fr: 'Cofondateur, WebDesign&Co', en: 'Co-founder, WebDesign&Co' },
     to: '/projets/webdesignco',
     text: {
-      fr: 'Agence de création de sites web : conception, développement, maintenance et gestion de l’entreprise, en parallèle des études.',
-      en: 'Web design agency: design, development, maintenance and running the business, alongside my studies.',
+      fr: 'Agence de création de sites web, aujourd’hui en suspens. J’y ai assuré la conception, le développement, la maintenance et la gestion de l’entreprise, en parallèle des études.',
+      en: 'Web design agency, currently on hold. I handled design, development, maintenance and running the business, alongside my studies.',
     },
   },
   {
@@ -52,10 +52,11 @@ export const PARCOURS = [
 ];
 
 /* Partition du parcours (ScorePlayer). Dates : 'AAAA-MM', ou 'AAAA' avec yearOnly quand le mois
-   n'est pas connu. end: null → en cours. planned → pas encore commencé. */
+   n'est pas connu. end: null → en cours. planned → pas encore commencé. paused → en suspens,
+   depuis une date inconnue : la barre reste un contour. */
 export const TIMELINE = [
   { id: 'supinfo', label: { fr: 'SUPINFO Lyon', en: 'SUPINFO Lyon' }, start: '2023', end: '2028', yearOnly: true, to: '/a-propos#etudes' },
-  { id: 'webdesignco', label: { fr: 'WebDesign&Co', en: 'WebDesign&Co' }, start: '2024', end: null, yearOnly: true, to: '/projets/webdesignco' },
+  { id: 'webdesignco', label: { fr: 'WebDesign&Co', en: 'WebDesign&Co' }, start: '2024', end: null, yearOnly: true, paused: true, to: '/projets/webdesignco' },
   { id: 'hola-la-deco', label: { fr: 'Hola la Déco', en: 'Hola la Déco' }, start: '2024-12', end: '2025-03', to: '/projets/hola-la-deco' },
   { id: 'vicat', label: { fr: 'VICAT', en: 'VICAT' }, start: '2025-10', end: '2026-06', to: '/projets/vicat' },
   { id: 'sncf', label: { fr: 'SNCF', en: 'SNCF' }, start: '2026-07', end: null, to: '/projets/sncf' },
@@ -94,11 +95,11 @@ export const TRAJECTORY = [
   },
   {
     state: 'next',
-    when: { fr: 'Prévu en 2027', en: 'Planned for 2027' },
-    title: { fr: 'Gérer l’essentiel du projet', en: 'Handling most of the project' },
+    when: { fr: 'Prévu mi-2027', en: 'Planned for mid-2027' },
+    title: { fr: 'Gérer l’essentiel d’un projet', en: 'Handling most of a project' },
     text: {
-      fr: 'Je dois prendre en charge la plus grande partie de la gestion de ce projet, toujours en alternance et sous la responsabilité de mon tuteur. L’application est appelée à évoluer.',
-      en: 'I am due to take on most of the management of this project, still on a work-study contract and under my mentor’s responsibility. The application is set to grow.',
+      fr: 'À la SNCF, je dois prendre en charge la plus grande partie de la gestion de ce projet. Un rôle proche de celui d’un chef de projet, sans en avoir le titre : je serai toujours en alternance, sous la responsabilité de mon tuteur.',
+      en: 'At SNCF, I am due to take on most of the management of this project. A role close to a project manager’s, without the title: I will still be on a work-study contract, under my mentor’s responsibility.',
     },
   },
   {
@@ -196,8 +197,8 @@ export const SKILLS = [
   {
     title: { fr: 'Développement d’applications', en: 'Application development' },
     desc: {
-      fr: 'Je reprends et fais évoluer des applications en production : Angular et Spring Boot à la SNCF, React pour WebDesign&Co.',
-      en: 'I take over and extend applications in production: Angular and Spring Boot at SNCF, React for WebDesign&Co.',
+      fr: 'Je reprends et fais évoluer une application Angular et Spring Boot à la SNCF. J’ai aussi développé en React pour WebDesign&Co.',
+      en: 'I take over and extend an Angular and Spring Boot application at SNCF. I also built in React for WebDesign&Co.',
     },
     tools: ['Angular', 'Spring Boot', 'Java', 'React', 'Git'],
     points: {

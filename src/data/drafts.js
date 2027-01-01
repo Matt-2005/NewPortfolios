@@ -87,11 +87,9 @@ export const TODO = {
     'Une capture d’écran : public/media/projets/petits-reves.jpg',
   ],
   piano: [
-    'Depuis quand joues-tu, et comment as-tu appris ?',
-    'Ce que tu aimes jouer (morceaux, styles), ce que tu travailles en ce moment',
     'Un enregistrement de toi, même au téléphone : public/media/piano.mp3',
   ],
-  langues: ['L’histoire du russe chez toi (famille, enfance), si tu veux la raconter', 'Un certificat d’anglais (TOEIC, IELTS…) ?'],
+  langues: ['Ton niveau de vietnamien, si tu veux l’ajouter', 'Un certificat d’anglais (TOEIC, IELTS…) ?'],
   etudes: [
     'Bureau des étudiants : depuis quand, combien de membres, ce que tu as organisé',
     'Ambassadeur : salons, journées portes ouvertes, interventions ?',
@@ -102,6 +100,6 @@ export const TODO = {
     'Cuisine et jeux de société : un plat, un jeu préféré ?',
     'Tes outils : lesquels peut-on citer ici (LifeOS, Compta, Fonte…) ?',
   ],
-  ailleurs: ['Une ou deux photos de toi dont tu es content', 'Trois mots que tes proches diraient de toi'],
-  histoire: ['Ton histoire en quelques lignes : d’où tu viens, ce qui t’a mené à la data', 'Le travail dont tu es le plus fier, et pourquoi'],
+  ailleurs: ['Une ou deux photos de toi dont tu es content (PERSONAL.photos, personal.js)'],
+  histoire: ['Le travail dont tu es le plus fier, et pourquoi'],
 };

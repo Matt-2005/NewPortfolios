@@ -12,6 +12,14 @@ Three moments to remember:
    holds one note from its real start to its real end; overlaps become chords.
 3. **Horizon 2028.** His photo split in two layers, the year rising behind the ridge.
 
+Added for his story (page "Moi"), same rule, content first:
+
+- **Road.** Brussels, Lake Geneva, Haute-Savoie, then Vaud or Valais, drawn on real
+  elevations (NASA SRTM). A motorcycle rides it with the scroll; the dream is dashed.
+- **Chopin.** The whole Fantaisie-Impromptu drawn from a CC BY-SA recording. The
+  existing keyboard plays along.
+- **Die.** He is a little reserved at first and likes board games: roll for a question.
+
 ## Research
 
 **Seen as a screenshot** (the image submitted to Awwwards, not the live site; no
@@ -66,11 +74,12 @@ every section, rows of identical cards, intro or loader.
 
 | | Before | After | Limit |
 |---|---|---|---|
-| Main JS (gzip) | 95.58 kB | 102.52 kB | 105 kB |
-| CSS (gzip) | 6.70 kB | 9.75 kB | 14 kB |
+| Main JS (gzip) | 95.58 kB | 102.52 kB, 110.3 kB with his story | 105 kB, exceeded |
+| CSS (gzip) | 6.70 kB | 9.75 kB, 11.5 kB with his story | 14 kB |
 | Keyboard image, desktop / phone | – | 64 kB / 32 kB | 220 / 110 kB |
 | Preloaded fonts | – | 89 kB | 100 kB |
 
+The recording (3.8 MB) is requested only after a click.
 The pressed keys (319 kB desktop, 171 kB phone) load after the first display.
 
 ## Critical review
