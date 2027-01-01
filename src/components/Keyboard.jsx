@@ -8,7 +8,8 @@ import { useLang } from '../i18n/lang';
 
    chapters : { C: { label }, … } → la touche reste enfoncée et ouvre son chapitre
    (étiquette écrite sur les blanches, lue seulement par les lecteurs d'écran sur les noires)
-   sans chapters : clavier libre, chaque touche remonte aussitôt */
+   sans chapters : clavier libre, chaque touche remonte aussitôt
+   played : touches enfoncées par la musique en cours (PianoScene) */
 
 const NAMES = {
   C: ['do', 'C'], Db: ['do dièse', 'C sharp'], D: ['ré', 'D'], Eb: ['mi bémol', 'E flat'], E: ['mi', 'E'], F: ['fa', 'F'],
@@ -62,7 +63,7 @@ const STYLE = WIDE.map((g, i) => {
 const ORDER = KEYS.wide.keys.map((k, i) => ({ note: k.note, black: k.black, i }));
 const DRAWN = [...ORDER.filter(k => !k.black), ...ORDER.filter(k => k.black)]; // les noires au-dessus
 
-export default function Keyboard({ chapters = null, selected = null, onSelect, label, eager = false }) {
+export default function Keyboard({ chapters = null, selected = null, onSelect, label, eager = false, played = [] }) {
   const { t } = useLang();
   const box = useRef(null);
   const [down, setDown] = useState([]); // touches qui remontent seules
@@ -115,7 +116,7 @@ export default function Keyboard({ chapters = null, selected = null, onSelect, l
       {ORDER.map(k => (
         <i
           key={k.note} aria-hidden="true" style={{ ...STYLE[k.i], '--n': k.i }}
-          className={'key-down' + (k.black ? '' : ' white') + (selected === k.note || down.includes(k.note) ? ' on' : '')}
+          className={'key-down' + (k.black ? '' : ' white') + (selected === k.note || down.includes(k.note) || played.includes(k.note) ? ' on' : '')}
         />
       ))}
       {DRAWN.map(k => {

@@ -6,11 +6,13 @@ import { PERSONAL } from '../data/personal';
 import { WORK_STUDY } from '../data/profile';
 import { todoFor } from '../data/projects';
 import ContactBlock from '../components/ContactBlock';
-import Keyboard from '../components/Keyboard';
 import PageLink from '../components/PageLink';
 import Section from '../components/Section';
 import SoundButton from '../components/SoundButton';
 import Todo from '../components/Todo';
+import IceBreaker from '../components/story/IceBreaker';
+import PianoScene from '../components/story/PianoScene';
+import RoadScene from '../components/story/RoadScene';
 
 function Recording({ src }) {
   const { t } = useLang();
@@ -20,12 +22,12 @@ function Recording({ src }) {
 
 export default function APropos() {
   const { t } = useLang();
-  const { histoire, piano, langues, etudes, passions, ailleurs } = PERSONAL;
+  const { histoire, piano, langues, etudes, passions, caractere, ailleurs } = PERSONAL;
   useDocumentTitle(
     t('Moi | Matthew Le', 'Me | Matthew Le'),
     t(
-      'Matthew Le en dehors du CV : piano, moto, randonnée, russe, vie étudiante à SUPINFO Lyon. Et son parcours, de VICAT à la SNCF.',
-      'Matthew Le beyond the CV: piano, motorcycling, hiking, Russian, student life at SUPINFO Lyon. And his background, from VICAT to SNCF.'
+      'Matthew Le en dehors du CV : de Bruxelles à la Haute-Savoie, le piano, la moto, la cuisine, la Suisse. Et son parcours, de VICAT à la SNCF.',
+      'Matthew Le beyond the CV: from Brussels to Haute-Savoie, piano, motorcycling, cooking, Switzerland. And his background, from VICAT to SNCF.'
     )
   );
 
@@ -42,6 +44,16 @@ export default function APropos() {
         </div>
       </header>
 
+      <RoadScene />
+
+      <section className="me-lang" id="langues">
+        <div className="wrap">
+          <h2 className="sr">{t(langues.title)}</h2>
+          {langues.lines.map(l => <p key={l.lang} lang={l.lang}>{l.text}</p>)}
+          <Todo items={todoFor('langues')} />
+        </div>
+      </section>
+
       <section className="me-piano" id="piano">
         <div className="wrap">
           <h2>{t(piano.title)}</h2>
@@ -52,14 +64,29 @@ export default function APropos() {
             <Todo items={todoFor('piano')} />
           </div>
         </div>
-        <Keyboard label={t('Clavier de piano libre', 'Free piano keyboard')} />
+        <PianoScene />
       </section>
 
-      <section className="me-lang" id="langues">
+      <section className="me-else tone-peri" id="passions">
         <div className="wrap">
-          <h2 className="sr">{t(langues.title)}</h2>
-          {langues.lines.map(l => <p key={l.lang} lang={l.lang}>{l.text}</p>)}
-          <Todo items={todoFor('langues')} />
+          <h2>{t(passions.title)}</h2>
+          <ul>{passions.items.map(x => <li key={x.note}>{t(x.label)}<p>{t(x.more)}</p></li>)}</ul>
+          <div className="me-else-text">
+            <p>{t(passions.make.text)}</p>
+            <p>{t(ailleurs.text)}</p>
+          </div>
+          <Todo items={todoFor('passions')} />
+          <Todo items={todoFor('ailleurs')} />
+        </div>
+      </section>
+
+      <section className="me-ice tone-dawn" id="caractere">
+        <div className="wrap">
+          <div>
+            <h2>{t(caractere.title)}</h2>
+            <p>{t(caractere.text)}</p>
+          </div>
+          <IceBreaker />
         </div>
       </section>
 
@@ -74,20 +101,7 @@ export default function APropos() {
         </div>
       </section>
 
-      <section className="me-else tone-peri" id="passions">
-        <div className="wrap">
-          <h2>{t(passions.title)}</h2>
-          <ul>{passions.items.map(x => <li key={x.note}>{t(x.label)}</li>)}</ul>
-          <div className="me-else-text">
-            <p>{t(passions.make.text)}</p>
-            <p>{t(ailleurs.text)}</p>
-          </div>
-          <Todo items={todoFor('passions')} />
-          <Todo items={todoFor('ailleurs')} />
-        </div>
-      </section>
-
-      <Section id="parcours" title={t('D’où je viens', 'Where I come from')} note={t(WORK_STUDY)}>
+      <Section id="parcours" title={t('Mon parcours', 'My background')} note={t(WORK_STUDY)}>
         <ol className="path">
           {PARCOURS.map(item => (
             <li key={item.title.fr}>

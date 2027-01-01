@@ -82,10 +82,10 @@ export default function ScorePlayer() {
   const year = FIRST_YEAR + Math.floor(month / 12);
   const date = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(new Date(year, month % 12, 1));
   const active = score.filter(e => isActiveAt(e, month, today));
-  const names = active.map(e => t(e.label)).join(', ');
+  const names = active.map(e => t(e.label) + (e.paused && month === today ? t(' (en suspens)', ' (on hold)') : '')).join(', ');
   const line = month > today ? t('Prévu : ', 'Planned: ') + names : names;
   const range = e => (e.planned ? t('à partir de ', 'from ') + e.start : e.yearOnly || !e.end
-    ? t('depuis ', 'since ') + e.start.split('-').reverse().join('.') : [e.start, e.end].map(s => s.split('-').reverse().join('.')).join(t(' à ', ' to ')));
+    ? t('depuis ', 'since ') + e.start.split('-').reverse().join('.') + (e.paused ? t(', en suspens', ', on hold') : '') : [e.start, e.end].map(s => s.split('-').reverse().join('.')).join(t(' à ', ' to ')));
 
   return (
     <section className="score" aria-labelledby="score-title" ref={root}>
@@ -143,8 +143,8 @@ export default function ScorePlayer() {
           onChange={e => seek(Number(e.target.value))} aria-valuetext={date + (names ? ' : ' + line : '')}
         />
         <p className="small">{t(
-          'Trait plein : ce qui est fait. Contour : ce qui vient, ou une année dont je ne donne pas le mois. Le son est calculé par votre navigateur à partir de ces dates, ce n’est pas un enregistrement.',
-          'Solid: done. Outline: still to come, or a year without a stated month. The sound is computed by your browser from these dates; it is not a recording.'
+          'Trait plein : ce qui est fait. Contour : ce qui vient, ce qui est en suspens, ou une année dont je ne donne pas le mois. Le son est calculé par votre navigateur à partir de ces dates, ce n’est pas un enregistrement.',
+          'Solid: done. Outline: still to come, on hold, or a year without a stated month. The sound is computed by your browser from these dates; it is not a recording.'
         )}</p>
       </div>
     </section>

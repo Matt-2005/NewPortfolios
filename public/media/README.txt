@@ -13,6 +13,13 @@ Gardez exactement ces noms. Tout fonctionne sans les fichiers facultatifs.
    Un enregistrement de vous au piano, même fait au téléphone. Un lecteur
    apparaît dans « Moi », sous « Je joue du piano ». Rien ne se lance tout seul.
 
+   Pour l'instant, le site fait entendre un autre pianiste, crédité : audio/
+   (voir audio/LICENCE.md, à garder avec le fichier).
+
+   photos/*.jpg   (facultatif)
+   Vos photos, sous « D'où je viens ». À citer aussi dans src/data/personal.js,
+   ligne « photos », avec une description en français et en anglais.
+
 3) projets/*.jpg   (facultatif)
    Captures affichées dans la page du projet :
      hola-la-deco.jpg, thermipose.jpg, geae-batiment.jpg, belki.jpg,

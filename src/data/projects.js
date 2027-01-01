@@ -169,22 +169,22 @@ const PUBLISHED = [
   },
   {
     id: 'webdesignco', type: 'exp', cats: ['exp', 'dev'],
-    period: T('2024 – aujourd’hui', '2024 – present'),
+    period: T('Fondée en 2024, en suspens', 'Founded in 2024, on hold'),
     company: 'WebDesign&Co',
     name: T('Cofondateur', 'Co-founder'),
     meta: T(
-      'J’ai cofondé une agence de création de sites web, dont j’assure la conception, le développement, la maintenance et la gestion.',
-      'I co-founded a web design agency, where I handle design, development, maintenance and running the business.'
+      'J’ai cofondé une agence de création de sites web, dont j’ai assuré la conception, le développement, la maintenance et la gestion. Elle est aujourd’hui en suspens.',
+      'I co-founded a web design agency, where I handled design, development, maintenance and running the business. It is currently on hold.'
     ),
     site: { url: 'https://webdesignco.agency/', embed: true },
     tags: ['React', 'WordPress', 'Figma'],
     detail: {
       intro: T(
-        'Agence de création de sites web professionnels, cofondée en 2024 et menée en parallèle de mes études.',
-        'A professional web design agency, co-founded in 2024 and run alongside my studies.'
+        'Agence de création de sites web professionnels, cofondée en 2024 et menée en parallèle de mes études. Elle est aujourd’hui en suspens.',
+        'A professional web design agency, co-founded in 2024 and run alongside my studies. It is currently on hold.'
       ),
       facts: [
-        { k: T('Période', 'Period'), v: T('2024 – aujourd’hui', '2024 – present') },
+        { k: T('Période', 'Period'), v: T('Fondée en 2024, en suspens', 'Founded in 2024, on hold') },
         { k: T('Rôle', 'Role'), v: T('Cofondateur', 'Co-founder') },
         { k: T('Activité', 'Business'), v: T('Création et maintenance de sites web', 'Website design, development and maintenance') },
       ],
@@ -192,22 +192,22 @@ const PUBLISHED = [
         {
           title: T('Sites des clients', 'Client websites'),
           text: T(
-            'Je conduis les projets du besoin du client à la mise en ligne : maquettes, développement et suivi.',
-            'I take projects from the client’s requirements to launch: mock-ups, development and follow-up.'
+            'J’ai conduit les projets du besoin du client à la mise en ligne : maquettes, développement et suivi.',
+            'I took projects from the client’s requirements to launch: mock-ups, development and follow-up.'
           ),
         },
         {
           title: T('Site de l’agence', 'Agency website'),
           text: T(
-            'J’ai conçu le site sous Figma et l’ai développé en React ; j’en assure la maintenance.',
-            'I designed the website in Figma and built it in React; I also maintain it.'
+            'J’ai conçu le site sous Figma et l’ai développé en React.',
+            'I designed the website in Figma and built it in React.'
           ),
         },
         {
           title: T('Gestion de l’entreprise', 'Running the business'),
           text: T(
-            'Je participe à la gestion de l’entreprise, en parallèle de mes études et de mon alternance.',
-            'I take part in running the business, alongside my studies and my work-study position.'
+            'J’ai participé à la gestion de l’entreprise, en parallèle de mes études et de mon alternance.',
+            'I took part in running the business, alongside my studies and my work-study position.'
           ),
         },
       ],
